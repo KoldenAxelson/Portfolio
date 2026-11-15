@@ -2,6 +2,7 @@
 // they survive hx-boost swaps; element handlers re-bound per page via initNav().
 import { sleep, pickRandom, readMessages, charDelay } from './bio';
 import { populateGameCard, wireCarouselDots, wireCarouselText, wireTextToggle } from '../games/game-card';
+import { SHELF_STATS_TRIGGER, fillShelfStats } from '../games/shelf-stats';
 import { populateNoteCard } from '../widgets/skyrim-notes';
 import { wirePanelMode } from './sub-nav';
 import type { PanelHost } from './sub-nav';
@@ -87,11 +88,13 @@ function wireNavElements(): void {
     toolsTrigger.dataset.hidden = String(toolsActive);
   };
 
-  // Hide the AI nav button while a game detail is showing, so the panel reads as
-  // a focused view (matches how the tools trigger hides in tools mode).
+  // Hide the AI nav button while a game detail or shelf overview is showing, so
+  // the panel reads as a focused view (matches how the tools trigger hides in
+  // tools mode).
   const syncAiTriggerVisibility = (): void => {
     if (!aiTrigger || !mobilePanel) return;
-    const gameActive = mobileNav.open && mobilePanel.dataset.mode === 'game';
+    const mode = mobilePanel.dataset.mode;
+    const gameActive = mobileNav.open && (mode === 'game' || mode === 'shelf-stats');
     aiTrigger.dataset.gameHidden = String(gameActive);
   };
 
@@ -240,10 +243,25 @@ function wireNavElements(): void {
           dots: content.querySelector<HTMLElement>('[data-game-dots]'),
           stars: content.querySelector<HTMLElement>('[data-game-mobile-stars]'),
           status: content.querySelector<HTMLElement>('[data-game-mobile-status]'),
+          meta: content.querySelector<HTMLElement>('[data-game-mobile-meta]'),
           series: content.querySelector<HTMLElement>('[data-game-mobile-series]'),
           consoleIcons: Array.from(content.querySelectorAll<HTMLElement>('[data-console-icon-for]')),
           textToggle: content.querySelector<HTMLElement>('[data-game-text-toggle]'),
         }),
+    },
+    host,
+  );
+
+  // Shelf overviews on /impossible-list: a shelf header shows that shelf's stats.
+  wirePanelMode(
+    {
+      mode: 'shelf-stats',
+      trigger: SHELF_STATS_TRIGGER,
+      content: '[data-mobile-panel-shelf-stats]',
+      populate: (trigger, content) => {
+        const slot = content.querySelector<HTMLElement>('[data-shelf-stats-mobile]');
+        if (slot) fillShelfStats(trigger, slot);
+      },
     },
     host,
   );

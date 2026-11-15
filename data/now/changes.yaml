@@ -14,6 +14,14 @@
 #   project : optional project slug, for the icon beside the entry. A /projects/
 #             url gets its project's icon on its own; anything else shows the
 #             site's mark unless this names a project.
+- date: 2026-11-15
+  kind: update
+  text: "Added four books to my Impossible List: One Man's Wilderness, Psycho-Cybernetics, and Ouspensky's In Search of the Miraculous and The Fourth Way. Overgeared joined the anime shelf too, as I'm watching it week to week."
+  url: "/impossible-list/"
+- date: 2026-11-15
+  kind: update
+  text: "Every shelf on my Impossible List now opens an overview when you click its name: how much I've finished, roughly how many hours of reading, watching or playing that was and how many are left, and how my ratings spread."
+  url: "/impossible-list/"
 - date: 2026-11-07
   kind: update
   text: "Sorted the unread books, movies and shows on my Impossible List from most to least recommended, and added a few new ones: Outer Wilds, The Silmarillion, Hacksaw Ridge, and my reviews of The Chosen and Over the Garden Wall."

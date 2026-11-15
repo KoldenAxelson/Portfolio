@@ -1,0 +1,20 @@
+{{- /*
+  shelf-thumb — a shelf cover's 144×216 thumbnail (one 288px file, retinaOnly),
+  as the {src, srcset} dict func/cover.html returns, or an empty dict when the
+  slug has no image. Shared by components/shelf-cover.html and
+  impossible-list/shelf-stats.html so both point at the same published file.
+
+    {{ $thumb := partial "func/shelf-thumb.html" (dict "dir" "achievements" "slug" .cover) }}
+*/ -}}
+{{/* Every cover gets the same 2:3 box. Real covers run from about 1.2 to 1.8
+     tall-per-wide, so they are stretched to it; anything further off (a
+     box-set strip, a landscape photo) would distort badly, so those are
+     cropped instead. q68 rather than the pipeline's 80: at this size the
+     difference doesn't show. */}}
+{{- $thumb := dict -}}
+{{- with .slug }}{{ with index (resources.Match (printf "%s/%s.*" $.dir .)) 0 }}
+  {{- $heightPerWidth := div (float .Height) .Width -}}
+  {{- $isNearTwoByThree := and (ge $heightPerWidth 1.2) (le $heightPerWidth 1.8) -}}
+  {{- $thumb = partial "func/cover.html" (dict "path" (printf "/%s" .Name) "width" 144 "height" 216 "stretch" $isNearTwoByThree "q" 68 "retinaOnly" true) -}}
+{{- end }}{{ end -}}
+{{- return $thumb -}}

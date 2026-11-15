@@ -5,13 +5,15 @@
 
     {{ $words := partial "func/shelf-words.html" "movie" }}
 
+  verb and time word the shelf overview (impossible-list/shelf-stats.html).
+
   Kinds: game, book, movie, show. The kind comes from the front-matter section or
   films shelf an entry sits under (layouts/_default/impossible-list.html sets it).
 */ -}}
-{{- $watch := dict "dir" "movies" "icon" "film" "badge" "Watching" "now" "Watching now" "done" "watched" "notYet" "not watched yet" "more" "more to watch" "why" "Why watch it" -}}
+{{- $watch := dict "dir" "movies" "icon" "film" "badge" "Watching" "now" "Watching now" "done" "watched" "notYet" "not watched yet" "more" "more to watch" "why" "Why watch it" "verb" "watch" "time" "Watch time" -}}
 {{- $kinds := dict
-  "game" (dict "dir" "games/covers" "icon" "play" "badge" "Playing" "now" "Playing now" "done" "played" "notYet" "not played yet" "more" "more to play" "why" "Why play it")
-  "book" (dict "dir" "achievements" "icon" "book-open" "badge" "Reading" "now" "Reading now" "done" "read" "notYet" "not read yet" "more" "more to read" "why" "Why read it")
+  "game" (dict "dir" "games/covers" "icon" "play" "badge" "Playing" "now" "Playing now" "done" "played" "notYet" "not played yet" "more" "more to play" "why" "Why play it" "verb" "play" "time" "Play time")
+  "book" (dict "dir" "achievements" "icon" "book-open" "badge" "Reading" "now" "Reading now" "done" "read" "notYet" "not read yet" "more" "more to read" "why" "Why read it" "verb" "read" "time" "Reading time")
   "movie" $watch
   "show" (merge $watch (dict "dir" "shows" "icon" "tv"))
 -}}

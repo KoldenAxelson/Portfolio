@@ -1,0 +1,263 @@
+{{- /*
+  impossible-list/shelf-stats — one shelf's overview, four pages on a vertical
+  carousel: progress rings, the ratings spread, the longest titles still to go,
+  and when the rest would be done. Rendered once per shelf by
+  components/shelf.html into a visually hidden block (so it's page text without
+  JavaScript); the header button clones it into the drawer or the mobile panel
+  (scripts/site/games/shelf-stats.ts), which wires the dots, sweeps the rings
+  up with scripts/site/widgets/perf-meters.ts and draws the finish-line calendar.
+
+    {{ partial "impossible-list/shelf-stats.html" (dict "label" "For Pleasure" "noun" "books" "kind" "book" "items" $items "wpm" 260) }}
+
+  Lengths and how much is behind me come from func/shelf-length.html.
+*/ -}}
+{{- $words := partial "func/shelf-words.html" .kind -}}
+{{- $wpm := .wpm -}}
+{{- $kind := .kind -}}
+
+{{- /* Every entry by where I am with it (func/shelf-state.html) and its length
+       (func/shelf-length.html). Finished counts done and caught-up; partway
+       counts started, following and current. A dropped entry keeps the time I
+       put in but leaves the count and the time to go. */ -}}
+{{- $count := len .items -}}
+{{- $finished := 0 -}}
+{{- $partway := 0 -}}
+{{- $dropped := 0 -}}
+{{- $doneMin := 0.0 -}}
+{{- $leftMin := 0.0 -}}
+{{- $ratings := slice -}}
+{{- $lengths := slice -}}
+{{- range .items -}}
+  {{- $state := partial "func/shelf-state.html" (merge . (dict "kind" (.kind | default $kind))) -}}
+  {{- $len := partial "func/shelf-length.html" (dict "item" . "kind" (.kind | default $kind) "wpm" $wpm) -}}
+  {{- $group := index (dict "done" "finished" "caught-up" "finished" "started" "partway" "following" "partway" "current" "partway" "dropped" "dropped" "unstarted" "unstarted") $state.key -}}
+  {{- if eq $group "finished" }}{{ $finished = add $finished 1 }}{{ end -}}
+  {{- if eq $group "partway" }}{{ $partway = add $partway 1 }}{{ end -}}
+  {{- if eq $group "dropped" }}{{ $dropped = add $dropped 1 }}{{ end -}}
+  {{- with .rating }}{{ $ratings = $ratings | append (float .) }}{{ end -}}
+  {{- $doneMin = add $doneMin $len.got -}}
+  {{- $leftMin = add $leftMin $len.left -}}
+  {{- if gt $len.total 0.0 }}{{ $lengths = $lengths | append (dict "title" .title "cover" .cover "kind" (.kind | default $kind) "hours" (div $len.total 60) "leftHours" (div $len.left 60) "group" $group) }}{{ end -}}
+{{- end -}}
+
+{{- $counted := sub $count $dropped -}}
+{{- $totalMin := add $doneMin $leftMin -}}
+{{- $finishedPct := cond (gt $counted 0) (div (mul $finished 100.0) $counted) 0.0 -}}
+{{- $partwayPct := cond (gt $counted 0) (div (mul $partway 100.0) $counted) 0.0 -}}
+{{- $timePct := cond (gt $totalMin 0.0) (div (mul $doneMin 100.0) $totalMin) 0.0 -}}
+{{- $doneH := div $doneMin 60 -}}
+{{- $leftH := div $leftMin 60 -}}
+{{- $totalH := div $totalMin 60 -}}
+{{- $pageLabel := "m-0 font-mono text-[11px] uppercase tracking-widest text-muted" -}}
+
+<div class="shelf-stats">
+  <h3 class="sr-only">{{ .label }} overview</h3>
+  <div class="shelf-stats__pages" data-shelf-pages>
+
+    {{- /* 1 · Progress. Rings on pathLength 100, so the dash length is the
+           percentage. Outer: finished, drawn over finished + partway in a
+           lighter tint, so both sweep from the top together. Inner: time. A
+           dropped entry is out of the count. */}}
+    {{- $timeColor := "rgb(var(--c-fg) / 0.45)" }}
+    <section class="shelf-stats__page" aria-label="Progress">
+      <p class="{{ $pageLabel }}">Progress</p>
+      <div class="shelf-stats__body">
+      <div class="mt-4 flex items-center gap-4">
+        <svg viewBox="0 0 120 120" class="h-28 w-28 shrink-0" role="img" aria-label="{{ $finished }} of {{ $counted }} {{ .noun }} {{ $words.done }}, {{ $partway }} partway; {{ $timePct | lang.FormatNumber 0 }}% of the {{ lower $words.time }}">
+          <circle cx="60" cy="60" r="53" fill="none" stroke="rgb(var(--c-border))" stroke-width="10" />
+          <circle class="perf-ring" cx="60" cy="60" r="53" fill="none" stroke="rgb(var(--c-accent) / 0.35)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ add $finishedPct $partwayPct }} 100" transform="rotate(-90 60 60)" data-ring-target="{{ add $finishedPct $partwayPct }}" />
+          <circle class="perf-ring" cx="60" cy="60" r="53" fill="none" stroke="rgb(var(--c-accent))" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ $finishedPct }} 100" transform="rotate(-90 60 60)" data-ring-target="{{ $finishedPct }}" />
+          <circle cx="60" cy="60" r="39" fill="none" stroke="rgb(var(--c-border))" stroke-width="10" />
+          <circle class="perf-ring" cx="60" cy="60" r="39" fill="none" stroke="{{ $timeColor }}" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ $timePct }} 100" transform="rotate(-90 60 60)" data-ring-target="{{ $timePct }}" />
+          <text x="60" y="56" text-anchor="middle" dominant-baseline="central" fill="rgb(var(--c-fg))" font-size="24" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" data-num-target="{{ $finished }}">{{ $finished }}</text>
+          <text x="60" y="76" text-anchor="middle" dominant-baseline="central" fill="rgb(var(--c-muted))" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">of {{ $counted }}</text>
+        </svg>
+        <dl class="m-0 min-w-0 space-y-2.5 text-sm">
+          <div>
+            <dt class="flex items-center gap-2 text-muted"><span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 rounded-full bg-accent"></span>{{ strings.FirstUpper .noun }} {{ $words.done }}</dt>
+            <dd class="m-0 mt-0.5 flex flex-wrap gap-x-1.5 pl-[1.125rem] font-mono text-fg"><span class="whitespace-nowrap">{{ $finished }} of {{ $counted }}</span><span class="whitespace-nowrap text-muted">· {{ $finishedPct | lang.FormatNumber 0 }}%</span></dd>
+          </div>
+          {{- if or $partway $dropped }}
+          <div>
+            <dt class="flex items-center gap-2 text-muted"><span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 rounded-full bg-accent/35"></span>Partway</dt>
+            <dd class="m-0 mt-0.5 flex flex-wrap gap-x-1.5 pl-[1.125rem] font-mono text-fg"><span class="whitespace-nowrap">{{ $partway }}</span>{{ if $dropped }}<span class="whitespace-nowrap text-muted">· {{ $dropped }} dropped</span>{{ end }}</dd>
+          </div>
+          {{- end }}
+          <div>
+            <dt class="flex items-center gap-2 text-muted"><span aria-hidden="true" class="h-2.5 w-2.5 shrink-0 rounded-full" style="background: {{ $timeColor | safeCSS }}"></span>{{ $words.time }}</dt>
+            <dd class="m-0 mt-0.5 flex flex-wrap gap-x-1.5 pl-[1.125rem] font-mono text-fg"><span class="whitespace-nowrap">{{ $doneH | lang.FormatNumber 0 }} of {{ $totalH | lang.FormatNumber 0 }} h</span><span class="whitespace-nowrap text-muted">· {{ $timePct | lang.FormatNumber 0 }}%</span></dd>
+          </div>
+        </dl>
+      </div>
+      <div class="mt-6">
+        <div class="flex h-2 w-full overflow-hidden rounded-full bg-border/70" aria-hidden="true">
+          <div class="shelf-stats__fill h-full rounded-full" style="width: {{ $timePct }}%; background: {{ $timeColor | safeCSS }}"></div>
+        </div>
+        <div class="mt-1.5 flex justify-between gap-3 font-mono text-xs">
+          <span class="text-fg">{{ $doneH | lang.FormatNumber 0 }} h {{ $words.done }}</span>
+          <span class="text-muted">{{ $leftH | lang.FormatNumber 0 }} h to go</span>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    {{- /* 2 · Ratings: ten half-star columns, 0.5 to 5. Each bar sits in a
+           fixed-height track, so the tallest fills it exactly and its count
+           rides just above the bar. */}}
+    {{- $buckets := slice -}}
+    {{- $maxBucket := 0 -}}
+    {{- $ratingSum := 0.0 -}}
+    {{- range $ratings }}{{ $ratingSum = add $ratingSum . }}{{ end -}}
+    {{- range seq 10 -}}
+      {{- $step := div (float .) 2 -}}
+      {{- $n := 0 -}}
+      {{- range $ratings }}{{ if eq . $step }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+      {{- if gt $n $maxBucket }}{{ $maxBucket = $n }}{{ end -}}
+      {{- $buckets = $buckets | append (dict "step" $step "n" $n) -}}
+    {{- end }}
+    <section class="shelf-stats__page" aria-label="Ratings">
+      <p class="{{ $pageLabel }}">Ratings</p>
+      <div class="shelf-stats__body">
+      {{- if $ratings }}
+      <p class="m-0 mt-3 flex items-baseline gap-2">
+        <span class="font-mono text-3xl font-semibold text-fg">{{ div $ratingSum (len $ratings) | lang.FormatNumber 1 }}</span>
+        <span class="text-sm text-muted">average from {{ len $ratings }} rated</span>
+      </p>
+      <ol class="m-0 mt-2 flex min-h-40 flex-1 list-none gap-1 p-0 pt-4">
+        {{- range $buckets }}
+        {{- $h := cond (gt .n 0) (math.Max 6 (div (mul .n 100.0) $maxBucket)) 3 }}
+        <li class="flex h-full min-w-0 flex-1 flex-col">
+          <span class="sr-only">{{ .step | lang.FormatNumber 1 }} stars: {{ .n }}</span>
+          <span aria-hidden="true" class="relative block min-h-0 w-full flex-1">
+            <span class="shelf-stats__bar absolute inset-x-0 bottom-0 block rounded-t-sm {{ if gt .n 0 }}bg-accent{{ else }}bg-border/70{{ end }}" style="height: {{ $h }}%"></span>
+            {{- if gt .n 0 }}<span class="absolute inset-x-0 text-center font-mono text-[10px] leading-none text-muted" style="bottom: calc({{ $h }}% + 3px)">{{ .n }}</span>{{ end }}
+          </span>
+          <span aria-hidden="true" class="mt-1 block h-3 text-center font-mono text-[10px] leading-3 text-muted">{{ if eq (math.Floor .step) .step }}{{ int .step }}★{{ end }}</span>
+        </li>
+        {{- end }}
+      </ol>
+      {{- else }}
+      <p class="m-0 mt-3 text-sm text-muted">Nothing rated here yet.</p>
+      {{- end }}
+      </div>
+    </section>
+
+    {{- /* 3 · Longest still to go: the three titles with the most time left
+           (what's left of one I'm partway through), then every title as a dot
+           on a log-scale line marked by where I am with it. */}}
+    {{- $toGo := sort (where (where $lengths "group" "!=" "dropped") "leftHours" "gt" 0.0) "leftHours" "desc" -}}
+    {{- $byLength := sort $lengths "hours" "desc" -}}
+    <section class="shelf-stats__page" aria-label="Longest still to {{ $words.verb }}">
+      <p class="{{ $pageLabel }}">Longest still to {{ $words.verb }}</p>
+      <div class="shelf-stats__body">
+      {{- with first 3 $toGo }}
+      <ol class="m-0 mt-3 grid list-none grid-cols-3 gap-3 p-0">
+        {{- range $rank, $item := . }}
+        {{- $thumb := partial "func/shelf-thumb.html" (dict "dir" (partial "func/shelf-words.html" $item.kind).dir "slug" $item.cover) }}
+        <li class="flex min-w-0 flex-col items-center text-center">
+          <span class="relative block aspect-[2/3] w-[4.5rem] overflow-hidden rounded-md border border-border/60 bg-border/15">
+            {{- with $thumb.src }}<img src="{{ . }}"{{ with $thumb.srcset }} srcset="{{ . }}"{{ end }} alt="" width="72" height="108" loading="lazy" decoding="async" class="h-full w-full object-cover" />{{ end }}
+            <span aria-hidden="true" class="absolute left-1 top-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-accent font-mono text-[10px] font-semibold text-bg shadow">{{ add $rank 1 }}</span>
+          </span>
+          <span class="mt-1.5 block w-full truncate text-xs text-fg">{{ $item.title }}</span>
+          <span class="block font-mono text-xs text-muted">{{ partial "impossible-list/hours.html" $item.leftHours }}{{ if eq $item.group "partway" }} left{{ end }}</span>
+        </li>
+        {{- end }}
+      </ol>
+      {{- else }}
+      <p class="m-0 mt-3 text-sm text-muted">Nothing left to {{ $words.verb }} here.</p>
+      {{- end }}
+      {{- with $byLength }}
+      {{- $longest := index . 0 -}}
+      {{- $shortest := index . (sub (len .) 1) -}}
+      {{- $hourList := slice }}{{ range . }}{{ $hourList = $hourList | append .hours }}{{ end -}}
+      {{- $median := index (sort $hourList) (div (len $hourList) 2) -}}
+      {{- /* Log scale from the shortest to the longest, so a 90-minute film and
+             a 300-hour show both get room. Dots jitter across a few rows so
+             close lengths don't hide each other; a crowded shelf gets more
+             rows and smaller dots. */ -}}
+      {{- $isCrowded := gt (len .) 100 -}}
+      {{- $rows := cond $isCrowded 9 5 -}}
+      {{- $rowGap := cond $isCrowded 3.4 5 -}}
+      {{- $dotRadius := cond $isCrowded 1.9 3.2 -}}
+      {{- $logMin := math.Log $shortest.hours -}}
+      {{- $logSpan := math.Max 0.0001 (sub (math.Log $longest.hours) $logMin) -}}
+      <svg viewBox="0 0 300 58" class="mt-4 block w-full" role="img" aria-label="Every title's length on a log scale, from {{ partial "impossible-list/hours.html" $shortest.hours }} to {{ partial "impossible-list/hours.html" $longest.hours }}; the middle one is {{ partial "impossible-list/hours.html" $median }}">
+        <line x1="6" y1="30" x2="294" y2="30" stroke="rgb(var(--c-border))" stroke-width="1" />
+        {{- range $i, $l := . }}
+        {{- $x := add 6 (mul 288 (div (sub (math.Log $l.hours) $logMin) $logSpan)) }}
+        {{- $y := add 30 (mul $rowGap (sub (mod (mul $i 3) $rows) (div $rows 2))) }}
+        {{- if eq $l.group "dropped" }}
+        <path d="M{{ sub $x $dotRadius }} {{ sub $y $dotRadius }}l{{ mul $dotRadius 2 }} {{ mul $dotRadius 2 }}m0 -{{ mul $dotRadius 2 }}l-{{ mul $dotRadius 2 }} {{ mul $dotRadius 2 }}" stroke="rgb(var(--c-muted))" stroke-opacity="0.8" stroke-width="1.1" />
+        {{- else if eq $l.group "finished" }}
+        <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ $dotRadius }}" fill="rgb(var(--c-accent))" fill-opacity="0.75" />
+        {{- else if eq $l.group "partway" }}
+        <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ $dotRadius }}" fill="rgb(var(--c-accent))" fill-opacity="0.3" stroke="rgb(var(--c-accent))" stroke-width="1" />
+        {{- else }}
+        <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ $dotRadius }}" fill="rgb(var(--c-bg))" stroke="rgb(var(--c-muted))" stroke-opacity="0.6" stroke-width="1" />
+        {{- end }}
+        {{- end }}
+        {{- $medianX := add 6 (mul 288 (div (sub (math.Log $median) $logMin) $logSpan)) }}
+        <line x1="{{ $medianX }}" y1="12" x2="{{ $medianX }}" y2="46" stroke="rgb(var(--c-fg))" stroke-width="1" stroke-dasharray="2 2" />
+        <text x="6" y="56" fill="rgb(var(--c-muted))" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{{ partial "impossible-list/hours.html" $shortest.hours }}</text>
+        <text x="{{ $medianX }}" y="8" text-anchor="middle" fill="rgb(var(--c-fg))" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">middle {{ partial "impossible-list/hours.html" $median }}</text>
+        <text x="294" y="56" text-anchor="end" fill="rgb(var(--c-muted))" font-size="9" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">{{ partial "impossible-list/hours.html" $longest.hours }}</text>
+      </svg>
+      <p class="m-0 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted" aria-hidden="true">
+        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full bg-accent/75"></span>{{ $words.done }}</span>
+        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full border border-accent bg-accent/30"></span>partway</span>
+        <span class="inline-flex items-center gap-1"><span class="h-2 w-2 rounded-full border border-muted/60"></span>{{ $words.notYet }}</span>
+        <span class="inline-flex items-center gap-1"><span class="font-semibold leading-none">×</span>dropped</span>
+      </p>
+      {{- end }}
+      </div>
+    </section>
+
+    {{- /* 4 · Finish line. The static text is the one-hour-a-day answer as of the
+           build; shelf-stats.ts re-answers it for the picked pace from today
+           and draws the month calendar into [data-finish-grid]. */}}
+    {{- $finishDays := math.Ceil $leftH -}}
+    <section class="shelf-stats__page" aria-label="Finish line" data-finish-line data-left-hours="{{ $leftH }}">
+      <p class="{{ $pageLabel }}">Finish line</p>
+      <div class="shelf-stats__body">
+      {{- if gt $leftH 0.0 }}
+      <div class="mt-3 flex items-center justify-between gap-3">
+        <span class="text-xs text-muted">Hours a day</span>
+        <div class="inline-flex rounded-full border border-border p-0.5" role="group" aria-label="Hours a day">
+          {{- range slice (dict "h" 0.5 "label" "½") (dict "h" 1 "label" "1") (dict "h" 2 "label" "2") (dict "h" 4 "label" "4") }}
+          <button type="button" data-finish-pace="{{ .h }}" aria-pressed="{{ eq .h 1 }}" class="perf-toggle rounded-full px-3 py-1 font-mono text-xs transition-colors">{{ .label }}</button>
+          {{- end }}
+        </div>
+      </div>
+      <p class="m-0 mt-4 font-mono text-3xl font-semibold text-fg" data-finish-date>{{ (now.AddDate 0 0 (int $finishDays)).Format "Jan 2006" }}</p>
+      <p class="m-0 mt-1 text-sm text-muted" data-finish-span>Everything left, at an hour a day.</p>
+      <div class="mt-4" data-finish-grid aria-hidden="true"></div>
+      {{- else }}
+      <p class="m-0 mt-4 font-mono text-3xl font-semibold text-fg">Done</p>
+      <p class="m-0 mt-1 text-sm text-muted">Nothing left on this shelf.</p>
+      {{- end }}
+      </div>
+    </section>
+  </div>
+
+  <div class="shelf-stats__dots" data-shelf-dots>
+    {{- range $i, $name := slice "Progress" "Ratings" (printf "Longest still to %s" $words.verb) "Finish line" }}
+    <button type="button" data-shelf-dot="{{ $i }}" aria-label="{{ $name }}" aria-current="{{ eq $i 0 }}"></button>
+    {{- end }}
+  </div>
+
+  {{- /* Page text only: the panels hide it (impossible-list.css) because the
+         estimates are assumed there, but a reader of the plain page gets where
+         the numbers come from. */}}
+  <p class="shelf-stats__note">
+    {{- if eq .kind "book" -}}
+    Times are estimates: page counts from common editions, about {{ int (partial "func/shelf-length.html" (dict "item" dict "kind" "book" "wpm" .wpm)).wordsPerPage }} words a page, read at {{ .wpm }} words a minute, the average adult pace for {{ cond (ge .wpm 260) "fiction" "non-fiction" }} (<a href="https://doi.org/10.1016/j.jml.2019.104047">Brysbaert, 2019</a>).
+    {{- else if eq .kind "game" -}}
+    Times are estimates, mostly <a href="https://howlongtobeat.com/">HowLongToBeat</a>'s main-story times; endless games are a guess.
+    {{- else if eq .kind "movie" -}}
+    Times are runtimes; a franchise counts only the films I've seen.
+    {{- else -}}
+    Times are estimates: a show's whole run so far, from its episode count; for one I'm partway through or dropped, roughly what I've seen.
+    {{- end -}}
+  </p>
+</div>

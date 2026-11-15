@@ -28,6 +28,59 @@ let pmObserver: IntersectionObserver | null = null;
 // toggling doesn't leave two rAF loops fighting over the same elements.
 const tokens = new WeakMap<HTMLElement, number>();
 
+// Sweep an element's meters ([data-ring-target], [data-bar-target],
+// [data-num-target]) from zero to their targets. Called fresh on each show, so
+// toggling tabs replays it. Also run by the /impossible-list/ shelf overview
+// (scripts/site/games/shelf-stats.ts) on its cloned card.
+export function sweepMeters(panel: HTMLElement): void {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const rings = Array.from(panel.querySelectorAll<SVGCircleElement>('[data-ring-target]'));
+  const bars = Array.from(panel.querySelectorAll<HTMLElement>('[data-bar-target]'));
+  const nums = Array.from(panel.querySelectorAll<SVGTextElement>('[data-num-target]'));
+
+  // We write every frame ourselves, so suppress any CSS transition that would
+  // otherwise double-animate (and lag) each step.
+  rings.forEach((r) => { r.style.transition = 'none'; });
+  bars.forEach((b) => { b.style.transition = 'none'; });
+
+  const ringT = rings.map((r) => Number(r.dataset.ringTarget) || 0);
+  const barT = bars.map((b) => Number(b.dataset.barTarget) || 0);
+  const numT = nums.map((n) => Number(n.dataset.numTarget) || 0);
+  // Lighthouse scores are integers; ancestry percentages are not. Opt in per
+  // element with data-num-decimals. Defaults to 0, and toFixed(0) matches the
+  // Math.round this replaced for every non-negative value, so /colophon is
+  // byte-identical.
+  const numD = nums.map((n) => Number(n.dataset.numDecimals) || 0);
+
+  // k is progress 0→1. The dasharray is "<visible> 100" on a circle whose
+  // circumference is ~100 (or that sets pathLength="100"), so the visible
+  // length doubles as a percentage.
+  const paint = (k: number): void => {
+    rings.forEach((r, i) => { r.style.strokeDasharray = `${ringT[i] * k} 100`; });
+    bars.forEach((b, i) => { b.style.width = `${barT[i] * k}%`; });
+    nums.forEach((n, i) => { n.textContent = (numT[i] * k).toFixed(numD[i]); });
+  };
+
+  if (reduceMotion) {
+    paint(1);
+    return;
+  }
+
+  const myToken = (tokens.get(panel) ?? 0) + 1;
+  tokens.set(panel, myToken);
+
+  paint(0); // reset to the initial (empty) state before sweeping
+  const startT = performance.now();
+  const step = (now: number): void => {
+    if (tokens.get(panel) !== myToken) return; // superseded by a newer sweep
+    const p = Math.min((now - startT) / DURATION_MS, 1);
+    paint(easeOutCubic(p));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 export function initPerfMeters(): void {
   // Tear down any observer from the previous page (boost navigation).
   if (pmObserver) {
@@ -43,54 +96,8 @@ export function initPerfMeters(): void {
   const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-perf-toggle]'));
   const suffix = root.querySelector<HTMLElement>('[data-perf-suffix]');
 
-  // Sweep a panel's meters from zero to their targets. Called fresh on each show,
-  // so toggling tabs replays the animation.
   const animatePanel = (panel: HTMLElement | null): void => {
-    if (!panel) return;
-
-    const rings = Array.from(panel.querySelectorAll<SVGCircleElement>('[data-ring-target]'));
-    const bars = Array.from(panel.querySelectorAll<HTMLElement>('[data-bar-target]'));
-    const nums = Array.from(panel.querySelectorAll<SVGTextElement>('[data-num-target]'));
-
-    // We write every frame ourselves, so suppress any CSS transition that would
-    // otherwise double-animate (and lag) each step.
-    rings.forEach((r) => { r.style.transition = 'none'; });
-    bars.forEach((b) => { b.style.transition = 'none'; });
-
-    const ringT = rings.map((r) => Number(r.dataset.ringTarget) || 0);
-    const barT = bars.map((b) => Number(b.dataset.barTarget) || 0);
-    const numT = nums.map((n) => Number(n.dataset.numTarget) || 0);
-    // Lighthouse scores are integers; ancestry percentages are not. Opt in per
-    // element with data-num-decimals. Defaults to 0, and toFixed(0) matches the
-    // Math.round this replaced for every non-negative value, so /colophon is
-    // byte-identical.
-    const numD = nums.map((n) => Number(n.dataset.numDecimals) || 0);
-
-    // k is progress 0→1. The dasharray is "<visible> 100" on a circle whose
-    // circumference is ~100, so the visible length doubles as a percentage.
-    const paint = (k: number): void => {
-      rings.forEach((r, i) => { r.style.strokeDasharray = `${ringT[i] * k} 100`; });
-      bars.forEach((b, i) => { b.style.width = `${barT[i] * k}%`; });
-      nums.forEach((n, i) => { n.textContent = (numT[i] * k).toFixed(numD[i]); });
-    };
-
-    if (reduceMotion) {
-      paint(1);
-      return;
-    }
-
-    const myToken = (tokens.get(panel) ?? 0) + 1;
-    tokens.set(panel, myToken);
-
-    paint(0); // reset to the initial (empty) state before sweeping
-    const startT = performance.now();
-    const step = (now: number): void => {
-      if (tokens.get(panel) !== myToken) return; // superseded by a newer sweep
-      const p = Math.min((now - startT) / DURATION_MS, 1);
-      paint(easeOutCubic(p));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+    if (panel) sweepMeters(panel);
   };
 
   const visiblePanel = (): HTMLElement | null => panels.find((p) => !p.hidden) ?? null;

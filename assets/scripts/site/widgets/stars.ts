@@ -11,6 +11,10 @@ export interface MediaImage {
 export interface SeriesEntry {
   title: string;
   done: boolean;
+  // The part's length, worded (impossible-list/length-text.html); shown at the row's end.
+  length?: string;
+  // A sequel I don't mean to get to (`skip: true`): muted, out of the count.
+  skip?: boolean;
 }
 
 // Also escapes double quotes so the result is safe inside double-quoted
@@ -81,16 +85,27 @@ const SERIES_CHECK =
   '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--color-accent);flex:0 0 auto;"><path d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>';
 const SERIES_CIRCLE =
   '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="color:var(--color-border);flex:0 0 auto;"><circle cx="12" cy="12" r="9" /></svg>';
+// A skipped part: a dashed circle with a dash through it.
+const SERIES_SKIP =
+  '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="color:var(--color-border);flex:0 0 auto;"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3" /><path d="M8.5 12h7" /></svg>';
 
 // Series progress checklist: an "N of M read" header (or watched: the card's
 // data-done-label, set in impossible-list/cover-card.html) and a checked list.
 export const buildSeries = (items: SeriesEntry[], doneLabel: string): string => {
-  const doneCount = items.filter((i) => i.done).length;
+  const wanted = items.filter((i) => !i.skip);
+  const doneCount = wanted.filter((i) => i.done).length;
+  const skipCount = items.length - wanted.length;
+  const titleStyle = (i: SeriesEntry): string => {
+    if (i.done) return 'text-decoration:line-through;color:var(--color-muted);';
+    if (i.skip) return 'color:var(--color-muted);opacity:0.6;';
+    return 'color:var(--color-fg);';
+  };
   const rows = items
     .map(
       (i, idx) =>
-        `<li data-series-row="${idx}" style="display:flex;align-items:center;gap:8px;padding:3px 0;">${i.done ? SERIES_CHECK : SERIES_CIRCLE}<span style="${i.done ? 'text-decoration:line-through;color:var(--color-muted);' : 'color:var(--color-fg);'}">${escapeHtml(i.title)}</span></li>`,
+        `<li data-series-row="${idx}" style="display:flex;align-items:center;gap:8px;padding:3px 0;">${i.done ? SERIES_CHECK : i.skip ? SERIES_SKIP : SERIES_CIRCLE}<span style="flex:1;min-width:0;${titleStyle(i)}">${escapeHtml(i.title)}</span>${i.skip ? '<span style="flex-shrink:0;font-family:var(--font-mono);font-size:11px;color:var(--color-muted);">skipping</span>' : i.length ? `<span style="flex-shrink:0;font-family:var(--font-mono);font-size:11px;color:var(--color-muted);">${escapeHtml(i.length)}</span>` : ''}</li>`,
     )
     .join('');
-  return `<p style="margin:0 0 6px;font-family:var(--font-mono);font-size:12px;color:var(--color-muted);">${doneCount} of ${items.length} ${doneLabel}</p><ul style="list-style:none;margin:0;padding:0;font-size:14px;">${rows}</ul>`;
+  const skipNote = skipCount ? ` · ${skipCount} skipped` : '';
+  return `<p style="margin:0 0 6px;font-family:var(--font-mono);font-size:12px;color:var(--color-muted);">${doneCount} of ${wanted.length} ${doneLabel}${skipNote}</p><ul style="list-style:none;margin:0;padding:0;font-size:14px;">${rows}</ul>`;
 };

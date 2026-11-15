@@ -1,0 +1,47 @@
+{{- /*
+  shelf-state — where I am with one /impossible-list/ entry, so the cards
+  (impossible-list/cover-card.html, game-card.html), their plain-text twin
+  (impossible-list/details.html), the shelf order (func/shelf-order.html) and
+  the overview (impossible-list/shelf-stats.html) all agree.
+
+    {{ $state := partial "func/shelf-state.html" . }}
+
+  Takes an entry (with its `kind`; games may leave it out). Returns:
+    key       current | done | caught-up | started | following | dropped | unstarted
+    label     a word for it ("Dropped"), empty for done and unstarted
+    chip      false, or (dict "icon" "label") for the cover's corner chip
+    isTouched anything but unstarted: sorts with the rated entries, shows its
+              rating, isn't greyed out
+    isDimmed  unstarted, or dropped with no review or rating: the cover keeps
+              its dark veil and the title is greyed (one I read or watched
+              enough of to have an opinion on isn't)
+
+  Precedence: current: true, then an explicit `state:`, then a series' parts
+  (all done → done, some → started; a `skip: true` part doesn't count), then
+  done: true (with more: true → caught up).
+*/ -}}
+{{- $words := partial "func/shelf-words.html" (.kind | default "game") -}}
+{{- $parts := where (.series | default slice) "skip" "!=" true -}}
+{{- $partsDone := len (where $parts "done" true) -}}
+{{- $key := "unstarted" -}}
+{{- if eq .current true }}{{ $key = "current" -}}
+{{- else if .state }}{{ $key = .state -}}
+{{- else if and $parts (eq $partsDone (len $parts)) }}{{ $key = "done" -}}
+{{- else if gt $partsDone 0 }}{{ $key = "started" -}}
+{{- else if and (eq .done true) (eq .more true) }}{{ $key = "caught-up" -}}
+{{- else if eq .done true }}{{ $key = "done" -}}
+{{- end -}}
+{{- $labels := dict "current" $words.now "caught-up" "Caught up" "started" "Partway" "following" "Following" "dropped" "Dropped" -}}
+{{- $chips := dict
+  "caught-up" (dict "icon" "ellipsis-horizontal" "label" "More coming")
+  "started" (dict "icon" "ellipsis-horizontal" "label" (strings.FirstUpper $words.more))
+  "following" (dict "icon" "eye" "label" "Following")
+  "dropped" (dict "icon" "x-mark" "label" "Dropped")
+-}}
+{{- return dict
+  "key" $key
+  "label" (index $labels $key | default "")
+  "chip" (index $chips $key | default false)
+  "isTouched" (ne $key "unstarted")
+  "isDimmed" (or (eq $key "unstarted") (and (eq $key "dropped") (not (or .blurb .rating))))
+-}}

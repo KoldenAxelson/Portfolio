@@ -1,0 +1,11 @@
+{{- /*
+  impossible-list/hours — a length in hours, worded for the shelf overview
+  (impossible-list/shelf-stats.html): minutes under an hour, one decimal under
+  ten hours, whole hours past that.
+
+    {{ partial "impossible-list/hours.html" 1.5 }} → "1.5 h"
+*/ -}}
+{{- if lt . 1.0 -}}{{ math.Round (mul . 60) | int }} min
+{{- else if lt . 10.0 -}}{{ . | lang.FormatNumber 1 }} h
+{{- else -}}{{ . | lang.FormatNumber 0 }} h
+{{- end -}}

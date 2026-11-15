@@ -13,11 +13,23 @@
   `eagerCount` — how many leading cards skip lazy loading (default 0); the card
   partial gets it as `eager`;
   `showLabel` false — drop the h3 when the caller draws its own heading (/misc),
-  `label` then only names the row for screen readers.
+  `label` then only names the row for screen readers;
+  `stats` — the shelf's overview (impossible-list/shelf-stats.html, rendered):
+  the label becomes a button that opens it (scripts/site/games/shelf-stats.ts
+  finds the hidden copy by data-shelf-stats).
 */ -}}
 {{- $width := .width | default "w-36" -}}
 <div class="mt-5">
-  {{- if ne .showLabel false }}
+  {{- if .stats }}
+  {{- $statsId := anchorize .label }}
+  <h3 class="m-0 text-sm font-medium text-fg">
+    <button type="button" data-shelf-stats-open="{{ $statsId }}" aria-haspopup="dialog" class="-mx-1 inline-flex items-center rounded px-1 text-left transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
+      {{ .label }}
+      <span class="sr-only">, shelf overview</span>
+    </button>
+  </h3>
+  <div class="sr-only" data-shelf-stats="{{ $statsId }}">{{ .stats }}</div>
+  {{- else if ne .showLabel false }}
   <h3 class="m-0 text-sm font-medium text-fg">{{ .label }}</h3>
   {{- end }}
   {{/* pt-3 leaves headroom for the hover lift: an overflow-x row clips

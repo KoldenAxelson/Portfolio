@@ -11,16 +11,20 @@
   (dict "item" . "kind" "game" "consoleName" "Nintendo 64").
 */ -}}
 {{- $words := partial "func/shelf-words.html" .kind -}}
+{{- $kind := .kind -}}
 {{- with .item -}}
+{{- $state := partial "func/shelf-state.html" (merge . (dict "kind" $kind)) -}}
+{{- $length := partial "func/shelf-length.html" (dict "item" . "kind" $kind "wpm" .wpm) -}}
 <div class="sr-only">
   {{- if .classic }}<p>A classic.</p>{{ end }}
-  {{- if .current }}<p>{{ $words.now }}.</p>{{ end }}
+  {{- with $state.label }}<p>{{ . }}.</p>{{ end }}
+  {{- with partial "impossible-list/length-text.html" (dict "minutes" $length.total "raw" $length.raw "kind" $kind) }}<p>Length: {{ . }}.</p>{{ end }}
   {{- with $.consoleName }}<p>Played on {{ . }}.</p>{{ end }}
   {{- with .rating }}<p>Rated {{ . | lang.FormatNumber 1 }} out of 5.</p>{{ end }}
   {{- with .status }}<p>{{ . }}.</p>{{ end }}
   {{- with .blurb }}<p>My review: {{ . }}</p>{{ end }}
   {{- with .pitch }}<p>{{ $words.why }}: {{ . }}</p>{{ end }}
-  {{- with .series }}<p>The series: {{ range $i, $part := . }}{{ if $i }}; {{ end }}{{ $part.title }} ({{ cond (eq $part.done true) $words.done $words.notYet }}){{ end }}.</p>{{ end }}
+  {{- with .series }}<p>The series: {{ range $i, $part := . }}{{ if $i }}; {{ end }}{{ $part.title }} ({{ cond (eq $part.done true) $words.done (cond (eq $part.skip true) "skipping it" $words.notYet) }}){{ end }}.</p>{{ end }}
   {{- with .goals }}<p>Still chasing: {{ range $i, $g := . }}{{ if $i }}; {{ end }}{{ $g.text }} ({{ cond (eq $g.done true) "done" "not yet" }}){{ end }}.</p>{{ end }}
   {{- range .series }}{{ if .pitch }}<p>{{ .title }}: {{ .pitch }}</p>{{ end }}{{ end }}
 </div>

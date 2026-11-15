@@ -45,7 +45,8 @@
     {{- $mine := slice -}}
     {{- range $games }}{{ if eq (in $handheld .console) $shelf.handheld }}{{ $mine = $mine | append . }}{{ end }}{{ end -}}
     {{- with $mine }}
-    {{ partial "components/shelf.html" (dict "label" $shelf.label "items" (partial "func/shelf-order.html" .) "card" "impossible-list/game-card.html" "eagerCount" (cond (eq $n 0) 3 0)) }}
+    {{- $stats := partial "impossible-list/shelf-stats.html" (dict "label" $shelf.label "noun" "games" "kind" "game" "items" .) }}
+    {{ partial "components/shelf.html" (dict "label" $shelf.label "items" (partial "func/shelf-order.html" .) "card" "impossible-list/game-card.html" "eagerCount" (cond (eq $n 0) 3 0) "stats" $stats) }}
     {{- end -}}
     {{- end }}
   </section>
@@ -54,14 +55,22 @@
   {{- /* Books and films share one shape: a label and its shelves. The kind tags
          every entry for impossible-list/cover-card.html; a films shelf names
          its own (movie or show), and an entry's own kind wins over both. */ -}}
+  {{- /* The overview's noun: a films shelf mixes kinds (anime films sit with
+         the series), so anything but Movies and Shows is "titles". */ -}}
+  {{- $nouns := dict "Books" "books" "Movies" "movies" "Shows" "shows" -}}
   {{- range $section := slice (dict "key" "books" "kind" "book") (dict "key" "films" "kind" "movie") }}
   {{- with index $.Params $section.key }}
+  {{- $sectionLabel := .label }}
   <section>
     <h2 class="font-mono text-xs uppercase tracking-widest text-muted">{{ .label }}</h2>
     {{- range .shelves }}
     {{- $kind := .kind | default $section.kind }}
-    {{- $items := slice }}{{ range .items }}{{ $items = $items | append (merge (dict "kind" $kind) .) }}{{ end }}
-    {{ partial "components/shelf.html" (dict "label" .label "items" (partial "func/shelf-order.html" $items) "card" "impossible-list/cover-card.html") }}
+    {{- /* wpm rides along so a book card can word its reading time. */}}
+    {{- $wpm := .wpm | default 0 }}
+    {{- $items := slice }}{{ range .items }}{{ $items = $items | append (merge (dict "kind" $kind "wpm" $wpm) .) }}{{ end }}
+    {{- $noun := index $nouns .label | default (index $nouns $sectionLabel) | default "titles" }}
+    {{- $stats := partial "impossible-list/shelf-stats.html" (dict "label" .label "section" $sectionLabel "noun" $noun "kind" $kind "items" $items "wpm" .wpm) }}
+    {{ partial "components/shelf.html" (dict "label" .label "items" (partial "func/shelf-order.html" $items) "card" "impossible-list/cover-card.html" "stats" $stats) }}
     {{- end }}
   </section>
   {{- end }}
@@ -69,6 +78,9 @@
 </div>
 
 {{- if or .Params.games .Params.books .Params.films }}
+{{- with resources.Get "css/pages/impossible-list/impossible-list.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" />
+{{- end }}
 {{/* Drill-down modal for every shelf. Layout/motion live in base.css
      ([data-game-modal] block); scripts/site/games/impossible-modal.ts removes [hidden] and
      toggles [data-open]. Mobile drops from the top, desktop slides in from the
@@ -81,26 +93,32 @@
         <button type="button" data-game-close aria-label="Close" class="absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg/80 text-muted backdrop-blur transition-colors hover:!text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="h-5 w-5"><path d="M6 18 18 6M6 6l12 12" /></svg>
         </button>
-        <div class="relative">
-          <div data-game-media data-kind="game"></div>
-          <div data-game-dots hidden class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-bg/70 px-2 py-1 backdrop-blur"></div>
-        </div>
-        <div class="p-5">
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
-            <span class="flex items-center gap-2">
-              {{- range $code, $name := $consoleNames }}
-              <span data-console-icon-for="{{ $code }}" hidden role="img" aria-label="{{ $name }}" title="{{ $name }}" class="shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-auto">{{ partial "func/console-icon.html" (dict "code" $code) }}</span>
-              {{- end }}
-              <h3 id="game-modal-title" data-game-title class="m-0 text-lg font-medium text-fg"></h3>
-            </span>
-            <span class="flex items-center">
-              <span data-game-stars class="flex items-center"></span>
-              <span data-game-status hidden class="font-mono text-xs text-muted"></span>
-            </span>
+        {{- /* A shelf header fills the stats slot and hides the detail
+               (scripts/site/games/shelf-stats.ts); a card does the reverse. */}}
+        <div data-shelf-stats-slot hidden class="p-5 pt-6"></div>
+        <div data-game-detail>
+          <div class="relative">
+            <div data-game-media data-kind="game"></div>
+            <div data-game-dots hidden class="pointer-events-none absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-bg/70 px-2 py-1 backdrop-blur"></div>
           </div>
-          <div data-game-series hidden class="mt-3"></div>
-          <p data-game-blurb class="mt-3 text-sm leading-relaxed text-muted"></p>
-          {{ partial "components/review-pitch-toggle.html" . }}
+          <div class="p-5">
+            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5">
+              <span class="flex items-center gap-2">
+                {{- range $code, $name := $consoleNames }}
+                <span data-console-icon-for="{{ $code }}" hidden role="img" aria-label="{{ $name }}" title="{{ $name }}" class="shrink-0 text-accent [&_svg]:h-5 [&_svg]:w-auto">{{ partial "func/console-icon.html" (dict "code" $code) }}</span>
+                {{- end }}
+                <h3 id="game-modal-title" data-game-title class="m-0 text-lg font-medium text-fg"></h3>
+              </span>
+              <span class="flex items-center">
+                <span data-game-stars class="flex items-center"></span>
+                <span data-game-status hidden class="font-mono text-xs text-muted"></span>
+              </span>
+            </div>
+            <p data-game-meta hidden class="m-0 mt-1 font-mono text-xs text-muted"></p>
+            <div data-game-series hidden class="mt-3"></div>
+            <p data-game-blurb class="mt-3 text-sm leading-relaxed text-muted"></p>
+            {{ partial "components/review-pitch-toggle.html" . }}
+          </div>
         </div>
       </div>
     </div>

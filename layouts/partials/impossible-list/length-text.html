@@ -1,0 +1,19 @@
+{{- /*
+  impossible-list/length-text — a length worded for a card's drawer or a series
+  checklist row: "2 h 22 min" for a film's runtime, "≈ 9.1 h · 520 pages" for a
+  book, "≈ 30 h" for a game or a show's whole run.
+
+    {{ partial "impossible-list/length-text.html" (dict "minutes" 142 "raw" 142 "kind" "movie") }}
+*/ -}}
+{{- $minutes := .minutes -}}
+{{- $text := "" -}}
+{{- if le $minutes 0.0 -}}
+{{- else if eq .kind "movie" -}}
+  {{- $h := int (math.Floor (div $minutes 60)) -}}
+  {{- $m := int (math.Round (sub $minutes (mul $h 60))) -}}
+  {{- $text = cond (gt $h 0) (printf "%d h %d min" $h $m) (printf "%d min" $m) -}}
+{{- else -}}
+  {{- $text = printf "≈ %s" (partial "impossible-list/hours.html" (div $minutes 60)) -}}
+{{- end -}}
+{{- if and $text (eq .kind "book") }}{{ $text = printf "%s · %s pages" $text (lang.FormatNumber 0 .raw) }}{{ end -}}
+{{- return $text -}}

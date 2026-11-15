@@ -1,0 +1,142 @@
+/* Shelf overview (layouts/partials/impossible-list/shelf-stats.html): four
+   pages on a vertical scroll-snap carousel beside a column of dots, which
+   scripts/site/games/shelf-stats.ts wires. overscroll-behavior keeps a swipe
+   past the last page from scrolling the site underneath. */
+.shelf-stats {
+  display: flex;
+  gap: 0.75rem;
+}
+.shelf-stats__pages {
+  flex: 1;
+  min-width: 0;
+  height: 18rem; /* the tallest page (longest & shortest), measured */
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.shelf-stats__pages::-webkit-scrollbar {
+  display: none;
+}
+/* Every page is the carousel's height, so the panel never resizes mid-scroll.
+   Under its label, a page's body is centred in what's left; the ratings chart
+   instead grows to fill it (flex-1 on its list). */
+.shelf-stats__page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+.shelf-stats__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+/* The finish line's calendar gains and loses rows as the pace changes, so its
+   picker and date stay pinned at the top (centring would move the buttons
+   under the cursor) and only the calendar centres in the space below. */
+[data-finish-line] .shelf-stats__body {
+  justify-content: flex-start;
+}
+[data-finish-grid] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+.shelf-stats__dots {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.shelf-stats__dots button {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: rgb(var(--c-border));
+  transition: background-color 200ms ease, height 200ms ease;
+}
+.shelf-stats__dots button[aria-current='true'] {
+  height: 1.25rem;
+  background: rgb(var(--c-accent));
+}
+.shelf-stats__dots button:focus-visible {
+  outline: 2px solid rgb(var(--c-accent) / 0.5);
+  outline-offset: 2px;
+}
+/* The estimate note is page text for readers of the plain page; the panels
+   leave it out to save the room. */
+[data-shelf-stats-slot] .shelf-stats__note,
+[data-shelf-stats-mobile] .shelf-stats__note {
+  display: none;
+}
+
+/* Finish-line calendar: one row per year, one cell per month, filled from this
+   month to the finish month (drawn by shelf-stats.ts). */
+.finish-grid {
+  display: grid;
+  grid-template-columns: 2.25rem repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+.finish-grid__year {
+  font: 10px/1 var(--font-mono, ui-monospace, monospace);
+  color: rgb(var(--c-muted));
+}
+.finish-grid__cell {
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: rgb(var(--c-border) / 0.7);
+  transition: background-color 250ms ease;
+}
+.finish-grid__cell[data-state='past'] {
+  background: rgb(var(--c-border) / 0.25);
+}
+.finish-grid__cell[data-state='busy'] {
+  background: rgb(var(--c-accent) / 0.75);
+}
+.finish-grid__cell[data-state='end'] {
+  background: rgb(var(--c-accent));
+  box-shadow: 0 0 0 2px rgb(var(--c-bg)), 0 0 0 3px rgb(var(--c-accent));
+}
+
+/* The bars grow as their page scrolls into view: shelf-stats.ts sets
+   [data-seen] on a page the moment any of it shows, and the rings on the first
+   page sweep from scripts/site/widgets/perf-meters.ts instead. Transforms only,
+   so the static width and height stay the source of truth. */
+.shelf-stats__page[data-seen] .shelf-stats__fill {
+  transform-origin: left center;
+  animation: shelf-stats-grow-x 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.shelf-stats__page[data-seen] .shelf-stats__bar {
+  transform-origin: center bottom;
+  animation: shelf-stats-grow-y 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.shelf-stats__page[data-seen] li:nth-child(2) .shelf-stats__bar { animation-delay: 40ms; }
+.shelf-stats__page[data-seen] li:nth-child(3) .shelf-stats__bar { animation-delay: 80ms; }
+.shelf-stats__page[data-seen] li:nth-child(4) .shelf-stats__bar { animation-delay: 120ms; }
+.shelf-stats__page[data-seen] li:nth-child(5) .shelf-stats__bar { animation-delay: 160ms; }
+.shelf-stats__page[data-seen] li:nth-child(6) .shelf-stats__bar { animation-delay: 200ms; }
+.shelf-stats__page[data-seen] li:nth-child(7) .shelf-stats__bar { animation-delay: 240ms; }
+.shelf-stats__page[data-seen] li:nth-child(8) .shelf-stats__bar { animation-delay: 280ms; }
+.shelf-stats__page[data-seen] li:nth-child(9) .shelf-stats__bar { animation-delay: 320ms; }
+.shelf-stats__page[data-seen] li:nth-child(10) .shelf-stats__bar { animation-delay: 360ms; }
+
+@keyframes shelf-stats-grow-x {
+  from { transform: scaleX(0); }
+}
+@keyframes shelf-stats-grow-y {
+  from { transform: scaleY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shelf-stats__page[data-seen] .shelf-stats__fill,
+  .shelf-stats__page[data-seen] .shelf-stats__bar { animation: none; }
+  .shelf-stats__dots button,
+  .finish-grid__cell { transition: none; }
+}

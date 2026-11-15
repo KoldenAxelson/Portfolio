@@ -13,24 +13,15 @@
   Optional `mark` (dict "icon" "building-library" "label" "Classic"): a small
   icon chip in the top-right corner that tags the kind of item (a classic on
   the Impossible List's book shelves). Unlike a badge it leaves the dimming alone.
-  Optional `more` (dict "label" "More to watch"): there's more of it to get
-  through (a series started, a show I haven't kept up with), as an ellipsis
-  chip in the bottom-right corner, styled like the mark.
+  Optional `more` (dict "label" "More to watch" "icon" "ellipsis-horizontal"):
+  where I am with it when that's not simply done or not started (partway,
+  following, dropped — func/shelf-state.html), as a chip in the bottom-right
+  corner, styled like the mark. The icon defaults to an ellipsis.
 */ -}}
 {{/* One 288px file per cover (retinaOnly): 1x screens scale it down, which
      costs nothing visible at this size and halves the files the shelves
-     publish against Cloudflare Pages' file cap. q68 rather than the
-     pipeline's 80: at this size the difference doesn't show. */}}
-{{/* Every cover gets the same 2:3 box. Real covers run from about 1.2 to 1.8
-     tall-per-wide, so they are stretched to it; anything further off (a
-     box-set strip, a landscape photo) would distort badly, so those are
-     cropped instead. */}}
-{{- $thumb := dict -}}
-{{- with .slug }}{{ with index (resources.Match (printf "%s/%s.*" $.dir .)) 0 }}
-  {{- $heightPerWidth := div (float .Height) .Width -}}
-  {{- $isNearTwoByThree := and (ge $heightPerWidth 1.2) (le $heightPerWidth 1.8) -}}
-  {{- $thumb = partial "func/cover.html" (dict "path" (printf "/%s" .Name) "width" 144 "height" 216 "stretch" $isNearTwoByThree "q" 68 "retinaOnly" true) -}}
-{{- end }}{{ end -}}
+     publish against Cloudflare Pages' file cap. */}}
+{{- $thumb := partial "func/shelf-thumb.html" (dict "dir" .dir "slug" .slug) -}}
 <span class="relative block aspect-[2/3] overflow-hidden rounded-lg border transition duration-200 group-hover/cover:-translate-y-1 group-focus-visible/cover:-translate-y-1 motion-reduce:transition-none {{ if .badge }}border-accent bg-border/15 ring-2 ring-accent/60{{ else }}border-border/60 bg-border/15{{ end }}">
   {{- with .badge }}
   <span class="absolute left-1.5 top-1.5 z-10 inline-flex items-center gap-1 rounded-full bg-accent px-2 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-wide text-bg shadow">
@@ -44,7 +35,7 @@
   {{- end }}
   {{- with .more }}
   <span title="{{ .label }}" class="absolute bottom-1.5 right-1.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded-full border border-accent/70 bg-bg/90 text-accent shadow">
-    {{- partial "func/svg-icon.html" (dict "name" "ellipsis-horizontal" "class" "h-4 w-4" "width" "2.5") }}<span class="sr-only">{{ .label }}</span>
+    {{- partial "func/svg-icon.html" (dict "name" (.icon | default "ellipsis-horizontal") "class" "h-4 w-4" "width" "2.5") }}<span class="sr-only">{{ .label }}</span>
   </span>
   {{- end }}
   {{- with $thumb.src }}

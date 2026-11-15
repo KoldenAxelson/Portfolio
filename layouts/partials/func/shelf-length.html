@@ -1,0 +1,45 @@
+{{- /*
+  shelf-length — how long one /impossible-list/ entry is and how much of it is
+  behind me, in minutes. Used by the overview (impossible-list/shelf-stats.html)
+  and the cards' length line (impossible-list/length-text.html).
+
+    {{ $len := partial "func/shelf-length.html" (dict "item" . "kind" "book" "wpm" 260) }}
+
+  Lengths are written per entry, or per series part, as `hours` (games),
+  `pages` (books) or `minutes` (films) in content/impossible-list.md; `seen` is
+  in the same unit. Returns:
+    total, got, left  minutes; got is all of a done entry, a series' done parts,
+                      or `seen`; a dropped entry has nothing left
+    raw               the total in its written unit (pages for a book)
+    parts             per series part: (dict "minutes" "raw"), else empty; a
+                      skipped part is listed here but left out of the totals
+    perUnit           minutes per written unit
+    wordsPerPage      the page size assumed for books, for the overview's note
+*/ -}}
+{{- /* Pages to minutes: a typical paperback page holds about 250 words, read
+       at the shelf's wpm (Brysbaert 2019's adult averages, set per shelf). */ -}}
+{{- $wordsPerPage := 250.0 -}}
+{{- $item := .item -}}
+{{- $field := index (dict "game" "hours" "book" "pages" "movie" "minutes" "show" "minutes") .kind -}}
+{{- $wpm := .wpm | default 238 -}}
+{{- $perUnit := index (dict "hours" 60.0 "pages" (div $wordsPerPage (float $wpm)) "minutes" 1.0) $field -}}
+{{- $state := partial "func/shelf-state.html" $item -}}
+{{- $raw := 0.0 -}}
+{{- $rawGot := 0.0 -}}
+{{- $parts := slice -}}
+{{- with $item.series -}}
+  {{- range . }}
+    {{- $v := float (index . $field | default 0) -}}
+    {{- $parts = $parts | append (dict "minutes" (mul $v $perUnit) "raw" $v) -}}
+    {{- if ne .skip true }}{{ $raw = add $raw $v }}{{ if .done }}{{ $rawGot = add $rawGot $v }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- else -}}
+  {{- $raw = float (index $item $field | default 0) -}}
+{{- end -}}
+{{- if in (slice "done" "caught-up") $state.key }}{{ $rawGot = $raw -}}
+{{- else if $item.seen }}{{ $rawGot = math.Min $raw (float $item.seen) -}}
+{{- end -}}
+{{- $total := mul $raw $perUnit -}}
+{{- $got := mul $rawGot $perUnit -}}
+{{- $left := cond (eq $state.key "dropped") 0.0 (sub $total $got) -}}
+{{- return dict "total" $total "got" $got "left" $left "raw" $raw "parts" $parts "perUnit" $perUnit "field" $field "wordsPerPage" $wordsPerPage -}}

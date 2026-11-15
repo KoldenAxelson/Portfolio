@@ -16,6 +16,8 @@ export interface GameCardEls {
   dots: HTMLElement | null;
   stars: HTMLElement | null;
   status: HTMLElement | null;
+  // Where I am with it and how long it is ("Dropped · ≈ 290 h"), from data-meta.
+  meta: HTMLElement | null;
   series: HTMLElement | null;
   consoleIcons: HTMLElement[];
   textToggle: HTMLElement | null;
@@ -99,6 +101,10 @@ export function populateGameCard(data: DOMStringMap, els: GameCardEls): void {
     } else {
       els.status.hidden = true;
     }
+  }
+  if (els.meta) {
+    els.meta.textContent = data.meta || '';
+    els.meta.hidden = !data.meta;
   }
   if (els.series) {
     const entries = parseList<SeriesEntry>(data.series);
