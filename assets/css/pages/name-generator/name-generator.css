@@ -1,0 +1,25 @@
+/* The name generator (name-generator/forge). The shared box is css/pages/video-notes/shell.css. */
+.ng-lab{display:block;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.09em;text-transform:uppercase;color:rgb(var(--c-muted));margin-bottom:.4rem;}
+.ng-step+.ng-step{margin-top:1rem;}
+.ng-chips{display:flex;flex-wrap:wrap;gap:.4rem;}
+.ng-chips .vn-btn{font-size:.8rem;padding:.32rem .7rem;}
+.ng-count{font-family:var(--font-mono);font-size:.68rem;color:rgb(var(--c-muted));margin-left:.2rem;}
+.ng-own{display:block;margin-top:.8rem;}
+.ng-own textarea{resize:vertical;min-height:2.6rem;}
+.ng-row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.9rem 1.4rem;}
+.ng-check{display:flex;align-items:center;gap:.45rem;font-size:.85rem;color:rgb(var(--c-fg));}
+.ng-check input{accent-color:rgb(var(--c-accent));width:1rem;height:1rem;}
+.ng-check input:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;}
+.ng-names{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.45rem;}
+.ng-names:empty{display:none;}
+.ng-name{width:100%;text-align:left;font:inherit;font-size:.95rem;font-weight:500;padding:.45rem .65rem;border-radius:.45rem;border:1px solid rgb(var(--c-border));background:rgb(var(--c-bg));color:rgb(var(--c-fg));cursor:pointer;overflow-wrap:anywhere;}
+.ng-name:hover{border-color:rgb(var(--c-accent) / .6);}
+.ng-name:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:1px;}
+.ng-why-head{margin:0 0 .35rem;font-weight:600;}
+.ng-why-steps{margin:0;padding-left:1.2rem;}
+.ng-why-steps li+li{margin-top:.15rem;}
+.ng-source{margin-top:1rem;font-size:.8rem;color:rgb(var(--c-muted));}
+.ng-source summary{cursor:pointer;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;}
+.ng-source summary:focus-visible{outline:2px solid rgb(var(--c-accent));outline-offset:2px;}
+.ng-source p{margin:.6rem 0 0;line-height:1.5;}
+.ng-source b{color:rgb(var(--c-fg));}

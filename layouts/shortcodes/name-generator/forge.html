@@ -1,0 +1,46 @@
+{{- /* name-generator/forge: live widget; behaviour in static/js/name-generator/ng-forge.js.
+       Lists come from data/name-generator/corpora.yaml, plus Dagea's place names read
+       from data/dagea/regions.yaml: every one-word name and seat, with "The " dropped (a capital of "None" is no seat),
+       so the map and the generator can't drift apart. ng-forge.js reads #ng-data. */ -}}
+{{- $dagea := slice -}}
+{{- range site.Data.dagea.regions.places -}}
+  {{- range slice .name .capital -}}
+    {{- $word := strings.TrimPrefix "The " (. | default "") -}}
+    {{- if and $word (ne $word "None") (not (strings.Contains $word " ")) (not (in $dagea $word)) }}{{ $dagea = $dagea | append $word }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- $corpora := slice (dict "key" "dagea" "label" "Dagea" "note" "Every one-word place and seat on my hand-drawn map of Dagea. Only a handful, so mix in a real list." "names" $dagea) -}}
+{{- $corpora = $corpora | append (index site.Data "name-generator" "corpora") -}}
+{{- $defaults := slice "dagea" "german-places" -}}
+<div class="not-prose vn-demo" id="ng-forge" data-vn-src="/js/name-generator/ng-forge.js" data-vn-init="NgForge">
+<div class="vn-demo-label">Live · learn from a list, then make up new names</div>
+<div class="ng-step"><span class="ng-lab">Learn from (pick one or mix several)</span>
+<div class="ng-chips" id="ng-lists" role="group" aria-label="Name lists">
+{{- range $corpora }}
+  <button type="button" class="vn-btn vn-btn-ghost" data-key="{{ .key }}" aria-pressed="{{ cond (in $defaults .key) "true" "false" }}" title="{{ .note }}">{{ .label }} <span class="ng-count">{{ len .names }}</span></button>
+{{- end }}
+</div>
+<label class="ng-own"><span class="ng-lab">Or add your own, one per line or separated by commas</span>
+<textarea class="vn-input" id="ng-own" rows="2" placeholder="Aldric, Brannoc, Caelith…"></textarea></label>
+</div>
+<div class="ng-step ng-row">
+  <div><span class="ng-lab" id="ng-order-lab">Letters of memory</span>
+  <div class="ng-chips" id="ng-order" role="group" aria-labelledby="ng-order-lab">
+    <button type="button" class="vn-btn vn-btn-ghost" data-order="1" aria-pressed="false">1</button>
+    <button type="button" class="vn-btn vn-btn-ghost" data-order="2" aria-pressed="false">2</button>
+    <button type="button" class="vn-btn vn-btn-ghost" data-order="3" aria-pressed="true">3</button>
+    <button type="button" class="vn-btn vn-btn-ghost" data-order="4" aria-pressed="false">4</button>
+  </div></div>
+  <label class="ng-check"><input type="checkbox" id="ng-new" checked /> Only names that aren't in the lists</label>
+  <button type="button" class="vn-btn" id="ng-go">Make names</button>
+</div>
+<ol class="ng-names" id="ng-names" aria-label="Generated names"></ol>
+<div class="vn-verdict" id="ng-why" aria-live="polite">Pick a name to see how the chain built it, letter by letter.</div>
+<details class="ng-source"><summary>What it learns from</summary>
+{{- range $corpora }}
+<p><b>{{ .label }}</b> ({{ len .names }}). {{ .note }} {{ delimit .names ", " }}.</p>
+{{- end }}
+</details>
+<script type="application/json" id="ng-data">{{ $corpora | jsonify | safeJS }}</script>
+<div class="vn-caption">Everything runs in your browser and nothing is saved. The lists are real names (plus my map's); the output is new strings with their letter patterns, so check a name before it goes on a character, since the chain can't tell a good name from a rude word.</div>
+</div>

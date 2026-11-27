@@ -6,3 +6,8 @@
   url: "https://youtu.be/40SnEd1RWUU"
   meta: "Kai Lentit · YouTube · watched October 2026"
   note: "The steps, their order, and every quote on this page. Posted February 2026."
+- tag: Video
+  title: "If you've deployed anything since 2015, I have bad news..."
+  url: "https://youtu.be/rMaMe32qQkA"
+  meta: "Fireship · YouTube · watched November 2026"
+  note: "The Code Report for November 20, 2026: the Optimizely script attack, Java's Base64 decoder bug and the nginx HTTP/2 flow-control bug."

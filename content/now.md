@@ -2,7 +2,7 @@
 title: "Now"
 description: "What Konrad Wright is focused on right now: what he's building, playing, reading and learning."
 layout: "now"
-updated: 2026-11-15
+updated: 2026-11-25
 # Only what's happening now. Anything "up next" belongs on the Impossible
 # List, not here.
 #
@@ -25,8 +25,8 @@ working:
 building:
   - page: "/projects/widda"
     icon: "/covers/widda.svg"
-    status: "In Google's OAuth review"
-    line: "A monetization tool for YouTubers. Built and deployed; Google is checking it before it goes to the Chrome Web Store."
+    status: "Live on the Chrome Web Store"
+    line: "A monetization tool for YouTubers. Google signed off, the extension is out, and creator billing goes live next."
   - page: "/projects/codeturtle"
     icon: "/covers/codeturtle.webp"
     status: "Fixing what its first real run showed"

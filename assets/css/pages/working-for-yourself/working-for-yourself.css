@@ -13,3 +13,19 @@
 .wy-bar-cm{display:block;height:100%;width:70%;background:rgb(var(--c-accent));}
 .wy-bar-vc{display:block;height:100%;width:30%;background:rgba(217,83,79,.7);}
 @media (prefers-reduced-motion:no-preference){.wy-bar span{transition:width .2s ease;}}
+/* The value quadrant (working-for-yourself/value). Cells are laid out top-left,
+   top-right, bottom-left, bottom-right; wy-value.js names them by data-q. */
+.wy-va-map{position:relative;margin-top:1rem;padding:0 0 1.3rem 1.3rem;}
+.wy-va-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:16/9;max-height:16rem;width:100%;border:1px solid rgb(var(--c-border));border-radius:.5rem;overflow:hidden;}
+.wy-va-cell{display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--c-muted));border:1px dashed rgb(var(--c-border) / .7);}
+.wy-va-cell.is-on{color:rgb(var(--c-fg));background:rgb(var(--c-border) / .3);}
+.wy-va-cell.is-on[data-q="value"]{background:rgb(var(--c-accent) / .14);}
+.wy-va-dot{position:absolute;width:.9rem;height:.9rem;margin:-.45rem 0 0 -.45rem;border-radius:999px;background:rgb(var(--c-accent));box-shadow:0 0 0 3px rgb(var(--c-bg));left:90%;top:90%;}
+@media (prefers-reduced-motion:no-preference){.wy-va-dot{transition:left .2s ease,top .2s ease;}}
+.wy-va-axis{position:absolute;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;color:rgb(var(--c-muted));}
+.wy-va-x{bottom:0;left:1.3rem;right:0;text-align:center;}
+.wy-va-y{left:0;top:0;bottom:1.3rem;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;}
+.wy-va-fields{margin-top:.4rem;}
+@media (min-width:640px){.wy-va-fields{grid-template-columns:1fr 1fr;}}
+#wy-va-presets{margin-top:0;gap:.45rem;}
+#wy-va-presets .vn-btn{font-size:.78rem;padding:.32rem .7rem;}

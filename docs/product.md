@@ -113,9 +113,11 @@ Real, verifiable, and safe to use:
 - **Shipped products:** VisorPlate (visorplate-us.com; shipped, never closed a
   dealership, on hiatus since August 2026), BigHammerGarage (bighammergarage.com, delivered contract), Neofolio (MIT,
   public repo), Crunchy (public repo).
-- **In progress:** Widda (widda.club), built and deployed but pre-launch: Google
-  OAuth verification submitted 2026-10-30, Chrome Web Store listing not yet
-  submitted, Stripe billing in test mode. GrowGo
+- **Launched:** Widda (widda.club), live on the Chrome Web Store since
+  2026-11-19 after Google approved its YouTube scope on 2026-11-01; extension
+  source public (MIT) at github.com/KoldenAxelson/widda-extension; Stripe
+  billing in test mode until December 2026.
+- **In progress:** GrowGo
   (hyperlocal food marketplace), resurrected August 2026 — working Flutter
   prototype + Cloudflare Workers/D1 backend, pre-launch; its investor pitch is
   passcode-gated at `/misc/growgo`. Harmony Pulse (iPhone and Apple Watch app
@@ -154,8 +156,9 @@ Real, verifiable, and safe to use:
 **Absences that must not be fabricated:** there are no testimonials, no customer
 logos, no user counts, no revenue figures, no press coverage, no case studies,
 and no performance benchmarks. Konrad's degree-level education is general college
-coursework at Cuesta College — do not upgrade it. Widda has not launched and is not
-on the Chrome Web Store; do not imply either. GrowGo has not launched and has no revenue; do not imply otherwise,
+coursework at Cuesta College — do not upgrade it. Widda is live on the Chrome Web Store
+but has no published user counts, ratings or revenue, and creator billing is
+not live yet; do not imply otherwise. GrowGo has not launched and has no revenue; do not imply otherwise,
 and never surface or guess its pitch passcode. Harmony Pulse is not on the App
 Store and has no price, launch date or users beyond its one tester; it is a
 training aid and must never be described as a veterinary or medical device.

@@ -1,0 +1,42 @@
+{{- /*
+  misc/live/name-generator — the Name Generator card: a few of Dagea's real
+  place names on the left, and a new one built from them letter by letter, each
+  letter with the chain's little choice of next letters above it (the picked
+  one lit). The names and bar heights are poster art, not a run of the
+  generator. SVG + CSS (assets/css/pages/misc/motifs.css, .mf-ng), with one
+  keyframe per letter in the <style> below: each letter appears at its own
+  step but they all clear together, so the loop never shows half a name.
+  Letters fall back to visible, so reduced motion shows the finished name.
+*/ -}}
+{{- $sources := slice "Kronstadt" "Waldheim" "Steinmark" "Kornfeld" "Grimmhold" "Seehaven" -}}
+{{- $name := "Grenzheim" -}}
+{{- $bars := slice (slice 9 20 6) (slice 14 5 18) (slice 21 8 4) (slice 6 17 11) (slice 12 4 19) (slice 18 9 7) (slice 5 22 10) (slice 16 7 12) (slice 8 13 20) -}}
+{{- $picks := slice 1 2 0 1 2 0 1 0 2 -}}
+{{- $stepSeconds := 0.3 -}}
+{{- $loopSeconds := add (mul (len $name) $stepSeconds) 4 -}}
+{{- $clearAt := 88 -}}{{/* percent of the loop when the whole name clears */}}
+{{- $advance := 13.2 -}}{{/* a monospace character's width at font-size 22 */}}
+{{- $x0 := 124 -}}
+<span class="mf mf-ng" aria-hidden="true" data-poster="0.7" style="--loop: {{ $loopSeconds }}s">
+<style>
+  {{- range $i := seq 0 (len $name) }}
+  {{- $at := div (mul $i $stepSeconds 100.0) $loopSeconds }}
+  @keyframes mf-ng-k{{ $i }} { 0%, {{ printf "%.2f" $at }}% { opacity: 0; } {{ printf "%.2f" (add $at 0.01) }}%, {{ $clearAt }}% { opacity: 1; } {{ add $clearAt 0.01 }}%, 100% { opacity: 0; } }
+  {{- end }}
+</style>
+<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+  <text class="kicker" x="14" y="18">LEARNS FROM REAL NAMES</text>
+  {{- range $i, $source := $sources }}
+  <text class="mono ng-src" x="16" y="{{ add 52 (mul $i 21) }}" font-size="8.5">{{ $source }}</text>
+  {{- end }}
+  <path class="stroke-accent ng-arrow" d="M88 104 H112 M106 99 L112 104 L106 109" stroke-width="1.4" />
+  {{- range $i, $c := split $name "" }}
+  {{- $x := add $x0 (mul $i $advance) }}
+    {{- range $j, $h := index $bars $i }}
+  <rect class="ng-bar{{ if eq $j (index $picks $i) }} is-pick{{ end }}" x="{{ add $x 1.5 (mul $j 3.8) }}" y="{{ sub 96 $h }}" width="2.8" height="{{ $h }}" style="animation-name: mf-ng-k{{ $i }}" />
+  {{- end }}
+  <text class="mono fg ng-ch" x="{{ $x }}" y="124" font-size="22" font-weight="600" style="animation-name: mf-ng-k{{ $i }}">{{ $c }}</text>
+  {{- end }}
+  <text class="mono accent ng-new" x="{{ $x0 }}" y="146" font-size="7" letter-spacing=".14em" style="animation-name: mf-ng-k{{ len $name }}">NEW · NOT ON THE LIST</text>
+</svg>
+</span>

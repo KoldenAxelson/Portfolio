@@ -1,0 +1,29 @@
+{{- /* working-for-yourself/value: live widget; behaviour in static/js/working-for-yourself/wy-value.js. */ -}}
+<div class="not-prose vn-demo" id="wy-value" data-vn-src="/js/working-for-yourself/wy-value.js" data-vn-init="WyValue">
+<div class="vn-demo-label">Live · where your offer sits on desirability and scarcity</div>
+<div class="vn-controls" id="wy-va-presets" role="group" aria-label="Examples">
+  <button type="button" class="vn-btn vn-btn-ghost" data-d="9" data-s="1" aria-pressed="true">Tap water</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-d="7" data-s="9">Gold</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-d="5" data-s="1">A plain T-shirt</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-d="8" data-s="7">The same shirt, famous logo</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-d="1" data-s="9">A one-of-a-kind ugly mug</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-d="1" data-s="1">Spam email</button>
+</div>
+<div class="wy-va-map">
+  <div class="wy-va-grid" aria-hidden="true">
+    <span class="wy-va-cell" data-q="who-cares">Who cares</span>
+    <span class="wy-va-cell" data-q="value">Value</span>
+    <span class="wy-va-cell" data-q="pollution">Pollution</span>
+    <span class="wy-va-cell is-on" data-q="commodity">Commodity</span>
+    <span class="wy-va-dot" id="wy-va-dot"></span>
+  </div>
+  <span class="wy-va-axis wy-va-x" aria-hidden="true">more desirable →</span>
+  <span class="wy-va-axis wy-va-y" aria-hidden="true">scarcer →</span>
+</div>
+<div class="wy-fields wy-va-fields">
+  <label class="wy-slide"><span class="wy-lab">Desirable: <b id="wy-va-dlab">9</b> / 10</span><input id="wy-va-d" type="range" min="0" max="10" step="1" value="9" /></label>
+  <label class="wy-slide"><span class="wy-lab">Scarce: <b id="wy-va-slab">1</b> / 10</span><input id="wy-va-s" type="range" min="0" max="10" step="1" value="1" /></label>
+</div>
+<div class="vn-verdict is-bad" id="wy-va-out" aria-live="polite">Wanted, and everywhere: a commodity. You can sell it, but only on price.</div>
+<div class="vn-caption">The four corners are the video's quadrant; the examples' positions are my guesses, so drag the sliders to argue with them, or rate your own offer by asking what people get from it and whether they could get that elsewhere.</div>
+</div>

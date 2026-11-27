@@ -14,7 +14,7 @@
 # box, with behaviour lazy-loaded from static/js/vps-protection/.
 # ─────────────────────────────────────────────────────────────────────────────
 title: "VPS Protection"
-description: "Notes on a comedy skit about installing OpenClaw on a VPS, in which a security expert walks an AI bro through hardening a fresh Linux server: SSH keys, a firewall, fail2ban, automatic updates, Tailscale, and only then the app. With the order as a puzzle and the commands for Ubuntu."
+description: "Notes on a comedy skit about installing OpenClaw on a VPS, in which a security expert walks an AI bro through hardening a fresh Linux server: SSH keys, a firewall, fail2ban, automatic updates, Tailscale, and only then the app. With the order as a puzzle, the commands for Ubuntu, and the week of real bugs that proved the point."
 # Blank by default — uncomment to put a line under the H1 in the banner.
 #lead: "Lock the doors before you move in."
 blurb: "A skit about an AI bro installing OpenClaw on a VPS turns out to be the best server-hardening guide I've seen. The steps, the order, the commands."
@@ -133,6 +133,22 @@ don't talk to these people"). Then logging, disk protection, backups, and the
 app's own security audit if it has one. Didn't they do security already? No,
 says the expert: security needs to live rent free in your mind at all times.
 
+## Three bugs in three days
+
+The 900 dependencies stopped being a joke in the week Fireship's Code Report
+covered on November 20, 2026: three serious bugs, all in code someone else
+wrote. An A/B testing script that 178 sites loaded from its maker's CDN served
+their visitors malware. Java 17 and later shipped a fast Base64 decoder for
+newer server chips that could be pushed into running an attacker's code, and
+nginx had an HTTP/2 bug from 2015 that let anyone who could reach the server
+run commands on it.
+
+The lesson I'd keep is that hardening protects the box, and everything on it
+is still a stranger's code. Patch the day a fix ships, since unattended-upgrades
+only covers what apt installed, and a JVM unpacked by hand or a script pulled
+from someone's CDN waits on you. And keep whatever you can off the public
+internet, because the nginx exploit first has to reach the server.
+
 ## Where it lands
 
 All of that buys a server with no public SSH and no public web ports, reachable
@@ -200,8 +216,9 @@ touch.
 
 ## Sources {#sources}
 
-One video, watched in October 2026. Everything above is a synthesis of the
-skit, not independent research. The twelve seconds and the 98.1% are its
+Two videos, watched in October and November 2026. Everything above is a
+synthesis of them, not independent research. The three bugs, the 178 sites and
+the dates are Fireship's account, five days old when I added it and unchecked. The twelve seconds and the 98.1% are its
 numbers. The captions mangle a few names, so I've left out the specific
 alternative init systems and what the bro wanted to bet on. The commands are
 mine and assume Ubuntu 24.04, where SSH is socket activated; on older releases

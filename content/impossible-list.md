@@ -2,7 +2,7 @@
 title: "Impossible List"
 description: "A living list of what Konrad Wright wants to do in life, the skills he wants to earn and the adventures he wants to take, plus the games he plays, the books he reads and the movies and shows he watches — designed to keep growing rather than get finished."
 layout: "impossible-list"
-updated: 2026-11-15
+updated: 2026-11-27
 # Blank by default — uncomment to put a line under the H1 in the banner.
 #lead: "Not a bucket list you complete — one you keep adding to. The idea (borrowed from Joel Runyon) is that the list should always outrun you."
 groups:
@@ -739,6 +739,14 @@ books:
           done: false
           cover: "flatline-constructs"
           pitch: "Mark Fisher's 1999 PhD thesis, published in 2018: a dense theory of how fiction like Neuromancer and Crash blurs the line between human and machine. Hard going, from the writer who later wrote Capitalist Realism."
+        - title: "My Side of the Mountain"
+          pages: 177
+          year: 1959
+          done: true
+          rating: 2.0
+          cover: "my-side-of-the-mountain"
+          pitch: "Sam Gribley leaves his family's crowded New York apartment for the Catskills, makes his home inside a hollowed-out hemlock, trains a falcon he names Frightful and lives off the land through a whole winter. A Newbery Honor book and a classic of wilderness survival for young readers."
+          blurb: "I feel like it's a universal calling for boys to want to leave civilization behind and rough it in the woods. This book speaks to that and plays down the problems we face in daily life. It feels warm and breathes magic into nature."
     - label: "For Study"
       wpm: 238
       items:
@@ -854,6 +862,12 @@ books:
           done: false
           cover: "deep-work"
           pitch: "Cal Newport's case that focused, distraction-free work is both rare and increasingly valuable. Practical rituals for protecting long blocks of concentration, which matters more with every new chat channel and alert."
+        - title: "Essentialism"
+          pages: 272
+          year: 2014
+          done: false
+          cover: "essentialism"
+          pitch: "Greg McKeown's case for doing fewer things on purpose: work out what matters most, say no to the rest, and put everything you saved into the few. Short, and pointed at anyone running more projects than they can finish."
         - title: "Atomic Habits"
           pages: 320
           year: 2018
@@ -866,6 +880,12 @@ books:
           done: false
           cover: "zero-to-one"
           pitch: "Peter Thiel's Stanford lectures on startups: the companies worth building create something new and end up as monopolies, instead of fighting over an existing market. Short and contrarian."
+        - title: "The Hard Thing About Hard Things"
+          pages: 304
+          year: 2014
+          done: false
+          cover: "hard-thing-about-hard-things"
+          pitch: "Ben Horowitz on keeping Loudcloud alive through the dot-com crash, with payroll, layoffs and a stock under a dollar all landing on him at once, until it became Opsware and sold to HP. Most startup books are about the beginning; this one is about the weeks when everything goes wrong, and each chapter opens with a rap lyric."
         - title: "The Almanack of Naval Ravikant"
           pages: 242
           year: 2020
@@ -918,6 +938,18 @@ books:
           done: false
           cover: "letters-on-ethics"
           pitch: "124 letters from Seneca to a friend on time, fear, wealth, friendship and death. Written by one of the richest men in Rome, so the advice on not being owned by your possessions comes with built-in tension. Read one a night."
+        - title: "Thoughts of a Philosophical Fighter Pilot"
+          pages: 241
+          year: 1995
+          done: false
+          cover: "philosophical-fighter-pilot"
+          pitch: "Essays by James Stockdale, the Navy pilot shot down over Vietnam who spent seven and a half years as a prisoner and led the other men in the camp. He had studied Epictetus at Stanford a few years earlier, and this is that Stoicism after it was tested about as hard as a philosophy can be. Read it after the Enchiridion."
+        - title: "How to Think Like a Roman Emperor"
+          pages: 304
+          year: 2019
+          done: false
+          cover: "think-like-a-roman-emperor"
+          pitch: "Donald Robertson, a therapist who works in cognitive behavioral therapy, tells Marcus Aurelius's life and shows how the exercises in Meditations line up with modern CBT. The practical companion to Meditations, with the exercises spelled out."
         - title: "Never Split the Difference"
           pages: 288
           year: 2016
@@ -995,12 +1027,24 @@ books:
           done: false
           cover: "thinking-in-bets"
           pitch: "Former poker pro Annie Duke on deciding under uncertainty: judge decisions by their process, not their outcome, and think in probabilities. A great fit for postmortems, where 'bad outcome' and 'bad call' get confused."
+        - title: "Mistakes Were Made (But Not by Me)"
+          pages: 304
+          year: 2007
+          done: false
+          cover: "mistakes-were-made"
+          pitch: "Two social psychologists, Carol Tavris and Elliot Aronson, on cognitive dissonance: why a person who makes a bad call justifies it, and then digs in deeper with every step. Uncomfortable in the useful way, because you'll catch yourself doing it by chapter two."
         - title: "Mastery"
           pages: 318
           year: 2012
           done: false
           cover: "mastery"
           pitch: "Robert Greene studies masters from Leonardo da Vinci to Darwin and maps the path they shared: a long apprenticeship, then a creative breakthrough."
+        - title: "Team of Rivals"
+          pages: 944
+          year: 2005
+          done: false
+          cover: "team-of-rivals"
+          pitch: "Doris Kearns Goodwin on how Lincoln won the 1860 nomination, put the three men he beat into his cabinet, and kept that cabinet of rivals working through the Civil War. Long, and one of the best books there is on leading people who each think they should be the one in charge."
         - title: "The Simple Path to Wealth"
           pages: 286
           year: 2016
@@ -1051,6 +1095,12 @@ books:
           done: false
           cover: "economics-in-one-lesson"
           pitch: "Hazlitt's one lesson: judge a policy by its effects on everyone and over the long run, not just the immediate, visible ones. A short classic on the seen and the unseen that still frames a lot of economic debate."
+        - title: "The Personal MBA"
+          pages: 416
+          year: 2010
+          done: false
+          cover: "personal-mba"
+          pitch: "Josh Kaufman boils a business degree down to a couple of hundred short mental models: creating value, marketing, sales, delivery and finance, plus how people and systems behave. Built to be skimmed once and then kept on the desk to look things up in."
         - title: "Start Marketing the Day You Start Coding"
           pages: 120
           done: false
@@ -1276,6 +1326,12 @@ books:
           done: false
           cover: "the-most-important-thing"
           pitch: "Howard Marks, cofounder of Oaktree, distills decades of investor memos: second-level thinking, risk, market cycles and contrarianism. Warren Buffett called it 'that rarity, a useful book.'"
+        - title: "What I Learned Losing a Million Dollars"
+          pages: 191
+          year: 1994
+          done: false
+          cover: "losing-a-million-dollars"
+          pitch: "Jim Paul's account of rising fast as a commodities trader, then losing everything on one position he couldn't let go of. The useful half is why: he took the market personally, and the book turns that into rules for knowing when you're wrong and getting out."
         - title: "I Will Teach You to Be Rich"
           pages: 352
           year: 2009
@@ -1288,6 +1344,24 @@ books:
           done: false
           cover: "good-to-great"
           pitch: "Jim Collins's team studied companies that went from average to beating the market for fifteen years and looked for what they had in common: humble leaders, the right people first and one simple focus."
+        - title: "Unreasonable Hospitality"
+          pages: 288
+          year: 2022
+          done: false
+          cover: "unreasonable-hospitality"
+          pitch: "Will Guidara on taking Eleven Madison Park to the top of the world's restaurant rankings by giving guests more than they could expect, like the street hot dog his staff ran out for and plated for a table who'd never had one. The lesson carries to any business that has customers."
+        - title: "Trillion Dollar Coach"
+          pages: 240
+          year: 2019
+          done: false
+          cover: "trillion-dollar-coach"
+          pitch: "Three Google executives, Eric Schmidt among them, on Bill Campbell, a former college football coach who ended up coaching Steve Jobs, Larry Page and a generation of Silicon Valley leaders. About managing people as people, the part of running a company no spreadsheet covers."
+        - title: "The Fish That Ate the Whale"
+          pages: 270
+          year: 2012
+          done: false
+          cover: "fish-that-ate-the-whale"
+          pitch: "Rich Cohen's biography of Sam Zemurray, who started out selling overripe bananas off a railroad siding and ended up running United Fruit, the giant that had bought him out. A brilliant hustler and a moral mess, which makes it as good a warning as it is a playbook."
         - title: "Blue Ocean Strategy"
           pages: 320
           year: 2005
@@ -1460,12 +1534,6 @@ books:
           done: false
           cover: "case-for-catholicism"
           pitch: "Trent Horn answers classic and modern Protestant objections to Catholic teaching, from the papacy and Mary to purgatory and justification."
-        - title: "Why We're Catholic"
-          pages: 208
-          year: 2017
-          done: false
-          cover: "why-were-catholic"
-          pitch: "Trent Horn's plain case for the Catholic faith, from the existence of God and the Resurrection to the Church itself, for skeptics and for Catholics who struggle to explain what they believe."
         - title: "Salvation Is from the Catholic Church"
           pages: 250
           year: 2025
@@ -2055,6 +2123,14 @@ books:
           done: false
           cover: "adam-and-eve-story"
           pitch: "Chan Thomas argues that Earth's crust periodically slips and wipes out civilization, and that flood myths remember the last time. The CIA released a copy it had kept classified, which gave it a cult following; geologists don't accept the theory."
+        - title: "Why We're Catholic"
+          pages: 208
+          year: 2017
+          done: true
+          rating: 2.5
+          cover: "why-were-catholic"
+          pitch: "Trent Horn's plain case for the Catholic faith, from the existence of God and the Resurrection to the Church itself, for skeptics and for Catholics who struggle to explain what they believe."
+          blurb: "If you want most of the common misconceptions about the Catholic faith answered, this is a great start. It's a book you'd hand someone to lower their guard against the faith."
 # Films — three Netflix-style rows, Movies, Shows and Anime, drawn and ordered just like
 # the books (impossible-list/cover-card.html): watched ones by rating, then the
 # rest in the order written here, most recommended first. kind (movie or show)
@@ -2240,6 +2316,22 @@ films:
           cover: "lion-king"
           pitch: "Hamlet with lions: a young prince runs away after his uncle kills his father, and has to come home to take back the throne. Elton John's songs and Hans Zimmer's score, from the peak of Disney's 90s run."
           blurb: "It's great. The musical score is probably the most memorable out of all Disney films. I can play \"In the Jungle\" on the Ocarina."
+        - title: "Dune"
+          year: 2021
+          done: false
+          cover: "dune"
+          pitch: "Denis Villeneuve's adaptation of Frank Herbert's novel: a noble family takes over the desert planet Arrakis and its spice, and is betrayed within weeks. Huge, slow and beautiful, with a Hans Zimmer score you feel in your chest."
+          series:
+            - title: "Dune: Part One"
+              minutes: 155
+              done: false
+            - title: "Dune: Part Two"
+              minutes: 166
+              done: false
+              pitch: "Paul joins the Fremen, learns the desert, and rises toward the holy war he keeps seeing in his visions."
+            - title: "Dune: Part Three"
+              done: false
+              pitch: "Adapts Herbert's Dune Messiah: Paul, now emperor of the known universe, holds more power than one man was meant to. In theaters December 18, 2026, and I have tickets."
         - title: "The Shawshank Redemption"
           minutes: 142
           year: 1994
@@ -2360,6 +2452,18 @@ films:
           done: false
           cover: "hacksaw-ridge"
           pitch: "The true story of Desmond Doss, an Army medic who refused to carry a weapon because of his faith, then saved about 75 men under fire at Okinawa. Mel Gibson directs Andrew Garfield, and the battle scenes are brutal."
+        - title: "Braveheart"
+          minutes: 178
+          year: 1995
+          done: false
+          cover: "braveheart"
+          pitch: "Mel Gibson directs and stars as William Wallace, who leads the Scots against England's Edward I at the end of the 1200s. Three hours of battles, betrayal and the most famous freedom speech in film, and it won Best Picture. My mom's favorite movie."
+        - title: "Excalibur"
+          minutes: 140
+          year: 1981
+          done: false
+          cover: "excalibur"
+          pitch: "John Boorman's King Arthur, from the sword in the stone to the fall of Camelot: Merlin, Lancelot and Guinevere, and the quest for the Grail, in gleaming armor and set to Wagner and Orff's \"O Fortuna\". Operatic and strange. My dad's favorite movie."
         - title: "About Time"
           minutes: 123
           year: 2013

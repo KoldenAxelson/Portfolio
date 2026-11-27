@@ -344,6 +344,13 @@
 .mf-dk .dk-title { font: 600 .95rem/1.15 var(--font-serif); color: rgb(var(--c-fg)); }
 .mf-dk .dk-meta { font: .55rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c-muted)); }
 
+/* ---- Name Generator: a new name built letter by letter from real ones ---- */
+.mf-ng .ng-src { fill: rgb(var(--c-muted)); }
+.mf-ng .ng-bar { fill: rgb(var(--c-border)); }
+.mf-ng .ng-bar.is-pick { fill: rgb(var(--c-accent)); }
+.mf-ng .ng-ch, .mf-ng .ng-bar, .mf-ng .ng-new { animation: none var(--loop) linear infinite; }
+/* Each element's animation-name (mf-ng-k<i>) and its keyframes are set in partials/misc/live/name-generator.html. */
+
 /* Every animation in this file, off for reduced motion. Last, so it wins. */
 @media (prefers-reduced-motion: reduce) {
   .mf *, .mf *::before, .mf *::after { animation: none !important; transition: none !important; }
@@ -354,6 +361,7 @@
   .mf-il .il-toast:first-child { opacity: 1; }
   .mf-dk .dk-deck:not(:first-of-type) { display: none; }
   .mf-nv .nv-under, .mf-nv .nv-blip { opacity: 1; }
+  .mf-ng .ng-ch, .mf-ng .ng-bar, .mf-ng .ng-new { opacity: 1; }
   .mf-rz .rz-dealt { opacity: 0; }
   .mf-rz .rz-dealt:nth-of-type(-n+4) { opacity: 1; transform: translate(var(--x), 0) rotate(var(--tilt)); }
 }

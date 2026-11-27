@@ -1,15 +1,16 @@
 ---
 title: 'Widda'
 tier: 1
-summary: 'A monetization tool helping mid-size YouTube creators convert affiliate links more effectively: a Chrome extension that offers a subscribed creator’s promo at checkout, and a creator dashboard behind it. Built and deployed; waiting on Google’s review before the Chrome Web Store submission.'
+summary: 'A monetization tool helping mid-size YouTube creators convert affiliate links more effectively: a Chrome extension that offers a subscribed creator’s promo at checkout, and a creator dashboard behind it. Live on the Chrome Web Store since November 2026, with creator billing about to switch on.'
 tags: ['creator-tools', 'extension', 'saas']
 types: ['web', 'cloud']
 stack: ['Go', 'PostgreSQL', 'TypeScript', 'Chrome Extension', 'Stripe', 'Hugo', 'Alpine.js', 'HTMX', 'Cloudflare Pages', 'AWS Lightsail']
 role: 'Founder · engineer'
 year: '2025–present'
-status: 'in-progress'
+status: 'shipped'
 links:
   live: 'https://widda.club/'
+  repo: 'https://github.com/KoldenAxelson/widda-extension'
 cover: '/covers/widda.svg'
 featured: true
 thoughts:
@@ -36,7 +37,9 @@ Three things working against us:
   which takes the `youtube.readonly` scope, and Google has to verify any app
   that asks for it before more than 100 test users can sign in. Then the Chrome
   Web Store reviews the extension itself. Both are slow and both can bounce, so
-  everything has to be ready to pass on the first try.
+  everything had to be ready to pass on the first try. Google came back once,
+  asking for more detail on how the data is protected, and approved it on
+  November 1, 2026. The store passed version 1.0.1.
 - **The Honey hangover.** Late 2024's PayPal Honey controversy poisoned the
   category. Anything that touches affiliate links in a browser starts with
   trust below zero, so the opt-in story has to read honestly enough to clear
@@ -85,8 +88,10 @@ with the privacy policy and terms that Google's reviewers read. Behind it:
   resets at midnight Pacific, and a notice shows in the popup and dashboard.
 - The Chrome extension, Manifest V3, TypeScript compiled with a standalone
   esbuild binary. No Node at runtime, no npm anywhere, a supply-chain
-  decision made on day one. The extension is MIT-licensed and rebuilds
-  deterministically, so anyone can verify what's published.
+  decision made on day one. The extension's source is public and
+  MIT-licensed ([widda-extension](https://github.com/KoldenAxelson/widda-extension)),
+  and it rebuilds deterministically, so anyone can check that the store copy
+  matches it.
 - A creator dashboard in Hugo, Alpine and HTMX, static on Cloudflare Pages, for
   promos, activation events, billing and profile. A separate QA console has
   fake checkout pages, so I can run the whole flow from ranking to billable
@@ -103,15 +108,10 @@ it.
 
 ## Current state
 
-Pre-launch, with the product built and deployed. The landing page, creator
-dashboard and API are live, and billing works end to end in Stripe's test
-mode. Google's verification for the YouTube scope went in on October 30, 2026
-and is under review. Next is the Chrome Web Store listing: description,
-permission justifications, affiliate disclosure and screenshots. Stripe
-switches to live mode before the first real invoice run. Four creators are
-committed to promote it on launch day, and the extension goes public once
-both Google reviews pass.
-
-## What I'd do differently
-
-Ask after launch.
+Launched. Widda is [live on the Chrome Web Store](https://chromewebstore.google.com/detail/widda/dgmbmodachccaoafinpkdegefaahejgm)
+as of November 19, 2026, and the landing page, creator dashboard and API are
+all in production. Billing works end to end but still runs in Stripe's test
+mode; it switches to live before the first real invoice run at the start of
+December. Next is YouTube's API audit, which raises the daily quota once
+there are enough viewers to need it. Four creators are committed to promote
+it now that it's out.

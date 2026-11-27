@@ -26,7 +26,7 @@ experience:
     highlights:
       - "Built bighammergarage.com from scratch for a YouTube studio's merch store — every tool the client needs and none they don't, roughly two dozen shirt-and-hat sales to date, hosted for $12/year with no Shopify subscription to manage."
       - "Shipped GrowGo's working prototype — a farmers-market marketplace on Flutter and Cloudflare Workers + D1 — after pitching it for VC funding in 2025."
-      - "Built and deployed Widda (widda.club), a Chrome extension and creator dashboard for YouTubers on a Go and PostgreSQL API with Stripe billing; now in Google's OAuth verification ahead of the Chrome Web Store."
+      - "Built and deployed Widda (widda.club), a Chrome extension and creator dashboard for YouTubers on a Go and PostgreSQL API with Stripe billing; passed Google's OAuth verification and launched it on the Chrome Web Store in November 2026."
       - "Built a Discord community and a custom bot using game-design principles — group accountability with a \"casino points\" carrot-and-stick loop."
     stack: ["Go", "PostgreSQL", "Cloudflare Pages", "TypeScript", "Laravel", "Astro", "Discord API"]
     thoughts:

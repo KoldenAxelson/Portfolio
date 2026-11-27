@@ -1,0 +1,8 @@
+# References for content/misc/name-generator.md, rendered by {{< ml/references >}}
+# under its Sources heading. Add a video by adding an entry.
+
+- tag: Video
+  title: "Random Name Generators Suck (Markov Chains Fix Them)"
+  url: "https://youtu.be/uQRJZkmm6XQ"
+  meta: "YouTube · watched November 2026"
+  note: "Why random letters and fixed lists both fail, how a Markov chain learns letter-to-letter odds from real names, the memory-length tradeoff, and one sample list per culture."

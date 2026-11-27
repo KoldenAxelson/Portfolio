@@ -14,17 +14,17 @@
 #   url  : where to see it (site path)
 #   project : optional project slug, for its icon (as in changes.yaml)
 - rank: 1
-  date: 2026-10-23
-  title: "A Sun and a black hole in the browser"
-  why: "A simulated Sun and a ray-traced black hole, both running live on the page for you to play with."
-  url: "/misc/sun/"
+  date: 2026-11-25
+  title: "Grow any shell"
+  why: "Three sliders turn one growing tube into a snail, a nautilus, a clam or a ram's horn, drawn live by a renderer I wrote for the page."
+  url: "/misc/shells/"
 - rank: 2
   date: 2026-10-30
   title: "The Posting Pipeline"
   why: "My articles post themselves to dev.to and LinkedIn, and an animated diagram shows the live queue."
   url: "/misc/social-pipeline/"
 - rank: 3
-  date: 2026-10-31
-  title: "NPC Voices"
-  why: "Type a line and hear it mumbled in game styles, from Animal Crossing to a monk who sings or talks it."
-  url: "/misc/npc-voices/"
+  date: 2026-11-25
+  title: "A name generator that shows its work"
+  why: "It learns letter patterns from real names and explains every name it makes, one letter at a time."
+  url: "/misc/name-generator/"

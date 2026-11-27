@@ -23,7 +23,7 @@
 # sample line in them is mine, set in the Grunt Force world.
 # ─────────────────────────────────────────────────────────────────────────────
 title: "Writing Techniques"
-description: "Craft notes I keep beside the draft of Grunt Force, from 23 Bookfox videos: sentence shapes and words to cut, description, dialogue, building and pacing scenes, voice and point of view, time skips, the middle, braiding storylines, theme, game structures and revision, with a live demo to try most of them on."
+description: "Craft notes I keep beside the draft of Grunt Force, from 24 Bookfox videos and one on nonfiction flow: sentence shapes and words to cut, description, dialogue, building and pacing scenes, voice and point of view, time skips, the middle, braiding storylines, theme, game structures and revision, with a live demo to try most of them on."
 lead: "Craft notes I keep beside the draft"
 cover: "writing-techniques"
 shelf: "Writing utilities"
@@ -33,8 +33,8 @@ youtube: "https://youtu.be/jnaljahKibQ"
 ---
 
 This is where I put what I learn about the craft while I write
-[Grunt Force](/misc/writing/grunt-force/). It's a bucket: so far 23 videos,
-all from John, the fiction editor behind the Bookfox channel, boiled down to
+[Grunt Force](/misc/writing/grunt-force/). It's a bucket: so far 25 videos,
+all but one from John, the fiction editor behind the Bookfox channel, boiled down to
 one set of notes and ordered from the smallest unit up, sentence to scene to
 the whole book, then revision. Where a technique has a published example, I
 name the book; where it fits the novel, there's a line on how. The idea under
@@ -105,7 +105,9 @@ keeps a word grammar doesn't need, for rhythm. A building sentence starts each
 clause the same way (anaphora) and hands the last word of each clause to the
 next. When an accidental repeat turns up in revision, try making it stronger
 before reaching for a synonym; D. H. Lawrence's revisions of *The Rainbow*
-doubled down on the repeated words.
+doubled down on the repeated words. The school rule against saying a word twice
+is how Amanda McKittrick Ros ended up calling a woman's eyes "heavily laden orbs
+of brilliancy". Sometimes an eye is just an eye.
 
 {{< writing-techniques/echoes >}}
 
@@ -121,6 +123,39 @@ were AI's, so don't give them up.
 *Grunt Force try:* The base was a postcard: mowed by men who'd never own a
 lawn, painted by hands that used to build houses, watched over by a number
 nobody had seen.
+
+### Cut the second half
+
+When a sentence won't come right, try the writing version of turning it off and
+on again: cut its second half. Most bad sentences start out fine and lose their
+way, and stopping where the meaning is clear fixes more of them than
+rewording does.
+
+Two alarms say a sentence needs it. A run of five or more tiny words ("it was
+to be a") carries no nouns and no strong verbs. An adjective on every noun is
+the other: *The Eye of Argon* gives five nouns five adjectives in one
+sentence. Vary adjectives the way you vary length, so some nouns get none,
+some one, a few two or three.
+
+*Grunt Force try:* The fences on Row Nine were as alike as the men who'd
+painted them, and so was I becoming, though it was to be a slower kind.
+Cut: The fences on Row Nine were as alike as the men who'd painted them.
+
+### Clear first, then pretty
+
+Clarity comes before style. Put events in the order they happen (he stands and
+draws the sword, then we hear about the blade), keep each description next to
+the thing it describes, and finish a metaphor in the image it started with. Dan
+Brown shakes "the kaleidoscope of power" in *The Da Vinci Code*, then has a
+bishop reeling from the blow. Check a whole paragraph the same way, since three
+unrelated metaphors read as random.
+
+Plain isn't always the fix, though. Nathan Englander could have said there was
+nothing to do about birds trapped in a building. In *For the Relief of
+Unbearable Urges* he lets them swoop and dart and bang into the walls first,
+then slows you with commas before the last line lands. John admits his advice
+contradicts itself here, and ends on Emmanuel Carrère: keep the sentences as
+simple as you can while the subject gets more complex.
 
 ### Words to cut
 
@@ -269,6 +304,15 @@ discipline a mosaic needs.
 
 {{< writing-techniques/distance >}}
 
+Moving on purpose has a shape. William, an English professor teaching Eric
+Hayot's "uneven U" from *The Elements of Academic Style*, treats a paragraph as
+camera work: open a little wide, push in to the close-up, then pull back out
+further than you started. The opening frame decides how the reader takes the
+detail, the way the Kuleshov effect makes one blank face read as hunger, grief
+or desire depending on the shot that follows it. He teaches it for
+nonfiction, but a scene breathes the same way, and one that ends on the
+close-up leaves the reader holding a detail with nothing to do with it.
+
 ### Introductions
 
 Bring a character on mid-action, give them a line worth quoting, hint at their
@@ -389,7 +433,7 @@ of the day through the meter. Or let the page pick.
 
 ## Sources {#sources}
 
-Twenty-three videos from one channel, watched in October and November 2026. Everything above
+Twenty-five videos, all but one from one channel, watched in October and November 2026. Everything above
 is my synthesis of his arguments, and the examples are the books he reads from;
 I haven't checked his quotes against the novels or his figures (Matt Bell's
 800 cuts, the 70 to 90 percent direct dialogue, the "nine chapters out of ten"),

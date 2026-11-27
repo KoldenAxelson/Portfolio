@@ -15,10 +15,10 @@
 # video-notes box, with behaviour lazy-loaded from static/js/working-for-yourself/.
 # ─────────────────────────────────────────────────────────────────────────────
 title: "Working for Yourself"
-description: "Notes on five videos about going independent: a seven-day freelance launch, how Linear broke into Jira's market by choosing quality, a founder's three steps to a high-leverage business (taken with some salt), a free site that undercut a $400 stock-footage fee, and the MBA numbers underneath all of it."
+description: "Notes on six videos about going independent: a seven-day freelance launch, what makes anything worth paying for (desirability plus scarcity), how Linear broke into Jira's market by choosing quality, a founder's three steps to a high-leverage business (taken with some salt), a free site that undercut a $400 stock-footage fee, and the MBA numbers underneath all of it."
 # Blank by default — uncomment to put a line under the H1 in the banner.
 #lead: "From selling your hours to selling something that sells without you."
-blurb: "Five videos on going independent: launching a freelance business in a week, building a product people love, testing an idea before you build it, and the numbers that decide whether any of it pays."
+blurb: "Six videos on going independent: launching a freelance business in a week, what makes something worth paying for, building a product people love, testing an idea before you build it, and the numbers that decide whether any of it pays."
 icon: "briefcase"
 group: "better"
 prose: true
@@ -28,21 +28,22 @@ youtube: "https://youtu.be/aymkhtyJfYM"
 I'm losing some faith in the corporate path, and being my own boss sounds
 good in the way things sound good before you've priced them out. I've done
 contract work before ([BigHammerGarage](/projects/bighammergarage) was one), but
-never as the plan. These are my notes on five videos about making it the plan.
+never as the plan. These are my notes on six videos about making it the plan.
 
 They run in a rough order. Freelancing sells your time, so it starts fast and
 caps out. A product sells without you, so it starts slow and doesn't. The page
-follows that order: a one-week freelance launch, then building something that
-sells on its own, then the arithmetic that decides whether either one pays. It's a synthesis of other people's claims,
+follows that order: a one-week freelance launch, what makes anything worth
+paying for, then building something that sells on its own, then the arithmetic that decides whether either one pays. It's a synthesis of other people's claims,
 and I've marked where I trust them less.
 
 | # | Idea | From |
 |---|------|------|
 | 1 | Sell a solved problem, priced from a floor | A freelancer of 16 years |
-| 2 | Test the idea before you build it | A founder, with caveats |
-| 3 | Make quality the strategy | How Linear took on Jira |
-| 4 | Find the toll on something free | A free stock-footage site |
-| 5 | Know your break-even | An MBA in 25 minutes |
+| 2 | Make something wanted and scarce | A brand strategist |
+| 3 | Test the idea before you build it | A founder, with caveats |
+| 4 | Make quality the strategy | How Linear took on Jira |
+| 5 | Find the toll on something free | A free stock-footage site |
+| 6 | Know your break-even | An MBA in 25 minutes |
 
 ## 1 · Sell a solved problem
 
@@ -86,7 +87,40 @@ while it's still a sketch, because changes get expensive once it's built. And
 the trophy is the repeat client, which is why delivery ends with a pitch for
 the next job.
 
-## 2 · Test it before you build it
+## 2 · Make something wanted and scarce
+
+A one-sentence offer says what you sell. Alex M H Smith, a brand strategist,
+asks the question under it: why would anyone pay? His answer is that value is
+desirability plus scarcity. Water is more useful than gold and costs almost
+nothing, because it's everywhere. Wanted and plentiful is a commodity, rare and
+unwanted is "who cares", and only both together makes money.
+
+{{< working-for-yourself/value >}}
+
+He disagrees with Jamie on one point. Jamie calls business money for solved
+problems, and Smith counts problem solving as one way of creating value among
+several. He sorts them into relief (fixing, protecting, saving time or money)
+and desire (identity, pleasure, belonging, meaning), and Harley-Davidson and
+CrossFit sell mostly from the second list. A freelancer nearly always sells
+relief, so I'd keep Jamie's sentence for the offer and Smith's list for a
+product.
+
+Five things pass for value and aren't, he says. A different process doesn't
+count, since nobody cares how the sausage is made. Neither does the generic
+value every competitor delivers, which customers name as their top priority
+even though it never decides between you. A lone USP, company values and
+clever positioning round out the five. A real brand does count, but it's the
+slowest and most expensive kind of value to build.
+
+To find something new he plays three games. Borrow another category's value,
+the way he says Method brought olive oil's look and design to cleaning
+products. Sell the category to people who don't buy it, as Oatly took oat milk
+into coffee shops. Or cultivate a weakness: be worse at something your
+competitors can't afford to drop, and ask who that helps. Once you find it,
+the whole business serves that one value, with the product making it and the
+brand saying it.
+
+## 3 · Test it before you build it
 
 Freelancing caps at the hours you have. The alternative is a
 "high-leverage" business: recurring revenue, margins around 70%,
@@ -111,7 +145,7 @@ borrowed guess about how many clickers would actually buy.
 
 {{< working-for-yourself/fakedoor >}}
 
-## 3 · Make quality the strategy
+## 4 · Make quality the strategy
 
 Linear's story is the most convincing case here. In 2019 three Finnish founders went after
 issue tracking, a market Atlassian's Jira owned so thoroughly that collaborating
@@ -135,7 +169,7 @@ at the expense of the person who lives in the tool. Survivorship bias applies,
 though: the founders came from Uber, Airbnb and Coinbase, and their
 first waitlist followed them from there.
 
-## 4 · Find the toll on something free
+## 5 · Find the toll on something free
 
 Getty Images charges $400, its lowest
 license, for a three-second clip of General Patton that comes from a public
@@ -150,7 +184,7 @@ opportunity is worth keeping. When an incumbent charges for convenience on top
 of something free, the convenience is the whole product, and cheap tools can
 rebuild it.
 
-## 5 · Know your break-even
+## 6 · Know your break-even
 
 A year of business school squeezed into 25 minutes is mostly definitions
 worth keeping, and it deserves a page of its own someday. For working alone, these are the ideas that matter most.
@@ -179,6 +213,7 @@ to anything after the money comes back.
 Read in order, it's a path more than a choice:
 
 1. Write the one-sentence offer and set a floor price before the first call.
+   Then ask what people get from it and whether they could get that elsewhere.
 2. Freelance in that lane, with a real process, and watch for the problem
    clients keep paying to have solved.
 3. Before building a product for it, put up a fake door and line up people
@@ -190,11 +225,13 @@ Read in order, it's a path more than a choice:
 
 ## Sources {#sources}
 
-Five videos, watched in October 2026. Everything above is my synthesis of their
+Six videos, watched in October and November 2026. Everything above is my synthesis of their
 arguments, and the figures (Atlassian's and Linear's valuations, the $110
 million sale, the $400 license, the freelancer's client list) are the
 speakers' claims. I've treated the million-dollar video with the most caution,
 because its statistics come without sources. The
-footage site's address is garbled by the captions, so I've left it out.
+footage site's address is garbled by the captions, so I've left it out. The
+value video's captions give only "Alex" and his book; Alex M H Smith is my
+reading of that, and the Method and Oatly stories are his, unchecked.
 
 {{< ml/references >}}

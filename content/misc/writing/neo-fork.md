@@ -117,6 +117,13 @@ them rewrites a word.
   phrases.
 - Time and cast: a chapter whose first two sentences don't say when we are,
   and paragraphs that introduce more than two new names.
+- Zoom: label each sentence of a paragraph from 1 (the detail itself) to 5
+  (the book's big idea) and draw the paragraph's curve beside it, after the
+  "uneven U" in my Writing Techniques notes. It flags a paragraph that ends on
+  a level 1 detail, one that never comes down to anything concrete, and one
+  that climbs back only to where it opened. Labelling a sentence's level is a
+  judgement call, so this is the one pass that needs the local model, and the
+  passage I'd test it on first is Grunt Force's exposition about the base.
 
 ## Outline cards that ask questions
 
@@ -148,14 +155,15 @@ chapter.
 What counts as a pause: a full stop, an Enter, or two seconds of nothing?
 Whether the suggestion should stay until dismissed or fade on the next
 keystroke. Which local model is small enough to answer before I've started the
-next sentence anyway. And whether the fork needs a name of its own.
+next sentence anyway, and whether the same one can label zoom levels well
+enough to be worth a pass. And whether the fork needs a name of its own.
 
 ## Sources {#sources}
 
 NEO's features come from Hugh's video and the repo's README; its rules,
 structure and More Features switch from the repo's contributing guide and
 agent notes, read at version 1.6.1 in October 2026. The rules the suggester
-and the passes would check come from the Bookfox videos digested in my
+and the passes would check come from the videos digested in my
 [Writing Techniques](/misc/writing/writing-techniques/#sources) notes, where
 each one has its source card. The plan is mine.
 

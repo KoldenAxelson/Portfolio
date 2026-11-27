@@ -20,7 +20,7 @@ groups:
   - key: "play"
     label: "Play with it"
     icon: "play"
-    order: ["quotes", "typing-speed", "black-hole", "emergence", "cave-in", "npc-voices", "sun"]
+    order: ["quotes", "typing-speed", "black-hole", "emergence", "cave-in", "npc-voices", "name-generator", "shells", "sun"]
   - key: "make"
     label: "Make things"
     icon: "pencil-square"

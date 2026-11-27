@@ -133,3 +133,13 @@
   status: in-development
   when: "Free demo out now"
   desc: "A racing game where you raise your ride: cosmic creatures called Lumi evolve into the vehicles you race on. There’s a single-player story mode and CosmiClash multiplayer. Coming to Switch, Steam, PlayStation and Xbox, with no release date yet; the demo is free and it’s wishlistable on Steam."
+
+- name: "Little Writer Desktop Companion"
+  kind: "Idle writing desktop pet"
+  maker: "JSLegendDev"
+  url: "https://store.steampowered.com/app/4672770/Little_Writer_Desktop_Companion/"
+  domain: "store.steampowered.com"
+  types: [software]
+  status: in-development
+  when: "Out January 6, 2027, planned"
+  desc: "A tiny window that sits on your desktop while you work, with a little writer inside: ambitious, short on discipline, and powered by your typing. You pick the projects, from short stories up to whole series, keep the writer motivated, and spend what the books earn on faster typing, better writing and bigger projects, plus new places to work and outfits. Single-player, for Windows and Apple-silicon Macs; wishlistable on Steam, no price yet."

@@ -1,0 +1,31 @@
+# Name lists the Markov name generator learns from (content/misc/name-generator.md,
+# layouts/shortcodes/name-generator/forge.html, static/js/name-generator/ng-forge.js).
+# Dagea's names aren't here: the shortcode reads them from data/dagea/regions.yaml,
+# so a renamed duchy changes the generator too. Add a list by adding an entry;
+# keep names ASCII (the generator learns letters, and an umlaut would be a
+# letter of its own). Lists of real names: facts, not anyone's writing.
+
+- key: german-places
+  label: "German towns"
+  note: "Real German town and city names, spelled without umlauts."
+  names: [Aachen, Altenburg, Ansbach, Arnsberg, Aschaffenburg, Augsburg, Bamberg, Bayreuth, Bielefeld, Bingen, Bocholt, Bremen, Brandenburg, Braunschweig, Buxtehude, Celle, Coburg, Cottbus, Darmstadt, Dessau, Detmold, Dortmund, Duisburg, Eberswalde, Eisenach, Erfurt, Erlangen, Esslingen, Flensburg, Freiburg, Friedberg, Fulda, Gelsenkirchen, Gera, Giessen, Goslar, Gotha, Greifswald, Halberstadt, Hameln, Hamburg, Hanau, Heidelberg, Heilbronn, Hildesheim, Ingolstadt, Jena, Kaiserslautern, Karlsruhe, Kassel, Kempten, Kiel, Koblenz, Konstanz, Krefeld, Landsberg, Landshut, Lauenburg, Leipzig, Lemgo, Lichtenfels, Limburg, Lindau, Ludwigsburg, Magdeburg, Mainz, Mannheim, Marburg, Meissen, Merseburg, Minden, Mosbach, Naumburg, Neuburg, Neuruppin, Nordhausen, Offenburg, Oldenburg, Paderborn, Passau, Pforzheim, Potsdam, Quedlinburg, Ravensburg, Regensburg, Rheinsberg, Rosenheim, Rostock, Rothenburg, Saalfeld, Schwerin, Siegen, Sigmaringen, Soest, Speyer, Steinfurt, Stendal, Stralsund, Stuttgart, Trier, Ulm, Waldeck, Waldkirch, Weimar, Wernigerode, Wetzlar, Wiesbaden, Wismar, Wittenberg, Wolfsburg, Worms, Zwickau]
+- key: english-places
+  label: "English towns"
+  note: "Real English town and city names."
+  names: [Abingdon, Alnwick, Ambleside, Arundel, Ashby, Aylesbury, Bakewell, Barnstaple, Bedford, Berwick, Beverley, Bideford, Blackburn, Bodmin, Bolton, Bradford, Bridgwater, Brighton, Bristol, Burnley, Buxton, Cambridge, Canterbury, Carlisle, Chelmsford, Cheltenham, Chester, Chichester, Colchester, Coventry, Darlington, Dartmouth, Derby, Dorchester, Dover, Durham, Ely, Exeter, Falmouth, Gloucester, Grantham, Guildford, Halifax, Harrogate, Hastings, Helmsley, Hereford, Hexham, Huntingdon, Ipswich, Kendal, Keswick, Kingsbridge, Lancaster, Ledbury, Leicester, Lichfield, Lincoln, Ludlow, Lymington, Maldon, Malmesbury, Marlborough, Middlesbrough, Morpeth, Newbury, Northampton, Norwich, Nottingham, Oakham, Oxford, Penrith, Peterborough, Plymouth, Reading, Richmond, Ripon, Rochester, Salisbury, Sandwich, Scarborough, Sevenoaks, Sheffield, Shrewsbury, Skipton, Stafford, Stamford, Sunderland, Swindon, Taunton, Tewkesbury, Thirsk, Tiverton, Truro, Wakefield, Warwick, Wells, Whitby, Winchester, Windermere, Worcester, Yarmouth]
+- key: norse
+  label: "Old Norse names"
+  note: "Given names from the Viking Age and the sagas, spelled the modern way."
+  names: [Alfhild, Arnbjorn, Arne, Asger, Aslaug, Asmund, Astrid, Bergljot, Bjorn, Bodil, Brynja, Dagfinn, Dagny, Egil, Einar, Eirik, Erling, Estrid, Eyvind, Finn, Floki, Freydis, Frode, Geir, Gisli, Gorm, Grettir, Grim, Gudrun, Gunnar, Gunnhild, Gyda, Hakon, Halfdan, Hallbjorn, Hallgerd, Halvard, Harald, Hedda, Helga, Hervor, Hjalmar, Hrafn, Hrolf, Ingeborg, Ingrid, Ingvar, Ivar, Jorunn, Kari, Ketil, Kolbein, Leif, Lodin, Magnus, Njal, Oddny, Olaf, Orm, Ottar, Ragna, Ragnar, Ragnhild, Rannveig, Rolf, Runa, Saemund, Sigrid, Sigrun, Sigurd, Sigvald, Skuli, Snorri, Solveig, Steinar, Sten, Svein, Sverre, Thora, Thorfinn, Thorgrim, Thorkel, Thorvald, Thyra, Torstein, Tove, Trygve, Ulf, Ulfhild, Unn, Valdis, Vidar, Vigdis, Yngvar]
+- key: roman
+  label: "Roman names"
+  note: "Latin first names, family names and nicknames from the Republic and the Empire."
+  names: [Aelius, Aemilia, Agrippa, Albinus, Antonia, Antoninus, Appius, Aquila, Atticus, Aulus, Aurelia, Aurelius, Brutus, Caecilia, Caelius, Caesar, Calpurnia, Camillus, Cassia, Cassius, Cato, Cicero, Claudia, Claudius, Cornelia, Crassus, Decimus, Domitia, Drusus, Fabia, Fabius, Faustina, Flavia, Flavius, Gaius, Galba, Gnaeus, Gracchus, Hadrianus, Horatia, Horatius, Julia, Julius, Junia, Laelius, Lentulus, Lepidus, Licinia, Livia, Lucilla, Lucius, Lucretia, Manius, Marcellus, Marcia, Marcus, Marius, Maximus, Metellus, Nero, Nerva, Octavia, Otho, Ovidius, Paulina, Plautius, Pompeius, Porcia, Postumus, Publius, Quintus, Regulus, Rufus, Sabina, Scipio, Seneca, Septimius, Servius, Severus, Sextus, Silvanus, Spurius, Sulla, Tacitus, Tiberius, Titus, Tullia, Valens, Valeria, Varro, Verus, Vipsania, Vitellius]
+- key: greek
+  label: "Ancient Greek names"
+  note: "Names of Greek writers, thinkers and figures, in their Greek spellings where those are common."
+  names: [Agathon, Aischylos, Alexandros, Alkibiades, Anaxagoras, Antigone, Archimedes, Aristarchos, Aristides, Aristophanes, Aspasia, Chrysippos, Daphne, Damon, Demetrios, Demosthenes, Diogenes, Dion, Eirene, Epikouros, Eudoxos, Eukleides, Euripides, Glaukos, Hektor, Hermione, Herodotos, Hipparchos, Ianthe, Isokrates, Kallias, Kassandra, Kimon, Kleitos, Kleomenes, Kleon, Kritias, Leonidas, Lysander, Lysias, Lysistrata, Melissa, Menandros, Miltiades, Myrto, Nausikaa, Nikias, Nikomachos, Pausanias, Pelagia, Perikles, Phaedra, Phaidon, Pheidias, Philippos, Phoebe, Polybios, Praxiteles, Ptolemaios, Pythagoras, Sappho, Sokrates, Solon, Sophokles, Thales, Theano, Themistokles, Theodora, Theophrastos, Thoukydides, Timon, Xanthippe, Xenophon, Zenon, Zoe]
+- key: american
+  label: "American first names"
+  note: "First names common for Americans born around 2020, the age of Grunt Force's recruits."
+  names: [Aiden, Amara, Andre, Ava, Brody, Brooklyn, Caleb, Camila, Carter, Chloe, Cole, Colton, Dakota, Dallas, Dante, Darius, Dylan, Easton, Elena, Eli, Emmett, Ezra, Gavin, Grayson, Hailey, Harper, Hunter, Isaiah, Jace, Jalen, Jaxon, Jordan, Josiah, Kai, Kayla, Keegan, Kendrick, Landon, Layla, Levi, Lincoln, Logan, Luca, Maddox, Malik, Marcus, Mason, Mateo, Maya, Micah, Miles, Nico, Nolan, Nora, Owen, Paisley, Parker, Paxton, Quinn, Reese, Riley, Ronan, Rowan, Ryder, Santiago, Savannah, Sawyer, Sebastian, Silas, Skylar, Tanner, Trent, Tristan, Tucker, Tyler, Vincent, Wesley, Wyatt, Xavier, Zion, Zoey]

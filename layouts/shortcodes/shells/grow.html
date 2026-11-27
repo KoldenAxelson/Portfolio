@@ -1,0 +1,24 @@
+{{- /* shells/grow: live widget; behaviour in static/js/shells/sh-grow.js. The preset
+       buttons' data-w/d/t are the shapes sh-grow.js draws, and their order sets the
+       dots on the cube map. */ -}}
+<div class="not-prose vn-demo" id="sh-grow" data-vn-src="/js/shells/sh-grow.js" data-vn-init="ShGrow">
+<div class="vn-demo-label">Live · one rule, three numbers, any shell</div>
+<div class="vn-controls sh-presets" id="sh-presets" role="group" aria-label="Shapes">
+  <button type="button" class="vn-btn vn-btn-ghost" data-name="snail" data-w="2" data-d="0.1" data-t="1.6" aria-pressed="true">Snail</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-name="nautilus" data-w="3" data-d="0" data-t="0" aria-pressed="false">Nautilus</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-name="clam" data-w="1000" data-d="0.2" data-t="0.3" aria-pressed="false">Clam</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-name="ram's horn" data-w="2.2" data-d="0.55" data-t="0.5" aria-pressed="false">Ram's horn</button>
+  <button type="button" class="vn-btn vn-btn-ghost" data-name="tusk" data-w="1000000" data-d="0.8" data-t="0" aria-pressed="false">Tusk</button>
+</div>
+<div class="sh-stage">
+  <canvas class="sh-canvas" id="sh-canvas" width="640" height="480" tabindex="0" role="img" aria-label="A shell drawn from the three numbers below. Drag or use the arrow keys to turn it.">A shell drawn from the three numbers below. It needs JavaScript.</canvas>
+  <svg class="sh-cube" id="sh-cube" viewBox="0 0 160 150" role="img" aria-label="Where this shell sits in the cube of all possible shells"></svg>
+</div>
+<div class="sh-fields">
+  <label class="sh-slide"><span class="sh-lab">Widening per turn: <b id="sh-w-out">×2</b></span><input id="sh-w" type="range" min="0.02" max="6" step="0.01" value="0.301" /></label>
+  <label class="sh-slide"><span class="sh-lab">Distance from the axis: <b id="sh-d-out">0.10</b></span><input id="sh-d" type="range" min="0" max="0.95" step="0.01" value="0.1" /></label>
+  <label class="sh-slide"><span class="sh-lab">Drop per turn: <b id="sh-t-out">1.6</b></span><input id="sh-t" type="range" min="0" max="6" step="0.1" value="1.6" /></label>
+</div>
+<div class="vn-verdict is-good" id="sh-out" aria-live="polite">A tube that doubles in width every turn, coils close to the axis and drops as it goes: a snail.</div>
+<div class="vn-caption">The rule and the three numbers are David Raup's 1966 model. The preset values are my settings that look right, not measured animals, and the cube map plots them by the same three numbers (widening on a log scale). Drag the shell, or focus it and use the arrow keys, to turn it.</div>
+</div>

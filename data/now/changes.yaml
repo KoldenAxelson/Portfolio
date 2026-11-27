@@ -14,6 +14,30 @@
 #   project : optional project slug, for the icon beside the entry. A /projects/
 #             url gets its project's icon on its own; anything else shows the
 #             site's mark unless this names a project.
+- date: 2026-11-25
+  kind: new
+  text: "Made Shells: one growing tube and three numbers turn into a snail, a nautilus, a clam or a ram's horn, drawn live as you drag the sliders."
+  url: "/misc/shells/"
+- date: 2026-11-25
+  kind: new
+  text: "Built a name generator that learns from lists of real names (or Dagea's map, or your own) and shows how it built every name, letter by letter."
+  url: "/misc/name-generator/"
+- date: 2026-11-25
+  kind: update
+  text: "Folded new videos into Working for Yourself (what makes anything worth paying for, with a quadrant to place your own idea on), VPS Protection and Writing Techniques."
+  url: "/misc/working-for-yourself/"
+- date: 2026-11-23
+  kind: update
+  text: "Finished Trent Horn's Why We're Catholic and added my review to the Impossible List."
+  url: "/impossible-list/"
+- date: 2026-11-19
+  kind: update
+  text: "Widda is live on the Chrome Web Store, and its extension source is public on GitHub."
+  url: "/projects/widda/"
+- date: 2026-11-17
+  kind: update
+  text: "Read My Side of the Mountain and added my review to the Impossible List."
+  url: "/impossible-list/"
 - date: 2026-11-15
   kind: update
   text: "Added four books to my Impossible List: One Man's Wilderness, Psycho-Cybernetics, and Ouspensky's In Search of the Miraculous and The Fourth Way. Overgeared joined the anime shelf too, as I'm watching it week to week."
