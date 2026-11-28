@@ -1,0 +1,32 @@
+# Verified vs understood, for {{< ml/trust-map >}} (layouts/shortcodes/ml/trust-map.html).
+# understood: how far people follow it; checked: how far a machine has checked it; both
+# 0 to 1. The positions are my judgement as of 28 November 2026, from the
+# article's sources; the caution note on the demo says so.
+asOf: November 28, 2026
+points:
+  - id: alpoge
+    label: Alpöge and Claude
+    sub: Riemann hypothesis, 17M lines
+    understood: 0.13
+    checked: 0.9
+  - id: openai-long
+    label: OpenAI, 199 pages
+    sub: quasi-RH, checked in Lean
+    understood: 0.4
+    checked: 0.8
+  - id: openai-short
+    label: OpenAI, 49 pages
+    sub: quasi-RH, read by experts
+    understood: 0.82
+    checked: 0.24
+  - id: masullo
+    label: Masullo
+    sub: generalized RH, 940-page draft
+    understood: 0.36
+    checked: 0.08
+links:
+  - [openai-long, openai-short]
+goal:
+  label: Where your agents' work should land
+  understood: 0.9
+  checked: 0.9

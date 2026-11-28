@@ -1,0 +1,39 @@
+{{- /*
+  ml-trust-map — two kinds of trust on two axes: checked by a machine (up) and
+  understood by people (right), with this autumn's three proofs placed on it.
+  The points drop in when the map scrolls into view; with JS off (or reduced
+  motion) they simply sit in place.
+
+    {{< ml/trust-map >}}
+
+  Markup only. Styles from partials/ml/assets.html (css/pages/ml/demos.css);
+  scripts/pages/ml/trust-map.ts adds the entrance. Points live in
+  data/ml/trust-map.yaml, in 0-to-1 units; X and Y below place them.
+*/ -}}
+{{- $d := index site.Data.ml "trust-map" -}}
+{{- $left := 46.0 }}{{ $right := 404.0 }}{{ $top := 16.0 }}{{ $bottom := 252.0 -}}
+{{- $w := sub $right $left }}{{ $h := sub $bottom $top -}}
+{{- $pos := dict -}}
+{{- range $d.points }}{{ $pos = merge $pos (dict .id (slice (add $left (mul .understood $w)) (sub $bottom (mul .checked $h)))) }}{{ end -}}
+<div class="not-prose mli-demo mli-tm" id="mli-tm">
+<div class="mli-demo-label">Map · two kinds of trust {{ partial "ml/caution.html" (dict "id" "mli-tm-note" "text" (printf "Where each proof sits is my judgement from the sources below, as of %s." $d.asOf)) }}</div>
+<svg viewBox="0 0 420 290" role="img" aria-labelledby="mli-tm-t">
+<title id="mli-tm-t">Alpöge and Claude's proof is checked by machine but not yet understood; OpenAI's quasi-Riemann proof has a checked version and an understood version; Masullo's proof is read by people but not machine-checked.</title>
+<rect class="mli-tm-goalzone" x="{{ add $left (div $w 2) }}" y="{{ $top }}" width="{{ div $w 2 }}" height="{{ div $h 2 }}" />
+<line class="mli-tm-mid" x1="{{ add $left (div $w 2) }}" y1="{{ $top }}" x2="{{ add $left (div $w 2) }}" y2="{{ $bottom }}" />
+<line class="mli-tm-mid" x1="{{ $left }}" y1="{{ add $top (div $h 2) }}" x2="{{ $right }}" y2="{{ add $top (div $h 2) }}" />
+<line class="mli-tm-axis" x1="{{ $left }}" y1="{{ $bottom }}" x2="{{ $right }}" y2="{{ $bottom }}" />
+<line class="mli-tm-axis" x1="{{ $left }}" y1="{{ $top }}" x2="{{ $left }}" y2="{{ $bottom }}" />
+<text class="mli-tm-axislab" x="{{ add $left (div $w 2) }}" y="{{ add $bottom 22 }}" text-anchor="middle">understood by people →</text>
+<text class="mli-tm-axislab" x="18" y="{{ add $top (div $h 2) }}" text-anchor="middle" transform="rotate(-90 18 {{ add $top (div $h 2) }})">checked by machine →</text>
+{{- with $d.goal }}{{ $gx := add $left (mul .understood $w) }}{{ $gy := sub $bottom (mul .checked $h) }}
+<g class="mli-tm-goal" style="--i:5"><path d="M{{ $gx }},{{ sub $gy 7 }} L{{ add $gx 2 }},{{ sub $gy 2 }} L{{ add $gx 7 }},{{ sub $gy 2 }} L{{ add $gx 3 }},{{ add $gy 1.5 }} L{{ add $gx 4.5 }},{{ add $gy 7 }} L{{ $gx }},{{ add $gy 3.5 }} L{{ sub $gx 4.5 }},{{ add $gy 7 }} L{{ sub $gx 3 }},{{ add $gy 1.5 }} L{{ sub $gx 7 }},{{ sub $gy 2 }} L{{ sub $gx 2 }},{{ sub $gy 2 }} Z" /><text x="{{ sub $right 8 }}" y="{{ sub (add $top (div $h 2)) 8 }}" text-anchor="end">{{ .label }}</text></g>
+{{- end }}
+{{- range $d.links }}{{ $a := index $pos (index . 0) }}{{ $b := index $pos (index . 1) }}
+<line class="mli-tm-link" style="--i:3" x1="{{ index $a 0 }}" y1="{{ index $a 1 }}" x2="{{ index $b 0 }}" y2="{{ index $b 1 }}" />
+{{- end }}
+{{- range $i, $p := $d.points }}{{ $xy := index $pos .id }}{{ $isRight := lt .understood 0.6 }}
+<g class="mli-tm-pt" style="--i:{{ $i }}"><circle cx="{{ index $xy 0 }}" cy="{{ index $xy 1 }}" r="6" /><text x="{{ cond $isRight (add (index $xy 0) 11) (sub (index $xy 0) 11) }}" y="{{ sub (index $xy 1) 2 }}" text-anchor="{{ cond $isRight "start" "end" }}">{{ .label }}</text><text class="mli-tm-sub" x="{{ cond $isRight (add (index $xy 0) 11) (sub (index $xy 0) 11) }}" y="{{ add (index $xy 1) 10 }}" text-anchor="{{ cond $isRight "start" "end" }}">{{ .sub }}</text></g>
+{{- end }}
+</svg>
+</div>

@@ -1,0 +1,34 @@
+{{- /*
+  ml-proof-check — you play an agent trying to sneak a proof past the four
+  checks behind the November 2026 certification. Pick a cheat; the proof runs
+  through the gates in turn, the one that catches it flashes, and a stamp
+  gives the verdict. The last light, a person understanding the proof, stays
+  grey whatever you do.
+
+    {{< ml/proof-check >}}
+
+  Markup only. Styles and behaviour ship once per page from
+  partials/ml/assets.html (css/pages/ml/demos.css, scripts/pages/ml/
+  proof-check.ts). Gates and cheats live in data/ml/proof-check.yaml. The
+  honest run (every gate passing) is rendered here so the demo reads with JS
+  off; the script animates the same rules.
+*/ -}}
+{{- $d := index site.Data.ml "proof-check" -}}
+{{- $honest := index $d.cheats 0 -}}
+<div class="not-prose mli-demo mli-pc" id="mli-pc" data-config="{{ jsonify $d }}">
+<div class="mli-demo-label">Live · try to sneak a proof past the checkers</div>
+<div class="mli-rag-qs mli-pc-cheats" role="group" aria-label="How the agent cheats">
+{{- range $i, $c := $d.cheats }}<button class="mli-rag-q{{ if eq $i 0 }} is-on{{ end }}" type="button" aria-pressed="{{ eq $i 0 }}" data-cheat="{{ $c.id }}" disabled>{{ $c.label }}</button>{{ end -}}
+</div>
+<div class="mli-pc-proof">
+<div class="mli-pc-claim" id="mli-pc-claim">{{ $honest.claim }}</div>
+<div class="mli-pc-steps" aria-hidden="true">{{ range seq $d.steps }}<span class="mli-pc-step" data-step="{{ . }}"></span>{{ end }}<span class="mli-pc-step is-extra" id="mli-pc-extra" hidden></span></div>
+</div>
+<ol class="mli-pc-gates">
+{{- range $d.gates }}<li class="mli-pc-gate is-pass" data-gate="{{ .id }}"><span class="mli-pc-lamp" aria-hidden="true"></span><b>{{ .name }}</b><span class="mli-pc-detail">{{ .detail }}</span><span class="sr-only mli-pc-sr"> passed</span></li>{{ end -}}
+<li class="mli-pc-gate is-unknown"><span class="mli-pc-lamp" aria-hidden="true"></span><b>{{ $d.understood.name }}</b><span class="mli-pc-detail">{{ $d.understood.detail }}</span></li>
+</ol>
+<div class="mli-pc-result" aria-live="polite"><span class="mli-pc-stamp is-ok is-shown" id="mli-pc-stamp">Certified</span><span class="mli-pc-verdict" id="mli-pc-say">{{ $honest.verdict }}</span></div>
+<noscript><p class="mli-caption">JavaScript is off, so this is the honest proof. With it on, you play the agent and try each cheat.</p></noscript>
+<div class="mli-caption">A sketch of the checks behind the 21 November certification and the independent checks that followed, not a real Lean run. The {{ $d.steps }} blocks stand in for 17 million lines.</div>
+</div>

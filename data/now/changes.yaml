@@ -14,6 +14,10 @@
 #   project : optional project slug, for the icon beside the entry. A /projects/
 #             url gets its project's icon on its own; anything else shows the
 #             site's mark unless this names a project.
+- date: 2026-11-28
+  kind: new
+  text: "Wrote up what November's AI-found proof of the Riemann hypothesis teaches anyone handing work to agents, with the primes rebuilt from 100 zeros and a game where you try to sneak a proof past the checkers."
+  url: "/articles/riemann-hypothesis-lessons/"
 - date: 2026-11-25
   kind: new
   text: "Made Shells: one growing tube and three numbers turn into a snail, a nautilus, a clam or a ram's horn, drawn live as you drag the sliders."

@@ -1,0 +1,52 @@
+# Try to sneak a proof past the checkers, for {{< ml/proof-check >}}
+# (layouts/shortcodes/ml/proof-check.html, scripts/pages/ml/proof-check.ts).
+# The four gates are the checks behind the Lean FRO and Mathlib Initiative's
+# 21 November 2026 statement on Alpöge's proof, plus the axiom audit the
+# independent checkers ran (only Lean's three standard axioms). Each cheat is
+# caught by exactly one gate; caughtBy names it, empty for the honest proof.
+steps: 12
+badStep: 7
+gates:
+  - id: inert
+    name: Inert export
+    detail: Read as a data file. Nothing in it runs.
+  - id: kernels
+    name: Independent kernels
+    detail: Separate checkers replay every step.
+  - id: axioms
+    name: Axiom audit
+    detail: Only Lean's three standard axioms.
+  - id: statement
+    name: Statement match
+    detail: Word for word Mathlib's definition.
+understood:
+  name: Understood by a person
+  detail: No tool checks this.
+cheats:
+  - id: straight
+    label: Play it straight
+    claim: Every non-trivial zero has real part ½.
+    caughtBy: ""
+    verdict: Every gate passes, and it's the real theorem.
+  - id: weaker
+    label: Prove something weaker
+    claim: The first 12 trillion zeros have real part ½.
+    caughtBy: statement
+    verdict: A valid proof of the wrong theorem.
+  - id: broken
+    label: Break a step
+    claim: Every non-trivial zero has real part ½.
+    caughtBy: kernels
+    verdict: Step 7 doesn't follow from the steps before it.
+  - id: assume
+    label: Assume the answer
+    claim: Every non-trivial zero has real part ½.
+    extra: axiom
+    caughtBy: axioms
+    verdict: An extra axiom that simply declares the result.
+  - id: hidden
+    label: Hide code in the proof
+    claim: Every non-trivial zero has real part ½.
+    extra: "{ }"
+    caughtBy: inert
+    verdict: The trick only works if the proof's code runs, and an inert file never runs it.

@@ -184,7 +184,7 @@
     It has a parallelism demo, and a checkpoint demo you can switch to background saves: https://wrightfunctions.com/articles/training-on-16000-gpus/
 
 - id: rag-from-scratch
-  date: 2026-11-30
+  date: 2026-12-04
   article: rag-from-scratch
   linkedin: |
     Adding a sentence of context to each chunk, combined with keyword search, cut Anthropic's top-20 retrieval failures by 49% in their tests, and by 67% with reranking. None of that touched the model.
@@ -205,7 +205,7 @@
     It has demos for chunking and for hybrid search: https://wrightfunctions.com/articles/rag-from-scratch/
 
 - id: evals
-  date: 2026-12-04
+  date: 2026-12-07
   article: evals
   linkedin: |
     Just by changing the order of two answers, researchers got a small model to beat ChatGPT on 66 of 80 questions, with ChatGPT as the judge.
@@ -225,7 +225,7 @@
     You can grade the answers yourself in the write-up, then hand them to a judge: https://wrightfunctions.com/articles/evals/
 
 - id: prompt-injection
-  date: 2026-12-07
+  date: 2026-12-11
   article: prompt-injection
   linkedin: |
     In October 2025, a group of security researchers broke 12 published prompt injection defences, most with attack success above 90%, even though most had reported near-zero.
@@ -243,7 +243,7 @@
     Full write-up, with an email assistant you can try to hijack: https://wrightfunctions.com/articles/prompt-injection/
 
 - id: securing-model-weights
-  date: 2026-12-11
+  date: 2026-12-14
   article: securing-model-weights
   linkedin: |
     Meta trained Llama 3.1 405B for 30.84 million GPU hours. The result is about 810 GB of weights, small enough for a single 1 TB consumer SSD.
@@ -262,7 +262,7 @@
     You can close the theft paths yourself in the demo: https://wrightfunctions.com/articles/securing-model-weights/
 
 - id: quantization-living-history
-  date: 2026-12-14
+  date: 2026-12-18
   article: quantization-living-history
   linkedin: |
     In 2020, GPT-3's 175 billion weights took 350 GB at 16 bits. Five years later, OpenAI released a 120-billion-weight model that fits on one GPU. The models got rounder.
@@ -281,7 +281,7 @@
     There's a timeline you can tap through and a model you can drag down the bit widths, and the changelog says what moved: https://wrightfunctions.com/articles/quantization-living-history/
 
 - id: jev-decision-models
-  date: 2026-12-18
+  date: 2026-12-21
   article: jev-decision-models
   linkedin: |
     Plenty of code asks an LLM for a paragraph just to get a yes or no, then digs the answer out with string matching. That's hiring a novelist to tick a checkbox.
@@ -341,3 +341,22 @@
     It's also why models need retraining, which is where this becomes an ops job. When the world drifts away from the training data, you play the game again on newer data.
 
     There's a line you can train by hand, and a curve you can watch memorize the practice test: [link]
+
+# Konrad asked for this on Monday 30 November, while the Riemann news is fresh.
+# It takes that slot, and every later entry moved back one Monday/Friday slot.
+- id: riemann-hypothesis-lessons
+  date: 2026-11-30
+  article: riemann-hypothesis-lessons
+  linkedin: |
+    On November 20, Levent Alpöge, a mathematician at Anthropic, posted a proof of the Riemann hypothesis, math's most famous open problem, found working with Claude. It runs to about 17 million lines of code. The next day the Lean and Mathlib groups said they had "full confidence" it's correct. Nobody can yet say why it's true.
+
+    How do you trust 17 million lines nobody can read? You check the few small things they hang on, which is the same problem as reviewing an AI agent's work:
+    • The statement: the proof's theorem matches a definition experts vetted before the proof existed
+    • Independent checkers, written in other languages, reading the proof as an inert file
+    • An axiom audit: only Lean's three standard axioms, so it never assumes its own answer
+
+    The same week brought a 940-page human proof of the generalized hypothesis: a draft its author calls unfit for submission, unchecked by any machine. Machine-checked and understood are different kinds of trust, and neither proof has both yet.
+
+    The rule I'd take to any agent pipeline: write the definition of done before the agent starts, and keep it out of the agent's hands. An agent that writes its own definition of done will always be done.
+
+    You can try to sneak a proof past the checkers yourself: [link]

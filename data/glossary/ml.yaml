@@ -2228,3 +2228,127 @@ mutation-testing:
   definition: >-
     Judging a set of tests by making small deliberate changes to the code and
     checking whether any test fails.
+
+# ── Proof and verification ───────────────────────────────────────────
+
+prime-number:
+  term: Prime Number
+  aliases: ['prime numbers', 'primes', 'prime']
+  definition: >-
+    A whole number above 1 that only 1 and itself divide evenly: 2, 3, 5, 7,
+    11 and on forever.
+
+complex-number:
+  term: Complex Number
+  aliases: ['complex numbers']
+  definition: >-
+    A number with a real part and an imaginary part, so it's a point on a flat
+    map instead of a point on a line.
+
+zero-of-a-function:
+  term: Zero
+  aliases: ['zeros', 'zero']
+  definition: >-
+    An input where a function's output is exactly zero.
+
+riemann-zeta-function:
+  term: Riemann Zeta Function
+  aliases: ['zeta function']
+  definition: >-
+    A function of [[complex-number|complex numbers]] whose
+    [[zero-of-a-function|zeros]] control how far the count of
+    [[prime-number|primes]] strays from its smooth estimate.
+  notes:
+    - >-
+      For inputs with a real part above 1 it's the sum 1 + 1/2ˢ + 1/3ˢ + …
+      Euler showed that the same sum equals a product with one factor for each
+      prime, which is why it knows about primes. Riemann extended it to every
+      complex number except 1 in 1859.
+
+critical-line:
+  term: Critical Line
+  definition: >-
+    The vertical line of [[complex-number|complex numbers]] whose real part is
+    exactly ½.
+  notes:
+    - >-
+      Every non-trivial zero of the [[riemann-zeta-function|zeta function]] is
+      known to lie in the band between real parts 0 and 1. The line runs down
+      its middle.
+
+riemann-hypothesis:
+  term: Riemann Hypothesis
+  definition: >-
+    Riemann's 1859 guess that every non-trivial [[zero-of-a-function|zero]] of
+    the [[riemann-zeta-function|zeta function]] sits on the
+    [[critical-line|critical line]].
+  notes:
+    - >-
+      The trivial zeros are the negative even numbers (−2, −4, −6 …) and are
+      well understood. The **generalized** Riemann hypothesis makes the same
+      claim for a wider family of functions (Dirichlet L-functions). It's one of
+      the Clay Mathematics Institute's seven Millennium Prize Problems.
+
+lean:
+  term: Lean
+  definition: >-
+    A programming language and [[proof-assistant|proof assistant]] in which a
+    mathematical proof is written as code and checked by machine.
+
+proof-assistant:
+  term: Proof Assistant
+  aliases: ['proof assistants']
+  definition: >-
+    Software that checks a proof one logical step at a time and refuses any
+    step that doesn't follow from the ones before it.
+
+proof-kernel:
+  term: Proof Kernel
+  aliases: ['kernel', 'kernels']
+  definition: >-
+    The small core of a [[proof-assistant|proof assistant]] that makes the
+    final yes-or-no call on every step.
+  notes:
+    - >-
+      It's kept small on purpose, so people can trust it: the rest of the
+      software can have bugs, as long as nothing wrong gets past the kernel.
+      Separate kernels, written independently, can check the same exported
+      proof.
+
+formal-statement:
+  term: Formal Statement
+  aliases: ['statement', 'statements']
+  definition: >-
+    The exact claim a formal proof proves, written in the proof assistant's own
+    language. A proof proves its statement and nothing else.
+
+mathlib:
+  term: Mathlib
+  definition: >-
+    [[lean|Lean]]'s shared library of mathematics that's already been
+    formalized and checked, including a vetted statement of the
+    [[riemann-hypothesis|Riemann hypothesis]].
+
+explicit-formula:
+  term: Explicit Formula
+  definition: >-
+    An exact equation that rebuilds the count of [[prime-number|primes]] from
+    the [[zero-of-a-function|zeros]] of the
+    [[riemann-zeta-function|zeta function]], one wave per zero.
+  notes:
+    - >-
+      Riemann wrote the first version in 1859; von Mangoldt proved the cleanest
+      form in 1895, for a weighted count that steps up by log p at every prime
+      power p, p², p³ … Each zero's wave grows like x raised to that zero's
+      real part.
+
+axiom:
+  term: Axiom
+  aliases: ['axioms']
+  definition: >-
+    A starting assumption a proof is allowed to use without proving it.
+  notes:
+    - >-
+      In [[lean|Lean]] anyone can declare a new axiom, which is why checkers
+      list the axioms a proof depends on. An axiom that simply states the
+      result would make any proof trivial.

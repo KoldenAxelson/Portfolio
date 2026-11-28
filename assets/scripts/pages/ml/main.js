@@ -59,6 +59,9 @@ import { initPoincareTree } from './poincare-tree.ts';
 import { initRoomOnTheCircle } from './room-on-the-circle.ts';
 import { initMutationTest } from './mutation-test.ts';
 import { initMemorySampling } from './memory-sampling.ts';
+import { initProofCheck } from './proof-check.ts';
+import { initZetaZeros } from './zeta-zeros.ts';
+import { armTrustMap, showTrustMap } from './trust-map.ts';
 
 // Tells the inline failsafe in ml-demos-assets.html that the reveal is handled.
 document.documentElement.dataset.mliReady = '';
@@ -197,3 +200,10 @@ const mutationTest = byId('mli-mt');
 whenVisible(mutationTest, () => initMutationTest(mutationTest));
 const memorySampling = byId('mli-ms2');
 whenVisible(memorySampling, () => initMemorySampling(memorySampling));
+const proofCheck = byId('mli-pc');
+whenVisible(proofCheck, () => initProofCheck(proofCheck));
+const zetaZeros = byId('mli-zz');
+whenVisible(zetaZeros, () => initZetaZeros(zetaZeros));
+const trustMap = byId('mli-tm');
+armTrustMap(trustMap);
+whenVisible(trustMap, () => showTrustMap(trustMap));

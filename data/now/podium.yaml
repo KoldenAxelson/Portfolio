@@ -14,15 +14,15 @@
 #   url  : where to see it (site path)
 #   project : optional project slug, for its icon (as in changes.yaml)
 - rank: 1
+  date: 2026-11-28
+  title: "Sneak a proof past the checkers"
+  why: "My write-up of the AI-found Riemann hypothesis proof: rebuild the primes from 100 zeros, then try to fool the four checks that certified 17 million lines."
+  url: "/articles/riemann-hypothesis-lessons/"
+- rank: 2
   date: 2026-11-25
   title: "Grow any shell"
   why: "Three sliders turn one growing tube into a snail, a nautilus, a clam or a ram's horn, drawn live by a renderer I wrote for the page."
   url: "/misc/shells/"
-- rank: 2
-  date: 2026-10-30
-  title: "The Posting Pipeline"
-  why: "My articles post themselves to dev.to and LinkedIn, and an animated diagram shows the live queue."
-  url: "/misc/social-pipeline/"
 - rank: 3
   date: 2026-11-25
   title: "A name generator that shows its work"

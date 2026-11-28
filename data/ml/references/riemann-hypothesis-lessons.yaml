@@ -1,0 +1,75 @@
+# References for content/articles/riemann-hypothesis-lessons.md, rendered by {{< ml/references >}}.
+# Listed in the order the article reaches them. Numbering is automatic.
+
+- tag: The claim
+  title: Mathematicians astounded by AI and human-written proofs of iconic Riemann hypothesis
+  url: https://www.nature.com/articles/d41586-026-03812-7
+  meta: Nature news · 20 November 2026
+  note: Alpöge's four-page announcement and its one-line claim, and Andrew Granville's view that a clearer write-up should have come first.
+- tag: Certified
+  title: Lean verification of the Riemann Hypothesis
+  url: https://leanprover-community.github.io/blog/posts/riemann-hypothesis/
+  meta: Lean FRO and Mathlib Initiative · 21 November 2026
+  note: >-
+    The four checks behind "full confidence": Mathlib's vetted statement, a clean compile, two tools
+    matching the theorem to that statement, and several independent checkers run on an inert export.
+- tag: Guide
+  title: Alpöge/Claude proof of the Generalized Riemann Hypothesis
+  url: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/
+  meta: Michael Rubinstein · University of Waterloo · November 2026
+  note: The 175,187-file Lean release, Luke Sernau's 25 November rewrite (about 76,000 lines compact, 300,000 readable), independent checks showing only Lean's three standard axioms, and a human explanation that reduces the argument to thirteen hypotheses it doesn't prove, leaning on the Lean code.
+- tag: Background
+  title: Prime number theorem
+  url: https://en.wikipedia.org/wiki/Prime_number_theorem
+  meta: Wikipedia
+  note: Near a large number n, roughly one number in ln(n) is prime.
+- tag: Background
+  title: Chebyshev function
+  url: https://en.wikipedia.org/wiki/Chebyshev_function
+  meta: Wikipedia
+  note: The weighted prime count the demo draws, and von Mangoldt's 1895 explicit formula that rebuilds it from the zeros.
+- tag: Background
+  title: Riemann hypothesis
+  url: https://en.wikipedia.org/wiki/Riemann_hypothesis
+  meta: Wikipedia
+  note: The statement, the critical strip, what the hypothesis says about the error in counting primes, and Platt and Trudgian's check of the first 12 trillion or so zeros.
+- tag: Data
+  title: Zeros of the Riemann zeta function
+  url: https://www.lmfdb.org/zeros
+  meta: LMFDB
+  note: More than 100 billion zeros above the real axis, all with real part ½. The zeros in the demo match these.
+- tag: History
+  title: A new proof that more than 2/3 of the zeros of the Riemann zeta function are simple and on the critical line
+  url: https://arxiv.org/abs/2609.02882
+  meta: Youness Lamzouri · arXiv · September 2026
+  note: The floor's history (Selberg 1942, Levinson's third in 1974, Conrey's two fifths in 1989) and an independent proof of the two-thirds result.
+- tag: The floor
+  title: Learning more about Claude's mathematical capabilities
+  url: https://www.anthropic.com/research/riemann-zeta
+  meta: Anthropic · 10 August 2026
+  note: Claude's own proof that raised the floor from 41.6% to more than two thirds, checked by Alpöge and Furman, and a first attempt that produced 650 ideas, none of which worked.
+- tag: The proofs
+  title: AI Proved the Quasi-Riemann Hypothesis. What Happens Now?
+  url: https://www.quantamagazine.org/ai-proved-the-quasi-riemann-hypothesis-what-happens-now-20261019
+  meta: Konstantin Kakaes · Quanta Magazine · 19 October 2026
+  note: OpenAI's weaker result in two versions, a 199-page one checked in Lean and a 49-page one that experts largely agree is right.
+- tag: Mathlib
+  title: Formalizing zeta and L-functions in Lean
+  url: https://arxiv.org/abs/2503.00959
+  meta: David Loeffler and Michael Stoll · Annals of Formalized Mathematics · 2025
+  note: The project that added the zeta function and a formal statement of the Riemann hypothesis to Mathlib, the definition the proof was matched against.
+- tag: The proofs
+  title: Transformation (running updates)
+  url: https://www.quantamagazine.org/updates/transformation/
+  meta: Quanta Magazine · November 2026
+  note: How the Lean proof was compiled and checked in its first days, and Alessandro Masullo's 940-page human proof of the generalized hypothesis, reviewed by Brian Conrad.
+- tag: The draft
+  title: Masullo on the Riemann Hypothesis
+  url: https://johncarlosbaez.wordpress.com/2026/11/22/masullo-on-the-riemann-hypothesis/
+  meta: John Baez · Azimuth · 22 November 2026
+  note: Masullo's own word that the draft isn't fit for submission, and the placeholders in the chapter where the generalized hypothesis should be deduced.
+- tag: Process
+  title: Math's holy grail, the Riemann hypothesis, appears solved with AI's help
+  url: https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai
+  meta: Science News · 23 November 2026
+  note: Alpöge worked back and forth with Claude for six weeks, and Claude checked its own work in Lean as it went.
