@@ -23,7 +23,8 @@ An entry:
 
 The Worker remembers what it sent by id, so an id is permanent: renaming one
 sends it again. Pacing is Monday and Friday, at most two posts a week; an
-entry off that rhythm fails the build unless it says `rush: true`.
+entry off that rhythm fails the build unless it says `rush: true`, and rush
+entries don't count toward the two.
 
 For an article, this script turns the Hugo markdown into dev.to markdown with
 dev.to front matter on top (title, tags, cover, canonical link home, and
@@ -182,20 +183,20 @@ def devto_tags(tags: list) -> list[str]:
 
 
 def check_pacing(items: list[dict]) -> None:
-    """Monday and Friday, at most two a week, unless an entry says rush: true."""
+    """Monday and Friday, at most two a week. A rush entry is outside the rhythm
+    and doesn't count toward the two, or it would fail that week's paced posts."""
+    paced = [i for i in items if not i["rush"]]
     per_week: dict[tuple, int] = {}
-    for i in items:
+    for i in paced:
         day = dt.date.fromisoformat(i["date"])
-        week = day.isocalendar()[:2]
-        per_week[week] = per_week.get(week, 0) + 1
-        if i["rush"]:
-            continue
         if day.weekday() not in PACED_DAYS:
             die(f"{i['id']}: {i['date']} is a {day:%A}. Use a Monday or Friday, or add `rush: true`.")
-    for i in items:
+        week = day.isocalendar()[:2]
+        per_week[week] = per_week.get(week, 0) + 1
+    for i in paced:
         week = dt.date.fromisoformat(i["date"]).isocalendar()[:2]
-        if per_week[week] > MAX_PER_WEEK and not i["rush"]:
-            die(f"{i['id']}: the week of {i['date']} has {per_week[week]} posts; the limit is {MAX_PER_WEEK}.")
+        if per_week[week] > MAX_PER_WEEK:
+            die(f"{i['id']}: the week of {i['date']} has {per_week[week]} paced posts; the limit is {MAX_PER_WEEK}.")
 
 
 def build() -> None:
