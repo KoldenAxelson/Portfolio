@@ -28,7 +28,7 @@ groups:
   - key: "tools"
     label: "Tools"
     icon: "wrench-screwdriver"
-    order: ["skyrim", "dnd", "rule-zero", "decks", "viva-pinata-tip", "drafts"]
+    order: ["verification-bench", "skyrim", "dnd", "rule-zero", "decks", "viva-pinata-tip", "drafts"]
   - key: "reference"
     label: "Reference"
     icon: "bookmark"

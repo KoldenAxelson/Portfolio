@@ -16,6 +16,10 @@
 #             site's mark unless this names a project.
 - date: 2026-11-28
   kind: new
+  text: "Started the Verification Bench: map any codebase as nested bubbles, replay a real run along its calls, and see whether the code a claim rests on ever ran. Comes with a tool belt of eleven Claude skills for checking claims, and the method they follow."
+  url: "/misc/verification-bench/"
+- date: 2026-11-28
+  kind: new
   text: "Wrote up what November's AI-found proof of the Riemann hypothesis teaches anyone handing work to agents, with the primes rebuilt from 100 zeros and a game where you try to sneak a proof past the checkers."
   url: "/articles/riemann-hypothesis-lessons/"
 - date: 2026-11-25

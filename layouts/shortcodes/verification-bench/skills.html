@@ -1,0 +1,23 @@
+{{- /* verification-bench/skills: the tool belt, from
+       data/verification-bench/skills.yaml, one components/shelf.html row per
+       `shelf` (Start, Inspect, Measure, Close: the order a case runs), cards
+       from partials/verification-bench/skill-card.html. Downloads are built by
+       `make bench-skills` into /downloads/verification-bench/ (gitignored;
+       the deploy workflow builds them, with plain-text copies under skills/ and
+       agent.md), so links 404 in a dev build until it
+       has run once. Styles: .vb-sk* in css/pages/verification-bench. */ -}}
+{{- $skills := index site.Data "verification-bench" "skills" -}}
+{{- if not $skills }}{{ errorf "verification-bench/skills: data/verification-bench/skills.yaml is missing (page: %s)" .Page.RelPermalink }}{{ end -}}
+{{- $dl := "/downloads/verification-bench/" -}}
+{{- $order := slice -}}
+{{- range $skills }}{{ if not (in $order .shelf) }}{{ $order = $order | append .shelf }}{{ end }}{{ end -}}
+<div class="not-prose vb-sks">
+  <a class="vb-belt" href="{{ $dl }}tool-belt.zip" download>
+    <span class="vb-belt-icon">{{ partial "func/svg-icon.html" (dict "name" "arrow-down-tray" "class" "h-5 w-5" "width" "1.8") }}</span>
+    <span class="vb-belt-text"><strong>The whole tool belt</strong><span>{{ len $skills }} skills, one zip. Unzip into <code>~/.claude/skills/</code>, then ask for <code>/verify</code>.</span></span>
+  </a>
+{{- range $i, $name := $order }}
+  {{- $items := slice }}{{ range $skills }}{{ if eq .shelf $name }}{{ $items = $items | append (merge . (dict "zip" (printf "%s%s.zip" $dl .name) "read" (printf "%sskills/%s/SKILL.md" $dl .name))) }}{{ end }}{{ end }}
+  {{ partial "components/shelf.html" (dict "label" (printf "%d · %s" (add $i 1) $name) "items" $items "card" "verification-bench/skill-card.html" "width" "w-64") }}
+{{- end }}
+</div>

@@ -1,0 +1,22 @@
+{{- /*
+  verification-bench/skill-card — one skill on the tool belt, drawn by
+  components/shelf.html for shortcodes/verification-bench/skills.html. Gets
+  (dict "item" <a data/verification-bench/skills.yaml entry plus `zip` and
+  `read`, its plain-text SKILL.md>). The
+  download link comes first so the shelf's arrow keys land on it. Styles:
+  .vb-sk* in css/pages/verification-bench/verification-bench.css.
+*/ -}}
+{{- with .item -}}
+<article class="vb-sk{{ if .lead }} is-lead{{ end }}" style="{{ printf "--sk-hue:%d" (int (.hue | default 150)) | safeCSS }}">
+  <div class="vb-sk-top">
+    <span class="vb-sk-glyph" aria-hidden="true">{{ partial "func/svg-icon.html" (dict "name" (.icon | default "puzzle-piece") "class" "h-5 w-5" "width" "1.7") }}</span>
+    <h3 class="vb-sk-name"><a href="{{ .zip }}" download>/{{ .name }}</a></h3>
+  </div>
+  <p class="vb-sk-for">{{ .for }}</p>
+  <p class="vb-sk-what">{{ .what }}</p>
+  <div class="vb-sk-foot">
+    <a class="vb-sk-get" href="{{ .zip }}" download tabindex="-1" aria-hidden="true">{{ partial "func/svg-icon.html" (dict "name" "arrow-down-tray" "class" "h-4 w-4" "width" "1.8") }} Download</a>
+    <a class="vb-sk-read" href="{{ .read }}">Read<span class="sr-only"> {{ .name }} as text</span></a>
+  </div>
+</article>
+{{- end -}}

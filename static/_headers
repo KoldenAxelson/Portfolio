@@ -50,3 +50,12 @@
 /games/*
   ! X-Frame-Options
   X-Frame-Options: SAMEORIGIN
+
+# The Verification Bench's plain-text kit for agents (built by
+# scripts/verification-bench/build-skills.py): shown in the browser as text
+# rather than downloaded, whatever the extension (.md, .py, .c, .css).
+/downloads/verification-bench/agent.md
+  Content-Type: text/plain; charset=utf-8
+
+/downloads/verification-bench/skills/*
+  Content-Type: text/plain; charset=utf-8

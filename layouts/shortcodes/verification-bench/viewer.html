@@ -1,0 +1,49 @@
+{{- /*
+  verification-bench/viewer — a codebase as nested bubbles, its calls as
+  bundled lines, and a recorded run replayed as pulses along them. Starts on
+  the TurboSort demo (data/verification-bench/demo.json, made by
+  scripts/verification-bench/map-python.py); a reader can open their own map,
+  which stays in their browser.
+
+    {{< verification-bench/viewer >}}
+
+  Markup only: styles and script ship from
+  layouts/partials/verification-bench/assets.html (called by
+  layouts/misc/single.html). The ids below are read by
+  assets/scripts/pages/verification-bench/viewer.ts. With JS off, the table
+  under the viewer is the content: every file, its functions, and what ran.
+*/ -}}
+{{- $g := index site.Data "verification-bench" "demo" -}}
+{{- $ran := dict }}{{ with $g.trace }}{{ $ran = .ran }}{{ end -}}
+<div class="not-prose vb-viewer" id="vb-viewer" data-graph="{{ jsonify $g }}" tabindex="-1">
+<div class="vb-head">
+<div><div class="vb-title" id="vb-title">{{ $g.name }}</div><div class="vb-meta" id="vb-meta">{{ $g.language }} · {{ len (where $g.nodes "kind" "function") }} functions · {{ len $g.edges }} calls found by reading it</div></div>
+<button class="vb-btn vb-back" type="button" id="vb-back" hidden>↑ Out</button>
+</div>
+<div class="vb-stage">
+<canvas id="vb-canvas" aria-hidden="true"></canvas>
+<div class="vb-tip" id="vb-tip" hidden></div>
+<div class="vb-stamp" id="vb-stamp" aria-hidden="true"></div>
+</div>
+<p class="vb-verdict" id="vb-verdict" aria-live="polite">{{ with $g.trace }}A recorded run: {{ .label }}{{ end }}</p>
+<div class="vb-controls">
+<button class="vb-btn vb-btn-main" type="button" id="vb-replay" disabled>▶ Replay the run</button>
+<label class="vb-toggle"><input type="checkbox" id="vb-calls" checked disabled /> Show every call</label>
+<label class="vb-btn vb-open">Open a map…<input type="file" id="vb-file" accept=".json,application/json" disabled /></label>
+<span class="vb-error" id="vb-error" role="alert"></span>
+</div>
+<details class="vb-list" open>
+<summary>Every file, and what ran</summary>
+<table>
+<thead><tr><th scope="col">File</th><th scope="col">Functions</th><th scope="col">Ran during the recorded run</th></tr></thead>
+<tbody>
+{{- range where $g.nodes "kind" "file" }}
+{{- $file := .id -}}
+{{- $fns := slice }}{{ range $g.nodes }}{{ if and (eq .kind "function") (hasPrefix .id (printf "%s::" $file)) }}{{ $fns = $fns | append . }}{{ end }}{{ end -}}
+{{- $ranNames := slice }}{{ range $fns }}{{ if index $ran .id }}{{ $ranNames = $ranNames | append .name }}{{ end }}{{ end -}}
+<tr><td><code>{{ .id }}</code>{{ if in ($g.spotlight | default slice) .id }} <span class="vb-claim">the claim's code</span>{{ end }}</td><td>{{ len $fns }}</td><td>{{ with $ranNames }}{{ delimit . ", " }}{{ else }}{{ if $fns }}none{{ else }}–{{ end }}{{ end }}</td></tr>
+{{- end }}
+</tbody>
+</table>
+</details>
+</div>

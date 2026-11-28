@@ -48,5 +48,9 @@
   {{- $lines = $lines | append "" -}}
 {{- end -}}
 
+{{- /* Tools an agent can use, as plain text. The Verification Bench's agent.md
+       is built by scripts/verification-bench/build-skills.py (make bench-skills). */ -}}
+{{- $lines = $lines | append "## Tools for agents" "" (printf "- [Verification Bench kit](%s/downloads/verification-bench/agent.md): the method and eleven skills for checking whether a codebase does what its author claims, as one plain-text file (page for people: %s/misc/verification-bench/)" $base $base) "" -}}
+
 {{- $lines = $lines | append "## Feeds" "" (printf "- JSON Feed: %s/feed.json" $base) (printf "- Sitemap: %s/sitemap.xml" $base) "" -}}
 {{- delimit $lines "\n" -}}

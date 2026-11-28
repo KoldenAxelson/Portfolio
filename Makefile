@@ -63,7 +63,7 @@ AI_PORT      := 6573    # localhost-only proxy port (ASCII "AI" = 65,73). Must
 # `?=` means an AI_MODEL from the environment wins and skips this detection.
 AI_MODEL     ?= $(shell command -v ollama >/dev/null 2>&1 && ollama list 2>/dev/null | awk 'NR==2 {print $$1}')
 
-.PHONY: help setup dev dev-drafts build css css-watch typecheck clean distclean ai-proxy ai-proxy-run ai-proxy-stop spinmasters verdant spacescape games seal backup workbooks workbooks-test examples examples-check transcripts transcripts-check deck image-quote image cover images-spent social-queue social-deploy social-status social-run social-test stock-deploy stock-status stock-run stock-test
+.PHONY: help setup dev dev-drafts build css css-watch typecheck clean distclean ai-proxy ai-proxy-run ai-proxy-stop spinmasters verdant spacescape games seal backup workbooks workbooks-test examples examples-check transcripts transcripts-check deck image-quote image cover images-spent social-queue social-deploy social-status social-run social-test bench-demo bench-skills stock-deploy stock-status stock-run stock-test
 
 help: ## Show this help
 	@echo "Portfolio — available commands:"
@@ -153,7 +153,7 @@ dev: $(HUGO) $(TAILWIND) ## Local server at :1313 with live CSS rebuild
 dev-drafts: ## Like `make dev`, but drafts and /misc/drafts render unsealed (for writing and auditing)
 	@HUGO_PARAMS_SEALSOURCE=true $(MAKE) --no-print-directory dev
 
-build: $(HUGO) $(TAILWIND) workbooks ## Production build to ./public
+build: $(HUGO) $(TAILWIND) workbooks bench-skills ## Production build to ./public
 	@$(TAILWIND) -i $(CSS_IN) -o $(CSS_OUT) --minify
 	@$(HUGO) --minify
 
@@ -300,6 +300,12 @@ social-test: ## Email a sample LinkedIn post from the posting Worker, marking no
 
 social-run: ## Make the posting Worker send today's batch now
 	@$(PYTHON) scripts/social/deploy.py run
+
+bench-demo: ## Re-map the Verification Bench demo (scripts/verification-bench/demo-repo) into data/verification-bench/demo.json
+	@PYTHONDONTWRITEBYTECODE=1 $(PYTHON) scripts/verification-bench/map-python.py scripts/verification-bench/demo-repo --name TurboSort --run bench.run_benchmark --spotlight turbosort/core.py turbosort/runs.py turbosort/buckets.py --out data/verification-bench/demo.json
+
+bench-skills: ## Check and zip the Verification Bench skills (scripts/verification-bench/skills) into static/downloads/verification-bench/
+	@$(PYTHON) scripts/verification-bench/build-skills.py
 
 stock-deploy: ## Create or update the restock alerts Worker, watching Tech Watch entries with restock: (needs CLOUDFLARE_API_TOKEN in .env)
 	@$(PYTHON) scripts/stock-watch/deploy.py deploy

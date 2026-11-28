@@ -1,0 +1,7 @@
+{{- /* The Verification Bench viewer's stylesheet and script, for
+       /misc/verification-bench/. Called once from layouts/misc/single.html
+       when the page uses verification-bench/viewer. */ -}}
+{{- $css := resources.Get "css/pages/verification-bench/verification-bench.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+{{- $js := resources.Get "scripts/pages/verification-bench/main.ts" | js.Build (dict "minify" true "target" "es2018" "format" "iife") | fingerprint -}}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

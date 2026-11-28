@@ -1,0 +1,80 @@
+# The tool belt on /misc/verification-bench/, rendered by
+# shortcodes/verification-bench/skills.html, cards from
+# partials/verification-bench/skill-card.html. Each entry is a folder in
+# scripts/verification-bench/skills/<name>/ (SKILL.md); `make bench-skills`
+# zips them into static/downloads/verification-bench/ and fails if this list
+# and the folders disagree.
+#   name : the skill's folder and frontmatter name (also the command)
+#   icon : a key in data/icons.yaml
+#   hue  : 0-360, the header tint
+#   shelf: the row: Start, Inspect, Measure, Close (the order a case runs)
+#   for  : one line, when to reach for it
+#   what : what it does, a sentence or two
+#   lead : true on the router, drawn first and wider
+- name: "verify"
+  icon: "flag"
+  hue: 150
+  shelf: "Start"
+  lead: true
+  for: "Hand it any claim about code. It picks the route."
+  what: "Picks and orders the other skills by what the claim is about, keeps one case file of evidence, and holds the rules: pin first, fresh evidence only, untrusted code in a sandbox, agents are claimants too."
+- name: "pin-the-claim"
+  icon: "map-pin"
+  hue: 200
+  shelf: "Start"
+  for: "Before anything runs: turn the claim into a pass mark."
+  what: "Quotes the claim, names its metric, conditions and baseline, and swaps soft words like \"up to\" and \"best in class\" for numbers. Confirmed with the claimant, then frozen."
+- name: "clean-reproduce"
+  icon: "arrow-path"
+  hue: 230
+  shelf: "Start"
+  for: "Does the README make the README's numbers on a clean copy?"
+  what: "Fresh clone at a recorded commit, a container with the network off, the README followed literally, and the headline run repeated for a median and spread."
+- name: "map-codebase"
+  icon: "eye"
+  hue: 165
+  shelf: "Inspect"
+  for: "Watch which code actually runs when the number appears."
+  what: "Maps Python, Rust, C or JS into the viewer above, records the headline run, and checks the claim's code lit up. Ships with the mappers."
+- name: "hardcode-hunt"
+  icon: "magnifying-glass"
+  hue: 20
+  shelf: "Inspect"
+  for: "When a result looks stored rather than computed."
+  what: "Searches for caches, test-only branches and the claim's own numbers in the code, watches which files the run opens, then changes the input in a way that shouldn't matter."
+- name: "test-the-tests"
+  icon: "beaker"
+  hue: 280
+  shelf: "Inspect"
+  for: "\"All tests pass.\" Could they fail?"
+  what: "Coverage of the claim's code, mutation testing, and swapping the core function for something dumb to see if the suite notices."
+- name: "leakage-hunt"
+  icon: "funnel"
+  hue: 310
+  shelf: "Inspect"
+  for: "For accuracy figures: has the model seen the answers?"
+  what: "Checks split code, preprocessing order, duplicates across splits and single-feature giveaways, then scores the frozen model on data it never saw."
+- name: "fair-baseline"
+  icon: "adjustments-horizontal"
+  hue: 45
+  shelf: "Measure"
+  for: "Faster than what, run how?"
+  what: "Picks the honest comparison, matches build mode, threads, warmth and inputs, and reports medians over a sweep of sizes, with both outputs checked equal."
+- name: "limits-check"
+  icon: "light-bulb"
+  hue: 0
+  shelf: "Measure"
+  for: "Pencil first, when a claim sounds revolutionary."
+  what: "Back-of-envelope arithmetic against known limits (lower bounds, bandwidth, parallel speedup, label noise), and the escape hatches the claim must admit to."
+- name: "cold-review"
+  icon: "shield-check"
+  hue: 190
+  shelf: "Close"
+  for: "A second look by someone with no theory."
+  what: "A fresh session gets the pinned claim and the code, never the findings, runs the route, and the two passes are compared skill by skill."
+- name: "honest-verdict"
+  icon: "pencil-square"
+  hue: 130
+  shelf: "Close"
+  for: "Last step: say exactly as much as the evidence does."
+  what: "Writes the verdict from the case file alone, in four outcomes, with verified kept apart from understood and every finding pointing at a command anyone can rerun. Renders a client PDF when one is wanted."

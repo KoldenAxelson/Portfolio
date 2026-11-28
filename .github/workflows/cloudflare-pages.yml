@@ -73,6 +73,9 @@ jobs:
       - name: Build workbook zips
         run: make workbooks
 
+      - name: Build Verification Bench skill zips
+        run: make bench-skills
+
       - name: Build CSS
         run: ./bin/tailwindcss -i assets/css/main.css -o assets/css/app.css --minify
 
