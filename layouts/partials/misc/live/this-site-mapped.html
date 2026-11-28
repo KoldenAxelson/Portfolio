@@ -1,0 +1,244 @@
+{{- /*
+  misc/live/this-site-mapped — the site's own scripts as packed bubbles, and a
+  page load lighting the functions that run, wave by wave, while calls flash
+  between folders; the rest stay hollow. 7s loop. The tally is read at build
+  time from the real recording (static/verification-bench/site/home.json) and
+  map. Dot layout generated once (rings packed into each folder bubble).
+  Pure SVG + CSS (assets/css/pages/misc/motifs.css, .mf-sm); no script.
+  Poster frame 0.7: the wave has finished and the counts are up.
+*/ -}}
+{{- $ran := 0 }}{{ $fns := 0 -}}
+{{- $home := "static/verification-bench/site/home.json" }}{{ $map := "static/verification-bench/site/map.json" -}}
+{{- if and (fileExists $home) (fileExists $map) -}}
+  {{- $ran = len (transform.Unmarshal (os.ReadFile $home)).trace.ran -}}
+  {{- $fns = len (where (transform.Unmarshal (os.ReadFile $map)).nodes "kind" "function") -}}
+{{- end -}}
+<span class="mf mf-sm" aria-hidden="true">
+<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" data-poster="0.7">
+  <text class="kicker" x="14" y="18">ONE PAGE LOAD · EVERY FUNCTION</text>
+  <circle class="sm-pkg" cx="92" cy="112" r="58" />
+  <circle class="sm-pkg" cx="206" cy="84" r="40" />
+  <circle class="sm-pkg" cx="244" cy="154" r="26" />
+  <path class="sm-call" style="--i: 0" d="M70 122 C 120 40, 170 50, 200 80" pathLength="1" />
+  <path class="sm-call" style="--i: 1" d="M100 100 C 150 150, 200 170, 240 156" pathLength="1" />
+  <path class="sm-call" style="--i: 2" d="M206 84 C 230 100, 240 120, 244 150" pathLength="1" />
+  <path class="sm-call" style="--i: 3" d="M84 132 C 70 100, 90 80, 112 96" pathLength="1" />
+  <circle class="sm-fn is-run" cx="92.0" cy="112.0" r="3.1" style="--i: 23" />
+  <circle class="sm-fn is-run" cx="96.8" cy="118.7" r="3.1" style="--i: 20" />
+  <circle class="sm-fn" cx="88.6" cy="119.5" r="3.1" />
+  <circle class="sm-fn is-run" cx="83.8" cy="112.8" r="3.1" style="--i: 18" />
+  <circle class="sm-fn is-run" cx="87.2" cy="105.3" r="3.1" style="--i: 11" />
+  <circle class="sm-fn is-run" cx="95.4" cy="104.5" r="3.1" style="--i: 13" />
+  <circle class="sm-fn is-run" cx="100.2" cy="111.2" r="3.1" style="--i: 32" />
+  <circle class="sm-fn" cx="82.4" cy="98.7" r="3.1" />
+  <circle class="sm-fn is-run" cx="90.3" cy="95.7" r="3.1" style="--i: 37" />
+  <circle class="sm-fn is-run" cx="98.7" cy="97.0" r="3.1" style="--i: 39" />
+  <circle class="sm-fn" cx="105.3" cy="102.4" r="3.1" />
+  <circle class="sm-fn" cx="108.3" cy="110.3" r="3.1" />
+  <circle class="sm-fn" cx="107.0" cy="118.7" r="3.1" />
+  <circle class="sm-fn is-run" cx="101.6" cy="125.3" r="3.1" style="--i: 34" />
+  <circle class="sm-fn" cx="93.7" cy="128.3" r="3.1" />
+  <circle class="sm-fn" cx="85.3" cy="127.0" r="3.1" />
+  <circle class="sm-fn" cx="78.7" cy="121.6" r="3.1" />
+  <circle class="sm-fn" cx="75.7" cy="113.7" r="3.1" />
+  <circle class="sm-fn" cx="77.0" cy="105.3" r="3.1" />
+  <circle class="sm-fn" cx="114.1" cy="122.8" r="3.1" />
+  <circle class="sm-fn" cx="109.1" cy="129.7" r="3.1" />
+  <circle class="sm-fn" cx="102.0" cy="134.5" r="3.1" />
+  <circle class="sm-fn" cx="93.7" cy="136.5" r="3.1" />
+  <circle class="sm-fn" cx="85.2" cy="135.6" r="3.1" />
+  <circle class="sm-fn" cx="77.5" cy="131.9" r="3.1" />
+  <circle class="sm-fn is-run" cx="71.6" cy="125.7" r="3.1" style="--i: 12" />
+  <circle class="sm-fn" cx="68.1" cy="117.9" r="3.1" />
+  <circle class="sm-fn" cx="67.5" cy="109.4" r="3.1" />
+  <circle class="sm-fn is-run" cx="69.9" cy="101.2" r="3.1" style="--i: 15" />
+  <circle class="sm-fn" cx="74.9" cy="94.3" r="3.1" />
+  <circle class="sm-fn" cx="82.0" cy="89.5" r="3.1" />
+  <circle class="sm-fn" cx="90.3" cy="87.5" r="3.1" />
+  <circle class="sm-fn is-run" cx="98.8" cy="88.4" r="3.1" style="--i: 21" />
+  <circle class="sm-fn is-run" cx="106.5" cy="92.1" r="3.1" style="--i: 35" />
+  <circle class="sm-fn" cx="112.4" cy="98.3" r="3.1" />
+  <circle class="sm-fn" cx="115.9" cy="106.1" r="3.1" />
+  <circle class="sm-fn" cx="116.5" cy="114.6" r="3.1" />
+  <circle class="sm-fn is-run" cx="60.0" cy="104.7" r="3.1" style="--i: 5" />
+  <circle class="sm-fn" cx="62.8" cy="97.0" r="3.1" />
+  <circle class="sm-fn is-run" cx="67.5" cy="90.2" r="3.1" style="--i: 6" />
+  <circle class="sm-fn is-run" cx="73.7" cy="84.8" r="3.1" style="--i: 9" />
+  <circle class="sm-fn is-run" cx="81.0" cy="81.1" r="3.1" style="--i: 17" />
+  <circle class="sm-fn" cx="89.0" cy="79.3" r="3.1" />
+  <circle class="sm-fn is-run" cx="97.3" cy="79.6" r="3.1" style="--i: 25" />
+  <circle class="sm-fn is-run" cx="105.1" cy="81.9" r="3.1" style="--i: 42" />
+  <circle class="sm-fn" cx="112.2" cy="86.2" r="3.1" />
+  <circle class="sm-fn" cx="118.0" cy="92.0" r="3.1" />
+  <circle class="sm-fn is-run" cx="122.2" cy="99.1" r="3.1" style="--i: 51" />
+  <circle class="sm-fn" cx="124.4" cy="107.0" r="3.1" />
+  <circle class="sm-fn is-run" cx="124.6" cy="115.2" r="3.1" style="--i: 40" />
+  <circle class="sm-fn" cx="122.8" cy="123.2" r="3.1" />
+  <circle class="sm-fn" cx="119.1" cy="130.5" r="3.1" />
+  <circle class="sm-fn" cx="113.6" cy="136.7" r="3.1" />
+  <circle class="sm-fn" cx="106.8" cy="141.3" r="3.1" />
+  <circle class="sm-fn is-run" cx="99.0" cy="144.0" r="3.1" style="--i: 41" />
+  <circle class="sm-fn" cx="90.8" cy="144.8" r="3.1" />
+  <circle class="sm-fn" cx="82.7" cy="143.5" r="3.1" />
+  <circle class="sm-fn" cx="75.2" cy="140.2" r="3.1" />
+  <circle class="sm-fn is-run" cx="68.7" cy="135.1" r="3.1" style="--i: 19" />
+  <circle class="sm-fn" cx="63.7" cy="128.6" r="3.1" />
+  <circle class="sm-fn is-run" cx="60.5" cy="121.0" r="3.1" style="--i: 10" />
+  <circle class="sm-fn is-run" cx="59.2" cy="112.9" r="3.1" style="--i: 3" />
+  <circle class="sm-fn" cx="64.8" cy="142.7" r="3.1" />
+  <circle class="sm-fn" cx="59.2" cy="136.6" r="3.1" />
+  <circle class="sm-fn is-run" cx="54.9" cy="129.5" r="3.1" style="--i: 2" />
+  <circle class="sm-fn is-run" cx="52.1" cy="121.6" r="3.1" style="--i: 0" />
+  <circle class="sm-fn is-run" cx="51.0" cy="113.4" r="3.1" style="--i: 1" />
+  <circle class="sm-fn is-run" cx="51.6" cy="105.1" r="3.1" style="--i: 4" />
+  <circle class="sm-fn is-run" cx="53.8" cy="97.1" r="3.1" style="--i: 14" />
+  <circle class="sm-fn" cx="57.6" cy="89.7" r="3.1" />
+  <circle class="sm-fn" cx="62.7" cy="83.3" r="3.1" />
+  <circle class="sm-fn is-run" cx="69.1" cy="78.0" r="3.1" style="--i: 38" />
+  <circle class="sm-fn" cx="76.4" cy="74.1" r="3.1" />
+  <circle class="sm-fn" cx="84.4" cy="71.7" r="3.1" />
+  <circle class="sm-fn" cx="92.7" cy="71.0" r="3.1" />
+  <circle class="sm-fn is-run" cx="100.9" cy="72.0" r="3.1" style="--i: 48" />
+  <circle class="sm-fn" cx="108.8" cy="74.6" r="3.1" />
+  <circle class="sm-fn is-run" cx="116.0" cy="78.7" r="3.1" style="--i: 43" />
+  <circle class="sm-fn" cx="122.2" cy="84.2" r="3.1" />
+  <circle class="sm-fn" cx="127.1" cy="90.9" r="3.1" />
+  <circle class="sm-fn" cx="130.7" cy="98.4" r="3.1" />
+  <circle class="sm-fn is-run" cx="132.6" cy="106.5" r="3.1" style="--i: 49" />
+  <circle class="sm-fn is-run" cx="132.9" cy="114.7" r="3.1" style="--i: 52" />
+  <circle class="sm-fn is-run" cx="131.5" cy="122.9" r="3.1" style="--i: 36" />
+  <circle class="sm-fn is-run" cx="128.5" cy="130.7" r="3.1" style="--i: 47" />
+  <circle class="sm-fn is-run" cx="124.0" cy="137.6" r="3.1" style="--i: 50" />
+  <circle class="sm-fn is-run" cx="118.2" cy="143.5" r="3.1" style="--i: 46" />
+  <circle class="sm-fn" cx="111.3" cy="148.2" r="3.1" />
+  <circle class="sm-fn" cx="103.6" cy="151.3" r="3.1" />
+  <circle class="sm-fn" cx="95.5" cy="152.9" r="3.1" />
+  <circle class="sm-fn" cx="87.2" cy="152.7" r="3.1" />
+  <circle class="sm-fn is-run" cx="79.1" cy="150.9" r="3.1" style="--i: 27" />
+  <circle class="sm-fn" cx="71.5" cy="147.5" r="3.1" />
+  <circle class="sm-fn" cx="138.0" cy="129.5" r="3.1" />
+  <circle class="sm-fn" cx="134.3" cy="137.0" r="3.1" />
+  <circle class="sm-fn" cx="129.5" cy="143.8" r="3.1" />
+  <circle class="sm-fn is-run" cx="123.6" cy="149.7" r="3.1" style="--i: 45" />
+  <circle class="sm-fn is-run" cx="116.8" cy="154.5" r="3.1" style="--i: 31" />
+  <circle class="sm-fn" cx="109.2" cy="158.1" r="3.1" />
+  <circle class="sm-fn is-run" cx="101.2" cy="160.3" r="3.1" style="--i: 44" />
+  <circle class="sm-fn is-run" cx="92.9" cy="161.2" r="3.1" style="--i: 26" />
+  <circle class="sm-fn" cx="84.6" cy="160.6" r="3.1" />
+  <circle class="sm-fn is-run" cx="76.4" cy="158.7" r="3.1" style="--i: 33" />
+  <circle class="sm-fn" cx="68.8" cy="155.4" r="3.1" />
+  <circle class="sm-fn" cx="61.8" cy="150.8" r="3.1" />
+  <circle class="sm-fn is-run" cx="55.7" cy="145.2" r="3.1" style="--i: 24" />
+  <circle class="sm-fn is-run" cx="50.6" cy="138.5" r="3.1" style="--i: 7" />
+  <circle class="sm-fn" cx="46.7" cy="131.2" r="3.1" />
+  <circle class="sm-fn" cx="44.1" cy="123.2" r="3.1" />
+  <circle class="sm-fn" cx="42.9" cy="115.0" r="3.1" />
+  <circle class="sm-fn is-run" cx="43.1" cy="106.6" r="3.1" style="--i: 8" />
+  <circle class="sm-fn" cx="44.7" cy="98.4" r="3.1" />
+  <circle class="sm-fn is-run" cx="47.7" cy="90.6" r="3.1" style="--i: 30" />
+  <circle class="sm-fn is-run" cx="51.9" cy="83.5" r="3.1" style="--i: 28" />
+  <circle class="sm-fn" cx="57.3" cy="77.1" r="3.1" />
+  <circle class="sm-fn is-run" cx="63.7" cy="71.7" r="3.1" style="--i: 16" />
+  <circle class="sm-fn" cx="70.9" cy="67.5" r="3.1" />
+  <circle class="sm-fn is-run" cx="78.8" cy="64.6" r="3.1" style="--i: 22" />
+  <circle class="sm-fn is-run" cx="87.0" cy="63.1" r="3.1" style="--i: 29" />
+  <circle class="sm-fn" cx="95.3" cy="62.9" r="3.1" />
+  <circle class="sm-fn" cx="103.5" cy="64.2" r="3.1" />
+  <circle class="sm-fn" cx="111.5" cy="66.8" r="3.1" />
+  <circle class="sm-fn" cx="118.8" cy="70.8" r="3.1" />
+  <circle class="sm-fn" cx="125.4" cy="75.9" r="3.1" />
+  <circle class="sm-fn is-run" cx="131.0" cy="82.0" r="3.1" style="--i: 54" />
+  <circle class="sm-fn" cx="135.5" cy="89.1" r="3.1" />
+  <circle class="sm-fn" cx="138.8" cy="96.8" r="3.1" />
+  <circle class="sm-fn" cx="140.7" cy="104.9" r="3.1" />
+  <circle class="sm-fn" cx="141.2" cy="113.2" r="3.1" />
+  <circle class="sm-fn is-run" cx="140.3" cy="121.5" r="3.1" style="--i: 53" />
+  <circle class="sm-fn is-run" cx="206.0" cy="84.0" r="3.1" style="--i: 62" />
+  <circle class="sm-fn" cx="214.0" cy="85.9" r="3.1" />
+  <circle class="sm-fn is-run" cx="208.3" cy="91.9" r="3.1" style="--i: 71" />
+  <circle class="sm-fn" cx="200.4" cy="89.9" r="3.1" />
+  <circle class="sm-fn" cx="198.0" cy="82.1" r="3.1" />
+  <circle class="sm-fn is-run" cx="203.7" cy="76.1" r="3.1" style="--i: 75" />
+  <circle class="sm-fn" cx="211.6" cy="78.1" r="3.1" />
+  <circle class="sm-fn" cx="191.0" cy="90.7" r="3.1" />
+  <circle class="sm-fn" cx="189.7" cy="82.3" r="3.1" />
+  <circle class="sm-fn is-run" cx="192.7" cy="74.4" r="3.1" style="--i: 67" />
+  <circle class="sm-fn" cx="199.3" cy="69.0" r="3.1" />
+  <circle class="sm-fn" cx="207.7" cy="67.7" r="3.1" />
+  <circle class="sm-fn" cx="215.6" cy="70.7" r="3.1" />
+  <circle class="sm-fn" cx="221.0" cy="77.3" r="3.1" />
+  <circle class="sm-fn" cx="222.3" cy="85.7" r="3.1" />
+  <circle class="sm-fn" cx="219.3" cy="93.6" r="3.1" />
+  <circle class="sm-fn" cx="212.7" cy="99.0" r="3.1" />
+  <circle class="sm-fn" cx="204.3" cy="100.3" r="3.1" />
+  <circle class="sm-fn" cx="196.4" cy="97.3" r="3.1" />
+  <circle class="sm-fn" cx="228.3" cy="94.4" r="3.1" />
+  <circle class="sm-fn is-run" cx="223.4" cy="101.4" r="3.1" style="--i: 69" />
+  <circle class="sm-fn" cx="216.3" cy="106.3" r="3.1" />
+  <circle class="sm-fn is-run" cx="208.1" cy="108.5" r="3.1" style="--i: 68" />
+  <circle class="sm-fn is-run" cx="199.6" cy="107.7" r="3.1" style="--i: 58" />
+  <circle class="sm-fn is-run" cx="191.8" cy="104.1" r="3.1" style="--i: 56" />
+  <circle class="sm-fn is-run" cx="185.8" cy="98.1" r="3.1" style="--i: 66" />
+  <circle class="sm-fn" cx="182.2" cy="90.3" r="3.1" />
+  <circle class="sm-fn" cx="181.5" cy="81.8" r="3.1" />
+  <circle class="sm-fn" cx="183.7" cy="73.6" r="3.1" />
+  <circle class="sm-fn is-run" cx="188.6" cy="66.6" r="3.1" style="--i: 65" />
+  <circle class="sm-fn" cx="195.7" cy="61.7" r="3.1" />
+  <circle class="sm-fn" cx="203.9" cy="59.5" r="3.1" />
+  <circle class="sm-fn is-run" cx="212.4" cy="60.3" r="3.1" style="--i: 72" />
+  <circle class="sm-fn" cx="220.2" cy="63.9" r="3.1" />
+  <circle class="sm-fn is-run" cx="226.2" cy="69.9" r="3.1" style="--i: 82" />
+  <circle class="sm-fn" cx="229.8" cy="77.7" r="3.1" />
+  <circle class="sm-fn" cx="230.5" cy="86.2" r="3.1" />
+  <circle class="sm-fn" cx="233.6" cy="101.7" r="3.1" />
+  <circle class="sm-fn" cx="228.4" cy="108.0" r="3.1" />
+  <circle class="sm-fn" cx="221.7" cy="112.8" r="3.1" />
+  <circle class="sm-fn" cx="214.0" cy="115.8" r="3.1" />
+  <circle class="sm-fn" cx="205.9" cy="116.8" r="3.1" />
+  <circle class="sm-fn is-run" cx="197.7" cy="115.7" r="3.1" style="--i: 61" />
+  <circle class="sm-fn is-run" cx="190.1" cy="112.7" r="3.1" style="--i: 64" />
+  <circle class="sm-fn" cx="183.4" cy="107.8" r="3.1" />
+  <circle class="sm-fn is-run" cx="178.2" cy="101.5" r="3.1" style="--i: 59" />
+  <circle class="sm-fn is-run" cx="174.8" cy="94.0" r="3.1" style="--i: 55" />
+  <circle class="sm-fn" cx="173.3" cy="85.9" r="3.1" />
+  <circle class="sm-fn" cx="173.8" cy="77.7" r="3.1" />
+  <circle class="sm-fn" cx="176.4" cy="69.9" r="3.1" />
+  <circle class="sm-fn is-run" cx="180.8" cy="63.0" r="3.1" style="--i: 57" />
+  <circle class="sm-fn is-run" cx="186.8" cy="57.4" r="3.1" style="--i: 60" />
+  <circle class="sm-fn is-run" cx="194.1" cy="53.5" r="3.1" style="--i: 63" />
+  <circle class="sm-fn" cx="202.0" cy="51.4" r="3.1" />
+  <circle class="sm-fn is-run" cx="210.2" cy="51.5" r="3.1" style="--i: 74" />
+  <circle class="sm-fn is-run" cx="218.2" cy="53.6" r="3.1" style="--i: 70" />
+  <circle class="sm-fn is-run" cx="225.4" cy="57.5" r="3.1" style="--i: 77" />
+  <circle class="sm-fn is-run" cx="231.4" cy="63.2" r="3.1" style="--i: 73" />
+  <circle class="sm-fn" cx="235.7" cy="70.2" r="3.1" />
+  <circle class="sm-fn" cx="238.2" cy="78.0" r="3.1" />
+  <circle class="sm-fn is-run" cx="238.7" cy="86.2" r="3.1" style="--i: 85" />
+  <circle class="sm-fn" cx="237.2" cy="94.3" r="3.1" />
+  <circle class="sm-fn" cx="244.0" cy="154.0" r="3.1" />
+  <circle class="sm-fn" cx="247.8" cy="146.7" r="3.1" />
+  <circle class="sm-fn is-run" cx="252.2" cy="153.6" r="3.1" style="--i: 81" />
+  <circle class="sm-fn" cx="248.4" cy="160.9" r="3.1" />
+  <circle class="sm-fn" cx="240.2" cy="161.3" r="3.1" />
+  <circle class="sm-fn is-run" cx="235.8" cy="154.4" r="3.1" style="--i: 78" />
+  <circle class="sm-fn is-run" cx="239.6" cy="147.1" r="3.1" style="--i: 80" />
+  <circle class="sm-fn" cx="255.7" cy="165.5" r="3.1" />
+  <circle class="sm-fn is-run" cx="248.4" cy="169.8" r="3.1" style="--i: 87" />
+  <circle class="sm-fn is-run" cx="239.9" cy="169.9" r="3.1" style="--i: 79" />
+  <circle class="sm-fn is-run" cx="232.5" cy="165.7" r="3.1" style="--i: 83" />
+  <circle class="sm-fn is-run" cx="228.2" cy="158.4" r="3.1" style="--i: 76" />
+  <circle class="sm-fn" cx="228.1" cy="149.9" r="3.1" />
+  <circle class="sm-fn" cx="232.3" cy="142.5" r="3.1" />
+  <circle class="sm-fn" cx="239.6" cy="138.2" r="3.1" />
+  <circle class="sm-fn" cx="248.1" cy="138.1" r="3.1" />
+  <circle class="sm-fn is-run" cx="255.5" cy="142.3" r="3.1" style="--i: 84" />
+  <circle class="sm-fn is-run" cx="259.8" cy="149.6" r="3.1" style="--i: 86" />
+  <circle class="sm-fn" cx="259.9" cy="158.1" r="3.1" />
+  <text class="mono muted" x="92" y="179" font-size="6.5" text-anchor="middle">site/</text>
+  <text class="mono muted" x="206" y="133" font-size="6.5" text-anchor="middle">pages/</text>
+  <text class="mono muted" x="244" y="189" font-size="6.5" text-anchor="middle">ml/</text>
+  {{- if $fns }}
+  <text class="mono muted" x="14" y="190" font-size="7"><tspan class="sm-count">{{ $ran }} of {{ lang.FormatNumber 0 $fns }}</tspan>&#160;ran on the homepage</text>
+  {{- end }}
+</svg>
+</span>

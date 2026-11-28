@@ -63,7 +63,7 @@ AI_PORT      := 6573    # localhost-only proxy port (ASCII "AI" = 65,73). Must
 # `?=` means an AI_MODEL from the environment wins and skips this detection.
 AI_MODEL     ?= $(shell command -v ollama >/dev/null 2>&1 && ollama list 2>/dev/null | awk 'NR==2 {print $$1}')
 
-.PHONY: help setup dev dev-drafts build css css-watch typecheck clean distclean ai-proxy ai-proxy-run ai-proxy-stop spinmasters verdant spacescape games seal backup workbooks workbooks-test examples examples-check transcripts transcripts-check deck image-quote image cover images-spent social-queue social-deploy social-status social-run social-test bench-demo bench-skills stock-deploy stock-status stock-run stock-test
+.PHONY: help setup dev dev-drafts build css css-watch typecheck clean distclean ai-proxy ai-proxy-run ai-proxy-stop spinmasters verdant spacescape games seal backup workbooks workbooks-test examples examples-check transcripts transcripts-check deck image-quote image cover images-spent social-queue social-deploy social-status social-run social-test bench-demo bench-skills bench-site stock-deploy stock-status stock-run stock-test
 
 help: ## Show this help
 	@echo "Portfolio — available commands:"
@@ -306,6 +306,9 @@ bench-demo: ## Re-map the Verification Bench demo (scripts/verification-bench/de
 
 bench-skills: ## Check and zip the Verification Bench skills (scripts/verification-bench/skills) into static/downloads/verification-bench/
 	@$(PYTHON) scripts/verification-bench/build-skills.py
+
+bench-site: ## Re-map this site's scripts and re-record the visits on /misc/this-site-mapped/ (make bench-site PYTHON=.venv/bin/python; setup in map-site.py)
+	@$(PYTHON) scripts/verification-bench/map-site.py --bin $(BIN)
 
 stock-deploy: ## Create or update the restock alerts Worker, watching Tech Watch entries with restock: (needs CLOUDFLARE_API_TOKEN in .env)
 	@$(PYTHON) scripts/stock-watch/deploy.py deploy

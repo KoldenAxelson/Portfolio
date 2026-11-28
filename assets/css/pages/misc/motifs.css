@@ -525,3 +525,34 @@
   .mf-vb .vb-run, .mf-vb .vb-harness, .mf-vb .vb-cache { fill: rgb(var(--c-accent) / .55); stroke: rgb(var(--c-accent)); }
   .mf-vb .vb-dot, .mf-vb .vb-pulse { display: none; }
 }
+
+/* ---- This Site, Mapped: a page load lights the functions that run ------- */
+/* partials/misc/live/this-site-mapped.html. 7s loop: the run's functions
+   light in a wave (each --i a step later), calls flash between folders,
+   then everything that didn't run goes hollow, and it all resets. */
+.mf-sm { --sm-t: 7s; }
+.mf-sm .sm-pkg { fill: rgb(var(--c-border) / .25); stroke: rgb(var(--c-muted) / .3); stroke-width: 1; }
+.mf-sm .sm-fn { fill: rgb(var(--c-muted) / .32); stroke: rgb(var(--c-muted) / .5); stroke-width: .8; }
+.mf-sm .sm-fn.is-run { animation: mf-sm-run var(--sm-t) ease-out infinite; animation-delay: calc(var(--i) * 22ms); }
+@keyframes mf-sm-run {
+  0%, 6% { fill: rgb(var(--c-muted) / .32); stroke: rgb(var(--c-muted) / .5); }
+  9% { fill: rgb(var(--c-accent)); stroke: rgb(var(--c-accent)); filter: drop-shadow(0 0 3px rgb(var(--c-accent) / .9)); }
+  16%, 84% { fill: rgb(var(--c-accent) / .8); stroke: rgb(var(--c-accent)); filter: none; }
+  92%, 100% { fill: rgb(var(--c-muted) / .32); stroke: rgb(var(--c-muted) / .5); }
+}
+.mf-sm .sm-fn:not(.is-run) { animation: mf-sm-hollow var(--sm-t) ease-in-out infinite; }
+@keyframes mf-sm-hollow {
+  0%, 56% { fill: rgb(var(--c-muted) / .32); stroke-dasharray: none; }
+  62%, 88% { fill: transparent; stroke-dasharray: 1.6 1.4; }
+  94%, 100% { fill: rgb(var(--c-muted) / .32); stroke-dasharray: none; }
+}
+.mf-sm .sm-call { fill: none; stroke: rgb(var(--c-accent)); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0;
+  animation: mf-sm-call var(--sm-t) ease-in-out infinite; animation-delay: calc(.3s + var(--i) * .45s); }
+@keyframes mf-sm-call { 0% { stroke-dashoffset: 1; opacity: .9; } 10% { stroke-dashoffset: 0; opacity: .9; } 22%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+.mf-sm .sm-count { fill: rgb(var(--c-muted)); animation: mf-sm-count var(--sm-t) steps(1) infinite; }
+@keyframes mf-sm-count { 0%, 59% { fill: rgb(var(--c-muted)); } 60%, 91% { fill: rgb(var(--c-accent)); font-weight: 700; } }
+@media (prefers-reduced-motion: reduce) {
+  .mf-sm .sm-fn.is-run { fill: rgb(var(--c-accent) / .8); stroke: rgb(var(--c-accent)); }
+  .mf-sm .sm-fn:not(.is-run) { fill: transparent; stroke-dasharray: 1.6 1.4; }
+  .mf-sm .sm-call { display: none; }
+}

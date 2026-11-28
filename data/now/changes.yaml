@@ -16,6 +16,10 @@
 #             site's mark unless this names a project.
 - date: 2026-11-28
   kind: new
+  text: "Mapped this site's own code: every function behind it as a bubble, with real recorded visits to the homepage, the misc shelves, an article and the Verification Bench replayed along the calls."
+  url: "/misc/this-site-mapped/"
+- date: 2026-11-28
+  kind: new
   text: "Started the Verification Bench: map any codebase as nested bubbles, replay a real run along its calls, and see whether the code a claim rests on ever ran. Comes with a tool belt of eleven Claude skills for checking claims, and the method they follow."
   url: "/misc/verification-bench/"
 - date: 2026-11-28

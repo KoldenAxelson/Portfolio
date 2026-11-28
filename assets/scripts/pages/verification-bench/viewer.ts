@@ -2,9 +2,11 @@
 // class, function), its calls as bundled lines, and a recorded run replayed
 // as pulses travelling those lines. After the replay, code that never ran is
 // hollow, and the verdict says whether the code a claim rests on ran at all.
-// Markup: layouts/shortcodes/verification-bench/viewer.html (ids below).
+// Markup: layouts/shortcodes/verification-bench/viewer.html (ids below), or
+// site-viewer.html, which gives a map to fetch (data-src) and buttons that
+// each fetch one recording of it ([data-run]) instead of an inline map.
 
-import { buildTree, parseGraph, type Graph, type Tree, type TreeNode } from './graph';
+import { buildTree, parseGraph, type Graph, type Trace, type Tree, type TreeNode } from './graph';
 import { packTree } from './pack';
 import { bundlePath, pointAt, type BundlePath } from './bundle';
 
@@ -13,6 +15,7 @@ const RED = '217 83 79';
 const AMBER = '240 180 76';
 const PULSE_MS = 700;
 const REPLAY_MS = 9000;
+const REPLAY_MAX_MS = 18000; // a long recording gets more time, so it doesn't blur
 const MAX_GAP_MS = 150;
 const ZOOM_MS = 650;
 const FLASH_MS = 600;
@@ -37,7 +40,7 @@ interface View {
 const ease = (t: number): number => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 const shortPath = (id: string): string => id.replace('::', ' › ');
 
-export function initViewer(root: HTMLElement): void {
+export async function initViewer(root: HTMLElement): Promise<void> {
   const q = <T extends HTMLElement>(sel: string): T | null => root.querySelector<T>(sel);
   const stage = q<HTMLElement>('.vb-stage');
   const canvas = q<HTMLCanvasElement>('#vb-canvas');
@@ -319,7 +322,7 @@ export function initViewer(root: HTMLElement): void {
       schedule();
       return;
     }
-    replay = { start: performance.now() + 300, gap: Math.min(MAX_GAP_MS, REPLAY_MS / Math.max(1, trace.events.length)), index: 0 };
+    replay = { start: performance.now() + 300, gap: Math.min(MAX_GAP_MS, Math.min(REPLAY_MAX_MS, Math.max(REPLAY_MS, trace.events.length * 4)) / Math.max(1, trace.events.length)), index: 0 };
     schedule();
   };
 
@@ -364,7 +367,7 @@ export function initViewer(root: HTMLElement): void {
 
   const loop = (now: number): void => {
     frame = 0;
-    if (!root.isConnected) return;
+    if (!root.isConnected || !isLoaded) return; // a fetched map can still be on its way
     draw(now);
     if (isBusy(now)) frame = requestAnimationFrame(loop);
   };
@@ -373,6 +376,7 @@ export function initViewer(root: HTMLElement): void {
   }
 
   const nodeAt = (sx: number, sy: number): TreeNode | null => {
+    if (!isLoaded) return null;
     const [x, y] = toWorld(sx, sy);
     if (Math.hypot(x - focus.x, y - focus.y) > focus.r) return null;
     let node = focus;
@@ -470,11 +474,44 @@ export function initViewer(root: HTMLElement): void {
   }
   new MutationObserver(schedule).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
+  const fetchJson = async (url: string): Promise<unknown> => {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Couldn't load ${url} (${res.status}).`);
+    return res.json();
+  };
+
+  // Several recordings of one map: the map is packed once, and a button only
+  // swaps the recording in and replays it.
+  const runButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-run]'));
+  const recordings = new Map<string, Promise<Trace>>();
+  const playRun = async (btn: HTMLButtonElement): Promise<void> => {
+    const url = btn.dataset.run ?? '';
+    runButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    if (!recordings.has(url)) recordings.set(url, fetchJson(url).then((d) => (d as { trace: Trace }).trace));
+    verdict.textContent = 'Loading the recording…';
+    try {
+      const trace = await recordings.get(url);
+      if (!trace || !Array.isArray(trace.events)) throw new Error(`${url} holds no recording.`);
+      graph = { ...graph, trace };
+      replayBtn.disabled = false;
+      errorEl.textContent = '';
+      startReplay();
+    } catch (err) {
+      errorEl.textContent = (err as Error).message;
+    }
+  };
+  runButtons.forEach((btn) => btn.addEventListener('click', () => void playRun(btn)));
+
   let first: Graph;
   try {
-    first = parseGraph(JSON.parse(root.dataset.graph ?? 'null'));
+    if (root.dataset.src) {
+      verdict.textContent = 'Loading the map…';
+      first = parseGraph(await fetchJson(root.dataset.src));
+      delete first.trace;
+    } else first = parseGraph(JSON.parse(root.dataset.graph ?? 'null'));
   } catch (err) {
     errorEl.textContent = (err as Error).message;
+    verdict.textContent = '';
     return;
   }
   root.classList.add('is-live');
@@ -483,6 +520,8 @@ export function initViewer(root: HTMLElement): void {
   load(first);
   callsBox.disabled = false;
   fileInput.disabled = false;
-  if (first.trace && shouldAnimate) window.setTimeout(startReplay, 700);
+  runButtons.forEach((b) => (b.disabled = false));
+  if (runButtons.length) window.setTimeout(() => void playRun(runButtons[0]), shouldAnimate ? 500 : 0);
+  else if (first.trace && shouldAnimate) window.setTimeout(startReplay, 700);
   else startReplay();
 }

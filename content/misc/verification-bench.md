@@ -104,7 +104,7 @@ To record a run first:
 |---|---|---|
 | C (Linux, macOS) | build with [`trace-hooks.c`](https://github.com/KoldenAxelson/Portfolio/blob/main/scripts/verification-bench/trace-hooks.c): `cc -finstrument-functions -g src/*.c trace-hooks.c -o app` (add `-ldl` on Linux), then `./app` | `--trace-chrome vb-trace.json --binary ./app` |
 | Rust or C (Linux) | a debug build, then `uftrace record -P . ./app` and `uftrace dump --chrome > trace.json` | `--trace-chrome trace.json` |
-| JavaScript | not yet: maps only | |
+| JavaScript in a web page | an unminified build, served, then [`record-js.py`](https://github.com/KoldenAxelson/Portfolio/blob/main/scripts/verification-bench/record-js.py) `--map map.json --url <page> --scroll` (needs Playwright) | (writes the run into the map) |
 
 Dashed lines are calls the mapper had to guess from a name; the count of
 calls it couldn't place at all is in the map's header. Every map's format is

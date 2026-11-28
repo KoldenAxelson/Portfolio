@@ -1,0 +1,19 @@
+# The recorded visits on /misc/this-site-mapped/, in button order. Each is a
+# real page load (then a scroll to the bottom) recorded by
+# scripts/verification-bench/map-site.py (`make bench-site`) into
+# static/verification-bench/site/<slug>.json.
+#   slug : the recording's file name
+#   label: the button, and "a visit to <label>" in the viewer
+#   path : the page visited
+- slug: "home"
+  label: "the homepage"
+  path: "/"
+- slug: "misc"
+  label: "the misc shelves"
+  path: "/misc/"
+- slug: "article"
+  label: "an article with demos"
+  path: "/articles/riemann-hypothesis-lessons/"
+- slug: "bench"
+  label: "the Verification Bench"
+  path: "/misc/verification-bench/"

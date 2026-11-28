@@ -50,6 +50,7 @@ has the code and opened on the page by dropping the file; nothing is uploaded.
 |---|---|---|
 | `scripts/verification-bench/map-python.py` | Python (standard library only) | `--run`: Python's own profiler hook, every call into the project |
 | `scripts/verification-bench/map-treesitter.py` | Rust, C, JavaScript, TypeScript (needs `pip install tree-sitter` and one grammar per language) | `--trace-chrome`: Chrome trace-event JSON, from `uftrace dump --chrome` (C, Rust on Linux) or `trace-hooks.c` (C on Linux and macOS, with `--binary`) |
+| `scripts/verification-bench/record-js.py` | (records only, into a map-treesitter map) | A page visit in headless Chromium (Playwright): exact call counts from V8's precise coverage, call order from CPU-profile stack samples (0.1 ms). Needs an unminified build with esbuild's per-module path comments, or unbundled scripts |
 
 Each script is a single file so it can be downloaded on its own; the node and
 edge helpers are repeated in both on purpose, and both write this format.
@@ -65,7 +66,13 @@ Calls inside Rust macros (`println!(…)`) are read from the macro's tokens.
 Trace names are matched the same way. Rust's v0-mangled symbols are decoded
 in the script, and a name whose path doesn't belong to the project (`Vec::new`)
 never lands on a project function that happens to share its last name.
-JavaScript has no recorder yet: its maps are reading-only.
+JavaScript runs are matched by file (esbuild's `// path/to/file.ts` comments,
+or the script's URL) and function name. A named helper nested inside another
+function isn't in the map, so it's counted and its samples land on the
+function around it. `--trace-only` writes `{"format":
+"verification-bench/trace@1", "trace": {...}}` without the map, for a page
+that offers several recordings of one map (/misc/this-site-mapped/, made by
+`scripts/verification-bench/map-site.py`, `make bench-site`).
 
 
 ## The tool belt

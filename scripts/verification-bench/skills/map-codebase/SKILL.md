@@ -17,7 +17,8 @@ browser.
 They ship in this skill's `scripts/` folder: `map-python.py` (standard
 library only), `map-treesitter.py` (Rust, C, JS/TS; needs `pip install
 tree-sitter tree-sitter-rust tree-sitter-c tree-sitter-javascript
-tree-sitter-typescript`) and `trace-hooks.c` (call recording for C). Copy
+tree-sitter-typescript`), `trace-hooks.c` (call recording for C) and
+`record-js.py` (call recording for JavaScript in a page, with Playwright). Copy
 them next to the project, not into it.
 
 ## Steps
@@ -31,7 +32,7 @@ them next to the project, not into it.
    | Python | `python3 map-python.py . --run <module or script> <args> --spotlight <files> --out map.json` |
    | C | build with `-finstrument-functions -g … trace-hooks.c` (Linux: `-ldl`), run it, then `python3 map-treesitter.py . --trace-chrome vb-trace.json --binary ./app --spotlight <files> --out map.json` |
    | Rust, C on Linux | debug build, `uftrace record -P . ./app`, `uftrace dump --chrome > trace.json`, then `map-treesitter.py . --trace-chrome trace.json --spotlight <files> --out map.json` |
-   | JavaScript | `map-treesitter.py . --out map.json` (no recorder yet: read the map, then trace by hand with a debugger) |
+   | JavaScript (web page) | `map-treesitter.py . --out map.json`, serve an unminified build, then `python3 record-js.py --map map.json --url <page> --scroll` (`pip install playwright && playwright install chromium`) |
 
 3. **Read the result.** With a recorded run, the mapper prints a report:
    how many functions ran, how many of the claim's ran, and the claim's

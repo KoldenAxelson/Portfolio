@@ -1,0 +1,42 @@
+{{- /*
+  verification-bench/site-viewer — the Verification Bench viewer on this
+  site's own scripts, for /misc/this-site-mapped/. The map (about 1 MB, so
+  fetched rather than inlined) and one recording per button come from
+  static/verification-bench/site/, made by scripts/verification-bench/map-site.py
+  (`make bench-site`) from the visits in data/verification-bench/site-visits.yaml.
+
+    {{< verification-bench/site-viewer >}}
+
+  Same ids as verification-bench/viewer.html, read by
+  assets/scripts/pages/verification-bench/viewer.ts; styles and script ship from
+  partials/verification-bench/assets.html. With JS off, the paragraph under
+  the stage says what the viewer would show. "Show every call" starts off:
+  at this size the static call lines would drown the visit's own pulses.
+*/ -}}
+{{- $dir := "/verification-bench/site/" -}}
+{{- $visits := index site.Data "verification-bench" "site-visits" -}}
+{{- if not $visits }}{{ errorf "verification-bench/site-viewer: data/verification-bench/site-visits.yaml is missing (page: %s)" .Page.RelPermalink }}{{ end -}}
+<div class="not-prose vb-viewer" id="vb-viewer" data-src="{{ $dir }}map.json" tabindex="-1">
+<div class="vb-head">
+<div><div class="vb-title" id="vb-title">wrightfunctions.com</div><div class="vb-meta" id="vb-meta">typescript · every script on this site</div></div>
+<button class="vb-btn vb-back" type="button" id="vb-back" hidden>↑ Out</button>
+</div>
+<div class="vb-runs" role="group" aria-label="Recorded visits">
+<span class="vb-runs-label">Replay a visit to</span>
+{{- range $i, $v := $visits }}
+<button class="vb-run" type="button" data-run="{{ $dir }}{{ $v.slug }}.json" aria-pressed="{{ if eq $i 0 }}true{{ else }}false{{ end }}" disabled>{{ $v.label }}</button>
+{{- end }}
+</div>
+<div class="vb-stage">
+<canvas id="vb-canvas" aria-hidden="true"></canvas>
+<div class="vb-tip" id="vb-tip" hidden></div>
+<div class="vb-stamp" id="vb-stamp" aria-hidden="true"></div>
+</div>
+<p class="vb-verdict" id="vb-verdict" aria-live="polite"><noscript>The map draws with JavaScript: every function in this site's scripts as a bubble, and a recorded visit replayed along its calls.</noscript></p>
+<div class="vb-controls">
+<button class="vb-btn vb-btn-main" type="button" id="vb-replay" disabled>▶ Replay the run</button>
+<label class="vb-toggle"><input type="checkbox" id="vb-calls" disabled /> Show every call</label>
+<label class="vb-btn vb-open">Open a map…<input type="file" id="vb-file" accept=".json,application/json" disabled /></label>
+<span class="vb-error" id="vb-error" role="alert"></span>
+</div>
+</div>

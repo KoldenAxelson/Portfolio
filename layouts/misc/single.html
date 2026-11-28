@@ -100,7 +100,7 @@
 {{- if .HasShortcode "typing-speed/test" }}{{ partial "typing-speed/assets.html" . }}{{ end }}
 
 {{- /* Verification Bench: the codebase viewer's stylesheet and script. */ -}}
-{{- if .HasShortcode "verification-bench/viewer" }}{{ partial "verification-bench/assets.html" . }}{{ end }}
+{{- if or (.HasShortcode "verification-bench/viewer") (.HasShortcode "verification-bench/site-viewer") }}{{ partial "verification-bench/assets.html" . }}{{ end }}
 
 {{- /* Ba-Gil: stylesheet, page bundle and the lexicon it reads. Every ba-gil
        shortcode needs the stylesheet, so any one of them ships the lot. */ -}}
