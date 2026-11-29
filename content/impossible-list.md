@@ -2,7 +2,7 @@
 title: "Impossible List"
 description: "A living list of what Konrad Wright wants to do in life, the skills he wants to earn and the adventures he wants to take, plus the games he plays, the books he reads and the movies and shows he watches — designed to keep growing rather than get finished."
 layout: "impossible-list"
-updated: 2026-11-27
+updated: 2026-11-29
 # Blank by default — uncomment to put a line under the H1 in the banner.
 #lead: "Not a bucket list you complete — one you keep adding to. The idea (borrowed from Joel Runyon) is that the list should always outrun you."
 groups:
@@ -316,7 +316,13 @@ games:
 # their shelf), then unread in the order they're written here, most
 # recommended first, so put a new book where it ranks. year = first
 # publication (negative = BC). Covers live in assets/img/achievements/<cover>.<ext> (any
-# raster type; -1, -2 … = extra carousel images). rating → stars; status → a
+# raster type; -1, -2 … = extra carousel images).
+# Getting covers: Open Library, which answers from Konrad's machine and the
+# cloud workspace. Search openlibrary.org/search.json?title=…&author=… for the
+# work's editions, then download covers.openlibrary.org/b/id/<cover id>-L.jpg
+# (or /b/isbn/<isbn>-L.jpg?default=false when a work has no cover). Prefer
+# English editions of one family (US or UK) across a series, look at every
+# image before using it (some "covers" are title-page scans), save as WebP. rating → stars; status → a
 # note shown instead; series → a progress checklist. A series book's own
 # `pitch` shows as the drawer's carousel reaches its cover: with one image per
 # book they pair up in order; with one extra image first (a box set), that
@@ -427,6 +433,77 @@ books:
           done: false
           cover: "dark-matter"
           pitch: "A physics professor is knocked out on the walk home and wakes up in a life where he never married his wife or had their son, and became a famous scientist instead. Blake Crouch's fast multiverse thriller about the road not taken; Apple TV+ adapted it in 2024."
+        # Page counts: common US paperbacks, approximate (editions vary a lot).
+        - title: "The Realm of the Elderlings"
+          year: 1995
+          done: false
+          cover: "realm-of-the-elderlings"
+          pitch: "Sixteen books in one world, read in publication order. FitzChivalry Farseer, a king's bastard trained as an assassin, narrates the Farseer, Tawny Man and Fitz and the Fool trilogies, while the Liveship Traders and Rain Wild books widen the map with talking ships and dragons. Robin Hobb writes slow, character-first fantasy that hurts in the best way, and it's often called the best long series in the genre."
+          series:
+            - title: "Assassin's Apprentice"
+              pages: 435
+              done: false
+              pitch: "Fitz, a royal bastard, grows up in the stables of Buckkeep and is quietly trained as the king's assassin, while raiders from the sea start leaving whole towns hollowed out."
+            - title: "Royal Assassin"
+              pages: 675
+              done: false
+              pitch: "Back at court as the Red-Ship raids grow worse, Fitz is caught between his oath to the king and the life he wants for himself, and the throne's politics turn deadly."
+            - title: "Assassin's Quest"
+              pages: 757
+              done: false
+              pitch: "Fitz sets out across the Six Duchies and into the Mountain Kingdom on a journey that will decide what becomes of the realm. The Farseer trilogy's ending."
+            - title: "Ship of Magic"
+              pages: 880
+              done: false
+              pitch: "A new coast and a new cast. In Bingtown, old trading families sail liveships, hulls of wizardwood that slowly wake into thinking, talking ships, and the Vestrits' ship is about to wake."
+            - title: "The Mad Ship"
+              pages: 906
+              done: false
+              pitch: "The Vestrits fight to keep their family and their ship together as pirates, slavers and a ship haunted by its own past pull Bingtown toward war."
+            - title: "Ship of Destiny"
+              pages: 789
+              done: false
+              pitch: "The Liveship Traders' threads come together, and the oldest secrets of the liveships surface. The trilogy's ending."
+            - title: "Fool's Errand"
+              pages: 661
+              done: false
+              pitch: "Fifteen years on, Fitz lives as a hermit, until an old friend comes to his door and the Farseers need him to find a missing prince."
+            - title: "Golden Fool"
+              pages: 709
+              done: false
+              pitch: "Fitz goes back to Buckkeep under another name as the court prepares for a royal betrothal, and old loyalties start to strain."
+            - title: "Fool's Fate"
+              pages: 914
+              done: false
+              pitch: "A voyage north to the island of Aslevjal and a quest that tests every bond Fitz has. The Tawny Man trilogy's ending."
+            - title: "Dragon Keeper"
+              pages: 472
+              done: false
+              pitch: "Back in the Rain Wilds, a clutch of stunted, half-formed dragons hatches, and a band of outcast keepers has to lead them upriver to look for a lost Elderling city."
+            - title: "Dragon Haven"
+              pages: 472
+              done: false
+              pitch: "The dragons and their keepers push up the Rain Wild River through floods and hunger, while traders back home scheme to sell dragon parts."
+            - title: "City of Dragons"
+              pages: 352
+              done: false
+              pitch: "The expedition finds what it set out to find, and learns that keeping it may be harder than finding it."
+            - title: "Blood of Dragons"
+              pages: 393
+              done: false
+              pitch: "The Rain Wild Chronicles end with the dragons and their keepers racing to save what they've found."
+            - title: "Fool's Assassin"
+              pages: 667
+              done: false
+              pitch: "Decades later, Fitz has a quiet life as a country squire at Withywoods, until a strange messenger arrives and the past comes looking for him."
+            - title: "Fool's Quest"
+              pages: 758
+              done: false
+              pitch: "Fitz is pulled back into the world he left, with his old skills and his old friends, on the most personal mission of his life."
+            - title: "Assassin's Fate"
+              pages: 847
+              done: false
+              pitch: "The last book ties Fitz's story to the Liveship and Rain Wild threads and closes the whole Realm of the Elderlings."
         - title: "Mistborn"
           year: 2006
           done: false
