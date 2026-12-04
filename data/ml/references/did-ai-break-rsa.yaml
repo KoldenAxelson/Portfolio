@@ -1,0 +1,72 @@
+# References for content/articles/did-ai-break-rsa.md, rendered by {{< ml/references >}}.
+# Listed in the order the article reaches them. Numbering is automatic.
+
+- tag: The week
+  title: Elon Musk helped spread a rumor that an AI lab had cracked online banking's encryption. Then Anthropic warned about the locks meant to replace it
+  url: https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/
+  meta: Fortune · 1 December 2026
+  note: >-
+    Musk's one-line reply, Monday's stock rally (Cloudflare up 11.8%, helped by unrelated news), Anthropic's four
+    papers and its own words on their limits.
+- tag: Regulators
+  title: Germany's BSI reviews unproven RSA-2048 cracking claim
+  url: https://securityaffairs.com/204348/hacking/bsi-reviews-unproven-rsa-2048-cracking-claim.html
+  meta: Security Affairs · 30 November 2026
+  note: Germany's Federal Office for Information Security confirms its cryptographers are reviewing the claim, with no lab having made it publicly.
+- tag: Records
+  title: RSA numbers
+  url: https://en.wikipedia.org/wiki/RSA_numbers
+  meta: Wikipedia · accessed 3 December 2026
+  note: Every challenge number with its size, date and who factored it, from RSA-100 in 1991 to RSA-896 in September 2026, and the full digits of RSA-896's factors and of RSA-2048.
+- tag: RSA-896
+  title: RSA-896 factored with Claude on spare GPUs, 16 days after RSA-260
+  url: https://postquantum.com/security-pqc/rsa-896-factored-claude-gpus/
+  meta: PostQuantum · 19 September 2026
+  note: How Claude ported CADO-NFS to GPUs and ran it on up to 2,048 of them, the previous record (RSA-250, about 2,700 core-years), and Cognition's RSA-260 sixteen days earlier.
+- tag: Primary
+  title: RSA-896
+  url: https://saweis.net/posts/rsa-896.html
+  meta: Stephen A. Weis · 19 September 2026
+  note: The two published factors used in the factor-check demo, and Weis's own note that the run doesn't improve the number field sieve or threaten RSA-2048 keys.
+- tag: The estimate
+  title: General number field sieve
+  url: https://en.wikipedia.org/wiki/General_number_field_sieve
+  meta: Wikipedia
+  note: >-
+    The standard heuristic cost, exp(c · (ln n)^(1/3) · (ln ln n)^(2/3)) with c = (64/9)^(1/3). The article's
+    35-billion ratio comes from it with the o(1) term dropped (scripts/ml/factor-wall.py), so treat it as a rough estimate.
+- tag: Quantum
+  title: How to factor 2048 bit RSA integers with less than a million noisy qubits
+  url: https://arxiv.org/abs/2505.15917
+  meta: Craig Gidney · Google Quantum AI · May 2025
+  note: The current estimate of the quantum machine that would break RSA-2048 in under a week. Nobody has built one.
+- tag: Retirement
+  title: "NIST IR 8547: Transition to Post-Quantum Cryptography Standards"
+  url: https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf
+  meta: NIST · final, October 2026
+  note: RSA, ECDSA and EdDSA (Ed25519) deprecated after 2030 and disallowed after 2035, because a large quantum computer breaks all of them.
+- tag: The papers
+  title: Anthropic publishes AI-discovered quasi-polynomial quantum algorithm for structured lattices
+  url: https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/
+  meta: Quantum Computing Report · December 2026
+  note: The four papers (283, 114, 95 and 49 pages, 541 in all) and their Lean 4 formalization. The papers and proofs themselves are in Anthropic's formal-math repository on GitHub (anthropics/formal-math, lattices).
+- tag: Verdict
+  title: Initial Assessment of Anthropic's Findings on Lattice Cryptography
+  url: https://cirg.org/statements/1/
+  meta: Cryptography Incident Review Group · 30 November 2026
+  note: The independent group's review. The attack is "galactic" in cost and far short of the NIST standards at their parameters, and the group's advice is to keep migrating, use hybrids and build agile systems.
+- tag: Origin
+  title: Scott Aaronson says AI labs are sitting on cryptography 'bombshells'
+  url: https://thenextweb.com/news/scott-aaronson-ai-labs-cryptography-rsa-rumours
+  meta: The Next Web · 26 November 2026
+  note: The 24 November blog comment that seeded the rumour, and Aaronson's later caution that he never confirmed a break of RSA.
+- tag: Deployed
+  title: Is your domain using post-quantum encryption? Now you can see for yourself
+  url: https://blog.cloudflare.com/post-quantum-visibility/
+  meta: Cloudflare blog · 29 September 2026
+  note: About 70% of browser traffic to Cloudflare already uses the hybrid X25519MLKEM768 exchange, which pairs an elliptic curve with ML-KEM.
+- tag: Video
+  title: Did AI just crack the 49-year-old math problem that secures the internet?
+  url: https://youtu.be/_uakNjlJ718
+  meta: Fireship · The Code Report · 2 December 2026
+  note: A fast retelling of the week, including the viral checklist that recommended Ed25519 keys, which a quantum computer breaks just as it breaks RSA.

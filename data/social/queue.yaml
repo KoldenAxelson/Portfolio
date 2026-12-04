@@ -184,7 +184,7 @@
     It has a parallelism demo, and a checkpoint demo you can switch to background saves: https://wrightfunctions.com/articles/training-on-16000-gpus/
 
 - id: rag-from-scratch
-  date: 2026-12-04
+  date: 2026-12-07
   article: rag-from-scratch
   linkedin: |
     Adding a sentence of context to each chunk, combined with keyword search, cut Anthropic's top-20 retrieval failures by 49% in their tests, and by 67% with reranking. None of that touched the model.
@@ -205,7 +205,7 @@
     It has demos for chunking and for hybrid search: https://wrightfunctions.com/articles/rag-from-scratch/
 
 - id: evals
-  date: 2026-12-07
+  date: 2026-12-11
   article: evals
   linkedin: |
     Just by changing the order of two answers, researchers got a small model to beat ChatGPT on 66 of 80 questions, with ChatGPT as the judge.
@@ -225,7 +225,7 @@
     You can grade the answers yourself in the write-up, then hand them to a judge: https://wrightfunctions.com/articles/evals/
 
 - id: prompt-injection
-  date: 2026-12-11
+  date: 2026-12-14
   article: prompt-injection
   linkedin: |
     In October 2025, a group of security researchers broke 12 published prompt injection defences, most with attack success above 90%, even though most had reported near-zero.
@@ -243,7 +243,7 @@
     Full write-up, with an email assistant you can try to hijack: https://wrightfunctions.com/articles/prompt-injection/
 
 - id: securing-model-weights
-  date: 2026-12-14
+  date: 2026-12-18
   article: securing-model-weights
   linkedin: |
     Meta trained Llama 3.1 405B for 30.84 million GPU hours. The result is about 810 GB of weights, small enough for a single 1 TB consumer SSD.
@@ -262,7 +262,7 @@
     You can close the theft paths yourself in the demo: https://wrightfunctions.com/articles/securing-model-weights/
 
 - id: quantization-living-history
-  date: 2026-12-18
+  date: 2026-12-21
   article: quantization-living-history
   linkedin: |
     In 2020, GPT-3's 175 billion weights took 350 GB at 16 bits. Five years later, OpenAI released a 120-billion-weight model that fits on one GPU. The models got rounder.
@@ -281,7 +281,7 @@
     There's a timeline you can tap through and a model you can drag down the bit widths, and the changelog says what moved: https://wrightfunctions.com/articles/quantization-living-history/
 
 - id: jev-decision-models
-  date: 2026-12-21
+  date: 2026-12-28
   article: jev-decision-models
   linkedin: |
     Plenty of code asks an LLM for a paragraph just to get a yes or no, then digs the answer out with string matching. That's hiring a novelist to tick a checkbox.
@@ -360,3 +360,22 @@
     The rule I'd take to any agent pipeline: write the definition of done before the agent starts, and keep it out of the agent's hands. An agent that writes its own definition of done will always be done.
 
     You can try to sneak a proof past the checkers yourself: [link]
+
+- id: did-ai-break-rsa
+  date: 2026-12-04
+  article: did-ai-break-rsa
+  linkedin: |
+    Last Sunday, Elon Musk replied to a rumour that a frontier AI lab may have cracked RSA-2048, the encryption behind most of the web: "I've heard this from a few people." By Monday's close, cybersecurity stocks had rallied, partly on other news. That night Anthropic published four papers. None of them were about RSA.
+
+    RSA is the easiest security claim in the world to check. A break means finding the two primes behind a public number, and anyone can multiply them in a millisecond. Nobody posted them.
+
+    What's actually true:
+    • AI agents did push the public factoring record to RSA-896 in September, on up to 2,048 GPUs in ten days
+    • RSA-2048 is about 35 billion times that work by the standard estimate: roughly 500 million years on the same fleet
+    • Anthropic's papers found a quantum attack on the lattice math meant to replace RSA. At real key sizes, reviewers called its cost "galactic"
+
+    What to do on Monday: ask for the artifact, not the repost. Keep migrating to post-quantum crypto, turn on hybrid ML-KEM, and don't panic-swap to Ed25519, which a quantum computer breaks just like RSA.
+
+    A thousand reposts of "I've heard" add up to zero checkable claims.
+
+    You can multiply RSA-896's real factors in your browser here: [link]

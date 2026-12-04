@@ -2352,3 +2352,141 @@ axiom:
       In [[lean|Lean]] anyone can declare a new axiom, which is why checkers
       list the axioms a proof depends on. An axiom that simply states the
       result would make any proof trivial.
+
+# ── Cryptography ─────────────────────────────────────────────────────
+
+public-key-cryptography:
+  term: Public-Key Cryptography
+  aliases: ['public-key', 'public-key encryption']
+  definition: >-
+    Encryption that uses a pair of keys: a public one anyone can use to lock a
+    message or check a signature, and a private one only its owner holds.
+  notes:
+    - >-
+      It's what lets a browser set up a secret channel with a site it has never
+      talked to before. [[rsa|RSA]] was the first practical scheme, published
+      in 1977.
+
+rsa:
+  term: RSA
+  definition: >-
+    A [[public-key-cryptography|public-key]] scheme whose public key is the
+    product of two large secret [[prime-number|primes]]; finding those primes
+    again would expose the private key.
+  notes:
+    - >-
+      Named for Rivest, Shamir and Adleman (1977). "RSA-2048" means the product
+      is 2,048 bits long, about 617 decimal digits.
+
+factoring:
+  term: Factoring
+  aliases: ['factor', 'factored', 'factors', 'factorization']
+  definition: >-
+    Splitting a whole number into the primes that multiply to make it, such as
+    15 into 3 × 5.
+  notes:
+    - >-
+      Multiplying two primes takes a computer microseconds. Going back from the
+      product is the hard direction, and [[rsa|RSA]]'s security rests on it
+      staying hard.
+
+number-field-sieve:
+  term: Number Field Sieve
+  aliases: ['general number field sieve', 'GNFS']
+  definition: >-
+    The fastest known way for an ordinary computer to [[factoring|factor]] a
+    very large number.
+  notes:
+    - >-
+      Its cost grows a little slower than exponentially with the number's
+      length, which is still fast enough to put 2,048-bit numbers far out of
+      reach. CADO-NFS is the open-source version behind the public records.
+
+quantum-computer:
+  term: Quantum Computer
+  aliases: ['quantum computers', 'quantum computing']
+  definition: >-
+    A machine that computes with [[qubit|qubits]], which lets a few problems,
+    [[factoring|factoring]] among them, be solved far faster than any ordinary
+    computer can.
+  notes:
+    - >-
+      Today's machines are small and noisy. Breaking [[rsa|RSA-2048]] would
+      take a large, error-corrected one that doesn't exist yet.
+
+qubit:
+  term: Qubit
+  aliases: ['qubits']
+  definition: >-
+    The unit of information in a [[quantum-computer|quantum computer]]: like a
+    bit, but able to hold a blend of 0 and 1 until it's measured.
+
+shors-algorithm:
+  term: Shor's Algorithm
+  definition: >-
+    A 1994 recipe that lets a large enough [[quantum-computer|quantum computer]]
+    [[factoring|factor]] numbers quickly, and so break [[rsa|RSA]].
+
+post-quantum-cryptography:
+  term: Post-Quantum Cryptography
+  aliases: ['post-quantum', 'PQC']
+  definition: >-
+    Encryption built on math problems that neither ordinary computers nor
+    [[quantum-computer|quantum computers]] are known to solve quickly.
+  notes:
+    - >-
+      The US standards finalized in 2024, [[ml-kem|ML-KEM]] and ML-DSA, are
+      built on [[lattice-cryptography|lattices]].
+
+lattice-cryptography:
+  term: Lattice Cryptography
+  aliases: ['lattice', 'lattices', 'structured lattices', 'lattice-based']
+  definition: >-
+    Cryptography whose security rests on hard problems about grids of points in
+    hundreds of dimensions, such as finding the shortest step between two of
+    them.
+  notes:
+    - >-
+      "Structured" lattices repeat a pattern, which makes keys smaller and
+      faster to use. That pattern is also what the November 2026 quantum
+      attack exploits.
+
+ml-kem:
+  term: ML-KEM
+  aliases: ['Kyber']
+  definition: >-
+    The US standard (FIPS 203, 2024) for agreeing on a secret key in a way
+    meant to survive [[quantum-computer|quantum computers]], built on
+    structured [[lattice-cryptography|lattices]].
+  notes:
+    - >-
+      Browsers already pair it with a classic elliptic-curve exchange
+      (X25519MLKEM768), so an attacker has to break both. That pairing is
+      called a hybrid.
+
+asymptotic:
+  term: Asymptotic
+  aliases: ['asymptotically']
+  definition: >-
+    About how cost grows as a problem gets bigger and bigger, which can differ
+    from what it costs at the sizes actually used.
+
+ml-dsa:
+  term: ML-DSA
+  aliases: ['Dilithium']
+  definition: >-
+    The US standard (FIPS 204, 2024) for digital signatures meant to survive
+    [[quantum-computer|quantum computers]], built on structured
+    [[lattice-cryptography|lattices]].
+
+elliptic-curve-cryptography:
+  term: Elliptic-Curve Cryptography
+  aliases: ['elliptic-curve', 'elliptic curve', 'elliptic curves', 'ECC']
+  definition: >-
+    [[public-key-cryptography|Public-key cryptography]] built on the points of
+    a curve, which gives the same security as [[rsa|RSA]] with far smaller keys.
+  notes:
+    - >-
+      X25519 (key exchange) and Ed25519 (signatures) are the common ones. A
+      large [[quantum-computer|quantum computer]] breaks them just as it
+      breaks RSA, which is why NIST is retiring them on the same schedule.

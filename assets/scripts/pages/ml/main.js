@@ -62,6 +62,8 @@ import { initMemorySampling } from './memory-sampling.ts';
 import { initProofCheck } from './proof-check.ts';
 import { initZetaZeros } from './zeta-zeros.ts';
 import { armTrustMap, showTrustMap } from './trust-map.ts';
+import { initFactorWall } from './factor-wall.ts';
+import { initFactorCheck } from './factor-check.ts';
 
 // Tells the inline failsafe in ml-demos-assets.html that the reveal is handled.
 document.documentElement.dataset.mliReady = '';
@@ -207,3 +209,7 @@ whenVisible(zetaZeros, () => initZetaZeros(zetaZeros));
 const trustMap = byId('mli-tm');
 armTrustMap(trustMap);
 whenVisible(trustMap, () => showTrustMap(trustMap));
+const factorWall = byId('mli-fw');
+whenVisible(factorWall, () => initFactorWall(factorWall));
+const factorCheck = byId('mli-fc');
+whenVisible(factorCheck, () => initFactorCheck(factorCheck));

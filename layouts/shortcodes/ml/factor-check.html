@@ -1,0 +1,36 @@
+{{- /*
+  ml-factor-check — how cheap it is to check a factoring claim. RSA-896's two
+  published factors are multiplied in the reader's browser and matched digit by
+  digit against the challenge number; RSA-2048 has no factors to check, and the
+  reader can try any number of their own against it.
+
+    {{< ml/factor-check >}}
+
+  Markup only. Styles and behaviour ship once per page from
+  partials/ml/assets.html (css/pages/ml/demos.css, scripts/pages/ml/
+  factor-check.ts). Numbers: data/ml/factor-check.yaml. With JS off it shows
+  the numbers and the checked result (p × q was verified when the data file was
+  written); the controls are hidden.
+*/ -}}
+{{- $d := index site.Data.ml "factor-check" -}}
+<div class="not-prose mli-demo mli-fc" id="mli-fc" data-n="{{ $d.rsa896 }}" data-p="{{ $d.p896 }}" data-q="{{ $d.q896 }}" data-rsa2048="{{ $d.rsa2048 }}">
+<div class="mli-demo-label">Live · checking a factoring claim</div>
+<div class="mli-fc-row">
+<div class="mli-fc-head"><span>RSA-896 · {{ len $d.rsa896 }} digits</span><span class="mli-fc-verdict is-ok" id="mli-fc-ok">✓ p × q matches</span></div>
+<div class="mli-fc-num" id="mli-fc-n">{{ $d.rsa896 }}</div>
+<div class="mli-fc-factors"><span class="mli-fc-tag">p</span><code>{{ $d.p896 }}</code><span class="mli-fc-tag">q</span><code>{{ $d.q896 }}</code></div>
+<div class="mli-fc-time" id="mli-fc-time">Checked when this page was built. Multiply p by q and you get the number above.</div>
+</div>
+<div class="mli-fc-row">
+<div class="mli-fc-head"><span>RSA-2048 · {{ len $d.rsa2048 }} digits</span><span class="mli-fc-verdict is-bad">No factors published</span></div>
+<div class="mli-fc-num mli-fc-num-big">{{ $d.rsa2048 }}</div>
+<form class="mli-fc-try" id="mli-fc-form">
+<label for="mli-fc-in">Your guess at a factor</label>
+<input id="mli-fc-in" inputmode="numeric" autocomplete="off" placeholder="any whole number" />
+<button class="mli-btn" type="submit">Check it</button>
+</form>
+<div class="mli-fc-result" id="mli-fc-res" aria-live="polite"></div>
+</div>
+<div class="mli-controls mli-fc-controls"><button class="mli-btn" type="button" id="mli-fc-play" disabled>▶ Multiply again</button></div>
+<div class="mli-caption">The challenge numbers and the two factors Stephen Weis published in September 2026 are real. Your browser multiplies p by q itself and shows how long that took.</div>
+</div>

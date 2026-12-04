@@ -14,6 +14,10 @@
 #   project : optional project slug, for the icon beside the entry. A /projects/
 #             url gets its project's icon on its own; anything else shows the
 #             site's mark unless this names a project.
+- date: 2026-12-03
+  kind: new
+  text: "Wrote up the week the internet decided AI had cracked RSA, with a chart of every public factoring record and a box where you can multiply RSA-896's real factors yourself."
+  url: "/articles/did-ai-break-rsa/"
 - date: 2026-11-28
   kind: new
   text: "Mapped this site's own code: every function behind it as a bubble, with real recorded visits to the homepage, the misc shelves, an article and the Verification Bench replayed along the calls."

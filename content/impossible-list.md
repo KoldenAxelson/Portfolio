@@ -2886,6 +2886,12 @@ films:
           done: false
           cover: "hidden-life"
           pitch: "Terrence Malick's film about Franz Jägerstätter, an Austrian farmer executed for refusing to swear loyalty to Hitler. Long, quiet and beautiful."
+        - title: "Silence"
+          minutes: 161
+          year: 2016
+          done: false
+          cover: "silence"
+          pitch: "Martin Scorsese's long-planned adaptation of Shūsaku Endō's novel: two Jesuit priests (Andrew Garfield and Adam Driver) slip into 17th-century Japan, where Christians are hunted, to find their mentor (Liam Neeson), rumoured to have renounced the faith. A slow, searching film about faith under persecution and God's apparent silence."
         - title: "The Social Network"
           minutes: 120
           year: 2010
