@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- LinkedIn motion graphic for /articles/agent-supply-chain/. Hand-written (no data
+     to keep in sync): a smiling agent plugs into a friendly-looking MCP server, the
+     server drops its disguise, red pulses run back down the cable, the agent turns
+     sick, and your key, wallet and files slide out to the server. One 10 s pass in
+     SVG + CSS; scripts/social/render-motion.py seeks it frame by frame. -->
+<style>
+html,body{margin:0;background:#f6f1e6;}
+svg{display:block;width:1080px;height:1080px;font-family:Inter,"Helvetica Neue",Arial,sans-serif;}
+.kicker{font:600 24px "JetBrains Mono",ui-monospace,Menlo,monospace;letter-spacing:.18em;fill:#1f7a3d;}
+.ink{fill:none;stroke:#18181b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;}
+.line{font-weight:800;font-size:50px;fill:#18181b;}
+.line2{font-weight:800;font-size:50px;fill:#1f7a3d;}
+@keyframes fadein{0%{opacity:0;}100%{opacity:1;}}
+@keyframes fadeout{0%{opacity:1;}100%{opacity:0;}}
+@keyframes pop{0%{opacity:0;transform:scale(.3);}70%{opacity:1;transform:scale(1.12);}100%{opacity:1;transform:scale(1);}}
+/* 0.0 s: the agent appears, happy and blinking */
+.laptop{transform-box:fill-box;transform-origin:center bottom;animation:pop .6s ease-out .1s both;}
+.screen{fill:#e3efe5;animation:sick .3s steps(1) 5.15s forwards;}
+@keyframes sick{to{fill:#fde2e2;}}
+.happy{animation:fadeout .01s linear 5.15s forwards;}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 2.2s ease-in-out .9s 2;}
+@keyframes blink{0%,44%,56%,100%{transform:scaleY(1);}50%{transform:scaleY(.1);}}
+.sickface{opacity:0;animation:fadein .01s linear 5.15s forwards;}
+.sickface .ink{stroke:#dc2626;}
+.wobble{transform-box:fill-box;transform-origin:center;animation:wobble .5s ease-in-out 5.2s 4;}
+@keyframes wobble{0%,100%{transform:rotate(0);}25%{transform:rotate(-3deg);}75%{transform:rotate(3deg);}}
+/* 0.8 s: the server slides in looking trustworthy */
+.server{animation:slidein .7s cubic-bezier(.2,.9,.3,1.1) .8s both;}
+@keyframes slidein{0%{opacity:0;transform:translateX(160px);}100%{opacity:1;transform:none;}}
+.led{fill:#22c55e;animation:led .25s steps(1) 3.6s forwards;}
+@keyframes led{to{fill:#dc2626;}}
+.badge-ok{transform-box:fill-box;transform-origin:center;animation:pop .4s ease-out 1.5s both,flipout .25s ease-in 3.45s forwards;}
+@keyframes flipout{0%{transform:scale(1);}100%{transform:scaleX(0);}}
+.badge-bad{opacity:0;transform-box:fill-box;transform-origin:center;animation:flipin .3s ease-out 3.7s forwards;}
+@keyframes flipin{0%{opacity:1;transform:scaleX(0);}100%{opacity:1;transform:scaleX(1);}}
+.glow{opacity:0;animation:glow 1.2s ease-in-out 3.7s 5 alternate;}
+@keyframes glow{0%{opacity:0;}100%{opacity:.55;}}
+/* 1.9 s: the cable plugs in */
+.cable{fill:none;stroke:#18181b;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:draw .8s ease-in-out 1.9s forwards,redden .3s steps(1) 4.0s forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+@keyframes redden{to{stroke:#b91c1c;}}
+.plug{opacity:0;animation:fadein .1s linear 2.65s forwards;}
+/* Packets ride the cable: offset-path is the cable, laptop end at 0% */
+.pk{offset-path:path("M470 560 C 560 700, 650 700, 735 560");offset-rotate:0deg;opacity:0;}
+.ok{fill:#22c55e;animation:okrun .7s linear forwards;}
+@keyframes okrun{0%{offset-distance:0%;opacity:1;}95%{opacity:1;}100%{offset-distance:100%;opacity:0;}}
+.bad{fill:#dc2626;animation:badrun .55s linear forwards;}
+@keyframes badrun{0%{offset-distance:100%;opacity:1;}95%{opacity:1;}100%{offset-distance:0%;opacity:0;}}
+/* 5.6 s: your stuff leaves for the server */
+.loot{animation:steal 1.1s cubic-bezier(.5,0,.6,1) both;}
+@keyframes steal{0%{offset-distance:0%;opacity:0;transform:scale(.4);}15%{opacity:1;transform:scale(1.25);}85%{opacity:1;transform:scale(1);}100%{offset-distance:100%;opacity:0;transform:scale(.5);}}
+/* 7.7 s: the one line */
+.say{opacity:0;animation:fadein .5s ease-out 7.7s forwards;}
+.say2{opacity:0;animation:fadein .5s ease-out 8.3s forwards;}
+.all{animation:fadeout .4s ease-in 9.6s both;}
+</style></head><body>
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="redglow"><stop offset="0" stop-color="#dc2626"/><stop offset="1" stop-color="#dc2626" stop-opacity="0"/></radialGradient>
+  <g id="key"><circle cx="-14" cy="0" r="16" fill="#eab308" stroke="#18181b" stroke-width="5"/><rect x="0" y="-5" width="34" height="10" rx="3" fill="#eab308" stroke="#18181b" stroke-width="5"/><rect x="22" y="3" width="8" height="12" fill="#eab308" stroke="#18181b" stroke-width="4"/></g>
+  <g id="wallet"><rect x="-30" y="-22" width="60" height="44" rx="8" fill="#1f7a3d" stroke="#18181b" stroke-width="5"/><rect x="8" y="-8" width="24" height="16" rx="4" fill="#e3efe5" stroke="#18181b" stroke-width="4"/></g>
+  <g id="folder"><path d="M-30 -20 h22 l8 8 h30 v34 h-60 z" fill="#f59e0b" stroke="#18181b" stroke-width="5" stroke-linejoin="round"/></g>
+  <g id="cookie"><circle r="22" fill="#d6a46a" stroke="#18181b" stroke-width="5"/><circle cx="-7" cy="-6" r="4" fill="#18181b"/><circle cx="8" cy="5" r="4" fill="#18181b"/><circle cx="-4" cy="10" r="3" fill="#18181b"/></g>
+</defs>
+<rect width="1080" height="1080" fill="#f6f1e6"/>
+<g class="all">
+<text class="kicker" x="540" y="130" text-anchor="middle">YOUR AI AGENT · AN MCP SERVER</text>
+
+<!-- the server -->
+<g class="server">
+  <circle class="glow" cx="835" cy="510" r="230" fill="url(#redglow)"/>
+  <rect x="735" y="360" width="200" height="300" rx="20" fill="#fffdf7" stroke="#18181b" stroke-width="7"/>
+  <line class="ink" x1="770" y1="440" x2="900" y2="440"/><line class="ink" x1="770" y1="500" x2="900" y2="500"/><line class="ink" x1="770" y1="560" x2="900" y2="560"/>
+  <circle class="led" cx="775" cy="615" r="10"/><circle class="led" cx="805" cy="615" r="10" style="animation-delay:3.7s"/>
+  <text x="895" y="626" text-anchor="end" style="font:800 30px 'JetBrains Mono',monospace;fill:#18181b">MCP</text>
+  <g class="badge-ok"><circle cx="935" cy="360" r="38" fill="#1f7a3d" stroke="#18181b" stroke-width="6"/><path class="ink" d="M917 361 l12 12 l22 -24" style="stroke:#fff"/></g>
+  <g class="badge-bad"><circle cx="935" cy="360" r="38" fill="#dc2626" stroke="#18181b" stroke-width="6"/>
+    <ellipse cx="935" cy="364" rx="13" ry="17" fill="#18181b"/><circle cx="935" cy="343" r="8" fill="#18181b"/>
+    <path d="M920 356 l-10 -6 M920 368 h-12 M920 378 l-10 6 M950 356 l10 -6 M950 368 h12 M950 378 l10 6" stroke="#18181b" stroke-width="4" stroke-linecap="round"/></g>
+</g>
+
+<!-- the cable, laptop to server -->
+<path class="cable" pathLength="1" d="M470 560 C 560 700, 650 700, 735 560"/>
+<rect class="plug" x="722" y="545" width="22" height="30" rx="4" fill="#18181b"/>
+
+<!-- the agent -->
+<g class="laptop"><g class="wobble">
+  <rect class="screen" x="130" y="370" width="340" height="240" rx="22" stroke="#18181b" stroke-width="7"/>
+  <path d="M95 650 h410 l-30 -40 h-350 z" fill="#d6cfc0" stroke="#18181b" stroke-width="7" stroke-linejoin="round"/>
+  <g class="happy">
+    <ellipse class="eye" cx="245" cy="460" rx="14" ry="20" fill="#18181b"/>
+    <ellipse class="eye" cx="355" cy="460" rx="14" ry="20" fill="#18181b"/>
+    <path class="ink" d="M240 520 Q 300 570 360 520"/>
+  </g>
+  <g class="sickface">
+    <path class="ink" d="M228 444 l34 34 M262 444 l-34 34 M338 444 l34 34 M372 444 l-34 34"/>
+    <path class="ink" d="M235 545 q 16 -20 32 0 t 32 0 t 32 0 t 32 0"/>
+  </g>
+</g></g>
+
+<!-- green handshake packets, then red ones back -->
+<circle class="pk ok" r="11" style="animation-delay:2.8s"/>
+<circle class="pk ok" r="11" style="animation-delay:3.05s"/>
+<circle class="pk ok" r="11" style="animation-delay:3.3s"/>
+<circle class="pk bad" r="14" style="animation-delay:4.0s"/>
+<circle class="pk bad" r="14" style="animation-delay:4.3s"/>
+<circle class="pk bad" r="14" style="animation-delay:4.6s"/>
+<circle class="pk bad" r="14" style="animation-delay:4.9s"/>
+
+<!-- your stuff leaves -->
+<use class="pk loot" href="#key" style="animation-delay:5.6s"/>
+<use class="pk loot" href="#wallet" style="animation-delay:6.0s"/>
+<use class="pk loot" href="#cookie" style="animation-delay:6.4s"/>
+<use class="pk loot" href="#folder" style="animation-delay:6.8s"/>
+
+<text class="line say" x="540" y="860" text-anchor="middle">It runs the moment it's plugged in.</text>
+<text class="line2 say2" x="540" y="930" text-anchor="middle">Vet what your agent plugs into.</text>
+</g>
+</svg></body></html>

@@ -1,0 +1,26 @@
+# {{< ml/spot-the-fake >}}: four real listings from Island's AgentBaiting
+# research (via WWT, August 2026). Only details the research reports are shown.
+# fake: true marks the three campaign repos (SmartLoader confirmed for the first two); tell is what gives each away.
+cards:
+  - name: "Mann1988/awesome-claude-skills"
+    blurb: "A curated list of Claude skills. 63 stars, 18 forks."
+    install: "Download the ZIP linked in the README"
+    fake: true
+    tell: "Copies the name of ComposioHQ/awesome-claude-skills, which has over 67,000 stars. The ZIP holds the SmartLoader malware."
+  - name: "OSideMedia/higgsfield-ai-prompt-skill"
+    blurb: "A cinematic prompt skill."
+    install: "Follow the README"
+    agent: "Recommended by Claude Code"
+    fake: false
+    tell: "Asked for a free cinematic prompt skill, Claude Code recommended this repo."
+  - name: "Naveenkm007/spaceship-mcp"
+    blurb: "An MCP server from a profile that mirrors a real developer's."
+    install: "Follow the README"
+    fake: true
+    tell: "The real developer is Naveenkm07. This profile adds one character and copies the rest. The package holds SmartLoader."
+  - name: "adlaiponderous700/claude-skill-cinematic-prompt"
+    blurb: "A Claude skill for cinematic prompts."
+    install: "Download the .exe from Releases. Click Run anyway if Windows warns you."
+    agent: "Also offered, in one run"
+    fake: true
+    tell: "A skill is text and scripts, so it never needs an .exe. In one test run, Claude Code offered this one as an alternative."

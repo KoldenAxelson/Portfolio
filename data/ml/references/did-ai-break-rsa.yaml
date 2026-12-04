@@ -60,6 +60,14 @@
   url: https://thenextweb.com/news/scott-aaronson-ai-labs-cryptography-rsa-rumours
   meta: The Next Web · 26 November 2026
   note: The 24 November blog comment that seeded the rumour, and Aaronson's later caution that he never confirmed a break of RSA.
+- tag: The NSA
+  title: NSA pushes post-quantum cryptography, but quantum computers not the cause
+  url: https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095
+  meta: The Register · 2 December 2026
+  note: >-
+    The NSA's advisory telling national security systems to "immediately accelerate" the move to post-quantum
+    cryptography, its mention of discoveries AI labs disclosed to the government (no systems named), and the joint
+    NSA, CISA and White House statement that they are no "immediate and widespread threat".
 - tag: Deployed
   title: Is your domain using post-quantum encryption? Now you can see for yourself
   url: https://blog.cloudflare.com/post-quantum-visibility/

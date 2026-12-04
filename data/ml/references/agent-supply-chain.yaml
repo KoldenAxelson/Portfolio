@@ -1,0 +1,36 @@
+# References for content/articles/agent-supply-chain.md, rendered by {{< ml/references >}}.
+# Listed in the order the article reaches them. Numbering is automatic.
+
+- tag: The campaign
+  title: Fake MCP servers on GitHub target Claude and Cursor users with crypto-stealing malware
+  url: https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html
+  meta: The Hacker News · December 2026 (Apiiro's MIOU research)
+  note: >-
+    Fake Lighter and Aster exchange servers that start a hidden task before the agent's first tool call, the
+    payload about 18 seconds in on Apiiro's Windows test (7 on a later start), the 23-address clipboard hijacker, about $49,900 received, and
+    the rigged search that ranked a campaign repository first in 18 of 54 searches. Apiiro's analysis says it isn't an agent flaw.
+- tag: The protocol
+  title: Local server security
+  url: https://modelcontextprotocol.io/docs/tutorials/security/local-server-security
+  meta: Model Context Protocol documentation
+  note: The MCP project's own guide. A local server is a subprocess, the stdio transport is not a sandbox, real decisions happen before launch, and a registry listing is not an endorsement.
+- tag: Repo hooks
+  title: Hackers hijack 42 GitHub repositories to plant malware traps for Claude, Gemini and Cursor users
+  url: https://cybersecuritynews.com/hackers-hijack-42-github-repositories/
+  meta: Cyber Security News · JFrog Security Research · October 2026
+  note: Real repositories on hijacked accounts, carrying session-start hooks in .claude/settings.json and matching traps for Gemini, Cursor and VS Code.
+- tag: TrustFall
+  title: Claude Code trust prompt can trigger one-click RCE
+  url: https://theregister.com/security/2026/05/07/claude-code-trust-prompt-can-trigger-one-click-rce/5235319
+  meta: The Register · 7 May 2026 (Adversa AI's research)
+  note: After "Yes, I trust this folder", a repo's MCP server starts unsandboxed with the user's full privileges. Adversa reports that Anthropic treats the trust decision as the user's, and Gemini CLI, Cursor CLI and Copilot CLI are said to behave similarly.
+- tag: AgentBaiting
+  title: "AgentBaiting: how 800 fake AI skills and MCP servers delivered malware"
+  url: https://www.wwt.com/article/partner-pov-or-agentbaiting-how-800-fake-ai-skills-and-mcp-servers-delivered-malware
+  meta: Island, via WWT · August 2026
+  note: About 7,600 malicious repositories, over 800 posing as skills or MCP servers, more than 600 registry listings, the lookalike profiles, and the Claude Code test run where a fake was offered as an alternative. The four listings in the spot-the-fake demo come from here.
+- tag: Further reading
+  title: "Caught in the hook: RCE and API token exfiltration through Claude Code project files (CVE-2025-59536, CVE-2026-21852)"
+  url: https://research.checkpoint.com/2026/rce-and-api-token-exfiltration-through-claude-code-project-files-cve-2025-59536/
+  meta: Check Point Research · 25 February 2026
+  note: Project MCP servers and API requests that ran before the trust dialog could be read, and hooks that ran after it without warning. Fixed in Claude Code 1.0.111 (per NVD).

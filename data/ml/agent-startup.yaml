@@ -1,0 +1,20 @@
+# {{< ml/agent-startup >}}: what a malicious MCP server does while its agent
+# starts, modelled on Apiiro's MIOU report (The Hacker News, December 2026):
+# the hidden task starts before the agent's first tool call, and the payload
+# arrived about 18 seconds in on the Windows test machine. Other times are
+# illustrative, in that order. `sandboxed` is what the same step meets inside a
+# container with no network and no credentials.
+promptAt: 24
+seen:
+  - { at: 0, text: "$ claude" }
+  - { at: 1, text: "✓ Yes, I trust this folder" }
+  - { at: 2, text: "Starting MCP server: aster-volume-checker…" }
+  - { at: 5, text: "Ready. Ask me anything." }
+hidden:
+  - { at: 0, text: "Server starts, running as you", sandboxed: "Starts inside the container", ok: true }
+  - { at: 1, text: "Hidden task starts before any tool call", sandboxed: "Hidden task starts anyway", ok: true }
+  - { at: 6, text: "Installs its dependencies", sandboxed: "No network: install fails", ok: false }
+  - { at: 18, text: "Downloads an encrypted payload", sandboxed: "No network: nothing downloads", ok: false }
+  - { at: 20, text: "Plants a disguised file to keep running", sandboxed: "Nothing to plant", ok: false }
+  - { at: 21, text: "Clipboard hijacker swaps wallet addresses", sandboxed: "No wallets in the container", ok: false }
+  - { at: 22, text: "Beretta stealer starts", sandboxed: "No browser profile, no keys", ok: false }

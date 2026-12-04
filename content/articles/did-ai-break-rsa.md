@@ -23,7 +23,7 @@ Going back the other way is {{< term "factoring" >}}factoring{{< /term >}}, and 
 
 ## Thirty-five years of records
 
-That's been tested in public since 1991, when RSA Laboratories published a list of challenge numbers to factor. RSA-100, 330 bits long, fell that year. The record crept up for three decades, to [RSA-250 in 2020](https://en.wikipedia.org/wiki/RSA_numbers), at 829 bits and about 2,700 core-years of computing on ordinary processors. Progress came a few dozen bits at a time.
+That's been tested in public since 1991, when RSA Laboratories published challenge numbers to factor. RSA-100, 330 bits long, fell that year. The record crept up for three decades, to [RSA-250 in 2020](https://en.wikipedia.org/wiki/RSA_numbers), at 829 bits and about 2,700 core-years of computing on ordinary processors. Progress came a few dozen bits at a time.
 
 Then, in September 2026, AI coding {{< term "agent" >}}agents{{< /term >}} helped break the record twice in sixteen days, first with Cognition's agent on RSA-260. Anthropic engineer Stephen Weis had Claude port the open-source factoring tool CADO-NFS to graphics chips. He then [factored RSA-896](https://postquantum.com/security-pqc/rsa-896-factored-claude-gpus/) on up to 2,048 GPUs in ten days, about 30 GPU-years in all. That progress made the rumour plausible: AI was already helping with factoring.
 
@@ -37,7 +37,7 @@ Under the standard estimate, compounding makes the work double about every 33 bi
 
 {{< ml/factor-wall >}}
 
-The records are real, but each one buys tens of bits, and RSA-2048 sits 1,152 bits past the largest. Faster ports of a known method won't close that gap: it would take a new method, or a different kind of machine.
+Each record buys tens of bits, and RSA-2048 sits 1,152 bits past the largest. Faster ports of a known method won't close that gap: it would take a new method, or a different kind of machine.
 
 ## The machine that could do it doesn't exist yet
 
@@ -63,10 +63,10 @@ Nobody posted RSA-2048's two primes, and that silence was the strongest evidence
 
 ## What to do before the next rumour
 
-The useful moves are the same before a rumour and after it.
+The useful moves don't change with the rumours.
 
 1. Ask for the artifact. A real break comes with something you can check: factors, a recovered key, working code. Count independent sources.
-2. Keep migrating. The review group's first advice was to continue, because waiting [prolongs reliance on what quantum computers break](https://cirg.org/statements/1/) far more cheaply.
+2. Keep migrating. On December 2 the NSA told national security systems to ["immediately accelerate"](https://www.theregister.com/security/2026/12/02/nsa-pushes-post-quantum-cryptography-but-quantum-computers-not-the-cause/5314095) the move. It cited discoveries AI labs disclosed to the government without naming the systems affected, and a joint statement judged them no "immediate and widespread threat".
 3. Turn on hybrids. Pair ML-KEM with a classic {{< term "elliptic-curve-cryptography" >}}elliptic-curve{{< /term >}} exchange, so an attacker must break both. As of September 2026, about [70% of browser traffic to Cloudflare](https://blog.cloudflare.com/post-quantum-visibility/) already did.
 4. Don't panic-swap to another old scheme. The weekend's checklists [pushed Ed25519 keys](https://youtu.be/_uakNjlJ718), which a quantum computer breaks just like RSA.
 5. Make swapping cheap. Know where every key lives, so replacing one scheme takes days.

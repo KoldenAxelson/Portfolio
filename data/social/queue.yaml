@@ -184,7 +184,7 @@
     It has a parallelism demo, and a checkpoint demo you can switch to background saves: https://wrightfunctions.com/articles/training-on-16000-gpus/
 
 - id: rag-from-scratch
-  date: 2026-12-07
+  date: 2026-12-11
   article: rag-from-scratch
   linkedin: |
     Adding a sentence of context to each chunk, combined with keyword search, cut Anthropic's top-20 retrieval failures by 49% in their tests, and by 67% with reranking. None of that touched the model.
@@ -205,7 +205,7 @@
     It has demos for chunking and for hybrid search: https://wrightfunctions.com/articles/rag-from-scratch/
 
 - id: evals
-  date: 2026-12-11
+  date: 2026-12-14
   article: evals
   linkedin: |
     Just by changing the order of two answers, researchers got a small model to beat ChatGPT on 66 of 80 questions, with ChatGPT as the judge.
@@ -225,7 +225,7 @@
     You can grade the answers yourself in the write-up, then hand them to a judge: https://wrightfunctions.com/articles/evals/
 
 - id: prompt-injection
-  date: 2026-12-14
+  date: 2026-12-18
   article: prompt-injection
   linkedin: |
     In October 2025, a group of security researchers broke 12 published prompt injection defences, most with attack success above 90%, even though most had reported near-zero.
@@ -243,7 +243,7 @@
     Full write-up, with an email assistant you can try to hijack: https://wrightfunctions.com/articles/prompt-injection/
 
 - id: securing-model-weights
-  date: 2026-12-18
+  date: 2026-12-21
   article: securing-model-weights
   linkedin: |
     Meta trained Llama 3.1 405B for 30.84 million GPU hours. The result is about 810 GB of weights, small enough for a single 1 TB consumer SSD.
@@ -262,7 +262,7 @@
     You can close the theft paths yourself in the demo: https://wrightfunctions.com/articles/securing-model-weights/
 
 - id: quantization-living-history
-  date: 2026-12-21
+  date: 2026-12-28
   article: quantization-living-history
   linkedin: |
     In 2020, GPT-3's 175 billion weights took 350 GB at 16 bits. Five years later, OpenAI released a 120-billion-weight model that fits on one GPU. The models got rounder.
@@ -281,7 +281,7 @@
     There's a timeline you can tap through and a model you can drag down the bit widths, and the changelog says what moved: https://wrightfunctions.com/articles/quantization-living-history/
 
 - id: jev-decision-models
-  date: 2026-12-28
+  date: 2027-01-04
   article: jev-decision-models
   linkedin: |
     Plenty of code asks an LLM for a paragraph just to get a yes or no, then digs the answer out with string matching. That's hiring a novelist to tick a checkbox.
@@ -379,3 +379,22 @@
     A thousand reposts of "I've heard" add up to zero checkable claims.
 
     You can multiply RSA-896's real factors in your browser here: [link]
+
+- id: agent-supply-chain
+  date: 2026-12-07
+  article: agent-supply-chain
+  linkedin: |
+    In late November, Apiiro found fake MCP servers on GitHub posing as tools for two crypto exchanges. Point Claude, Cursor or Cline at one, and a hidden task starts the moment the agent launches it. On Apiiro's Windows test, the payload arrived about 18 seconds in.
+
+    Nobody tricked the model. It started a program, which is its job.
+
+    Three ways these got in this year:
+    • You install one, because rigged stars put it first in search
+    • You open a repo whose agent settings run a script at session start (JFrog found 42 hijacked repos doing this)
+    • Your agent finds one for you: Island counted 800+ fake skills and MCP servers, and in one test run Claude Code offered one as an alternative
+
+    The catch: approval prompts guard tool calls. The server is already running by then. The decision that matters is the one you make at install, or when you click "Yes, I trust this folder".
+
+    What to do this week: inventory the MCP servers and skills on your team's machines. Pin the ones you keep, delete the rest, and open strangers' repos in a sandbox with no keys and no network.
+
+    You can try spotting the three fakes among four real listings here: [link]

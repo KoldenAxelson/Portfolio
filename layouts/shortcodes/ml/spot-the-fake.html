@@ -1,0 +1,30 @@
+{{- /*
+  ml-spot-the-fake — four real GitHub repositories from Island's AgentBaiting
+  research: three are malware. The reader marks each Install or Skip, then each
+  card flips to its verdict and the tell that gives it away.
+
+    {{< ml/spot-the-fake >}}
+
+  Markup only. Styles and behaviour ship once per page from
+  partials/ml/assets.html (css/pages/ml/demos.css, scripts/pages/ml/
+  spot-the-fake.ts). Cards: data/ml/spot-the-fake.yaml. With JS off every card
+  shows its verdict and tell; the buttons are hidden.
+*/ -}}
+{{- $d := index site.Data.ml "spot-the-fake" -}}
+<div class="not-prose mli-demo mli-sf" id="mli-sf">
+<div class="mli-demo-label">Live · four listings from Island's research</div>
+<div class="mli-sf-grid">
+{{- range $i, $c := $d.cards }}
+<div class="mli-sf-card{{ if $c.fake }} is-fake{{ end }}" data-fake="{{ $c.fake }}">
+{{ with $c.agent }}<span class="mli-sf-agent">{{ . }}</span>{{ end }}
+<code class="mli-sf-name">{{ $c.name }}</code>
+<p class="mli-sf-blurb">{{ $c.blurb }}</p>
+<p class="mli-sf-install"><span>Install:</span> {{ $c.install }}</p>
+<div class="mli-sf-pick"><button class="mli-btn" type="button" data-pick="install" disabled>Install</button><button class="mli-btn" type="button" data-pick="skip" disabled>Skip</button></div>
+<div class="mli-sf-verdict"><b>{{ if $c.fake }}Malware{{ else }}Harmless{{ end }}</b> {{ $c.tell }}</div>
+</div>
+{{- end }}
+</div>
+<div class="mli-sf-score" id="mli-sf-score" aria-live="polite"></div>
+<div class="mli-caption">All four repositories and their details come from Island's research. First, watch which two Claude Code surfaced when asked for a skill; then pick for yourself.</div>
+</div>

@@ -2490,3 +2490,37 @@ elliptic-curve-cryptography:
       X25519 (key exchange) and Ed25519 (signatures) are the common ones. A
       large [[quantum-computer|quantum computer]] breaks them just as it
       breaks RSA, which is why NIST is retiring them on the same schedule.
+
+# ── Agent supply chain ───────────────────────────────────────────────
+
+agent-hook:
+  term: Agent Hook
+  aliases: ['hook', 'hooks']
+  definition: >-
+    A shell command a coding agent runs by itself at a set moment, such as
+    when a session starts, configured in a settings file.
+  notes:
+    - >-
+      A project can ship its own settings file (`.claude/settings.json` for
+      Claude Code), so a cloned repository can bring hooks with it.
+
+sandbox:
+  term: Sandbox
+  aliases: ['sandboxed', 'sandboxes']
+  definition: >-
+    A closed-off place to run code you don't trust, such as a container with no
+    network and none of your files or keys.
+
+typosquatting:
+  term: Typosquatting
+  aliases: ['typosquat']
+  definition: >-
+    Publishing under a name one small typo away from a trusted one, so people
+    and tools pick the fake by mistake.
+
+infostealer:
+  term: Infostealer
+  aliases: ['stealer']
+  definition: >-
+    Malware that collects saved passwords, browser cookies, session tokens and
+    keys from a machine and sends them to the attacker.

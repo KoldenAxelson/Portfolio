@@ -64,6 +64,8 @@ import { initZetaZeros } from './zeta-zeros.ts';
 import { armTrustMap, showTrustMap } from './trust-map.ts';
 import { initFactorWall } from './factor-wall.ts';
 import { initFactorCheck } from './factor-check.ts';
+import { initAgentStartup } from './agent-startup.ts';
+import { initSpotTheFake } from './spot-the-fake.ts';
 
 // Tells the inline failsafe in ml-demos-assets.html that the reveal is handled.
 document.documentElement.dataset.mliReady = '';
@@ -213,3 +215,7 @@ const factorWall = byId('mli-fw');
 whenVisible(factorWall, () => initFactorWall(factorWall));
 const factorCheck = byId('mli-fc');
 whenVisible(factorCheck, () => initFactorCheck(factorCheck));
+const agentStartup = byId('mli-as');
+whenVisible(agentStartup, () => initAgentStartup(agentStartup));
+const spotTheFake = byId('mli-sf');
+whenVisible(spotTheFake, () => initSpotTheFake(spotTheFake));
